@@ -1,0 +1,51 @@
+{
+  "content": "ID: value_reversal_unique_good_normal_form\nSTATEMENT: If \\(n=k^2+1\\) and \\(X\\in S\\) is the unique \\(\\sigma\\)-good \\((k+1)\\)-tuple for a permutation \\(\\sigma\\) of \\([n]\\), then for either \\(\\sigma\\) or its value-reversal \\(\\tau(p)=n+1-\\sigma(p)\\), \\(X\\) is the unique increasing \\((k+1)\\)-tuple in \\(S\\) and there is no decreasing \\((k+1)\\)-tuple in \\(S\\).",
+  "model": "gpt-5.5",
+  "backend": "codex",
+  "session_id": "",
+  "used_native_resume": false,
+  "structured_output": null,
+  "metadata": {
+    "invocation_dir": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227/agent_runtime/assistant/invocations/0001",
+    "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "role": "assistant",
+    "callsite": "assistant.extract_proved_proposition",
+    "prompt_chars": 2556,
+    "reconstructed_prompt_chars": 2556,
+    "stdin_payload_chars": 2534,
+    "transcript_chars": 0,
+    "hidden_transcript_chars": 0,
+    "hidden_transcript_share": 0.0,
+    "prompt_token_estimate": 852,
+    "transcript_token_estimate": 0,
+    "document_char_counts": {
+      "proof_detail": 1977
+    },
+    "transcript_char_counts": {},
+    "used_fresh_replay": true,
+    "near_limit": false,
+    "stdin_near_limit": false,
+    "hidden_context_pressure": false,
+    "retry_count": 0,
+    "retry_reasons": [],
+    "explicit_context_only": true
+  },
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "--ask-for-approval",
+    "on-request",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.5",
+    "-c",
+    "reasoning_effort=\"xhigh\"",
+    "--cd",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "--add-dir",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227"
+  ]
+}

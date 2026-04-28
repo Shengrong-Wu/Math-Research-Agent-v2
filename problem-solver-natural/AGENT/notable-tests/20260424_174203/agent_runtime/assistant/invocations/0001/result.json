@@ -1,0 +1,51 @@
+{
+  "content": "ID: unit_circumcircle_parallelogram_normalization\nSTATEMENT: For a nondegenerate triangle \\(ABC\\) with circumcenter \\(O\\) and radius \\(R>0\\), the direct similarity \\(P\\mapsto(P-O)/R\\) permits WLOG \\(O=0\\), \\(|a|=|b|=|c|=1\\), preserves the hypotheses and desired circle incidence, and for parallelogram \\(XYZT\\) with diagonal midpoint \\(p\\), one has \\(z=2p-x\\) and \\(t=2p-y\\).",
+  "model": "gpt-5.5",
+  "backend": "codex",
+  "session_id": "",
+  "used_native_resume": false,
+  "structured_output": null,
+  "metadata": {
+    "invocation_dir": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174203/agent_runtime/assistant/invocations/0001",
+    "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174203",
+    "role": "assistant",
+    "callsite": "assistant.extract_proved_proposition",
+    "prompt_chars": 2248,
+    "reconstructed_prompt_chars": 2248,
+    "stdin_payload_chars": 2226,
+    "transcript_chars": 0,
+    "hidden_transcript_chars": 0,
+    "hidden_transcript_share": 0.0,
+    "prompt_token_estimate": 750,
+    "transcript_token_estimate": 0,
+    "document_char_counts": {
+      "proof_detail": 1669
+    },
+    "transcript_char_counts": {},
+    "used_fresh_replay": true,
+    "near_limit": false,
+    "stdin_near_limit": false,
+    "hidden_context_pressure": false,
+    "retry_count": 0,
+    "retry_reasons": [],
+    "explicit_context_only": true
+  },
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "--ask-for-approval",
+    "on-request",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.5",
+    "-c",
+    "reasoning_effort=\"xhigh\"",
+    "--cd",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174203",
+    "--add-dir",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174203"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "content": "ID: full_density_bounded_ratio\nSTATEMENT: There exist absolute constants \\(A,B,M>0\\) and sets \\(G(x)\\subseteq\\{2,\\dots,\\lfloor x\\rfloor\\}\\) with \\(|G(x)|=x-o(x)\\) such that for all \\(n\\in G(x)\\), \\(A\\log_* x\\le h(n)\\le H(n)\\le B\\log_* x\\) and \\(H(n)/h(n)\\le M\\); hence, using Step 6, \\(h(n)\\asymp\\log_* n\\), \\(H(n)\\asymp\\log_* n\\), and \\(\\#\\{2\\le n\\le x:H(n)/h(n)\\le M\\}=x-o(x)\\).",
+  "model": "gpt-5.5",
+  "backend": "codex",
+  "session_id": "",
+  "used_native_resume": false,
+  "structured_output": null,
+  "metadata": {
+    "invocation_dir": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958/agent_runtime/assistant/invocations/0032",
+    "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958",
+    "role": "assistant",
+    "callsite": "assistant.extract_proved_proposition",
+    "prompt_chars": 2572,
+    "reconstructed_prompt_chars": 2572,
+    "stdin_payload_chars": 2550,
+    "transcript_chars": 0,
+    "hidden_transcript_chars": 0,
+    "hidden_transcript_share": 0.0,
+    "prompt_token_estimate": 858,
+    "transcript_token_estimate": 0,
+    "document_char_counts": {
+      "proof_detail": 1993
+    },
+    "transcript_char_counts": {},
+    "used_fresh_replay": true,
+    "near_limit": false,
+    "stdin_near_limit": false,
+    "hidden_context_pressure": false,
+    "retry_count": 0,
+    "retry_reasons": [],
+    "explicit_context_only": true
+  },
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "--ask-for-approval",
+    "on-request",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.5",
+    "-c",
+    "reasoning_effort=\"xhigh\"",
+    "--cd",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958",
+    "--add-dir",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958"
+  ]
+}

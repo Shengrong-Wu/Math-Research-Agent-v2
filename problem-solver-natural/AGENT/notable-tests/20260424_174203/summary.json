@@ -1,0 +1,391 @@
+{
+  "success": true,
+  "phase": "phase1_only",
+  "problem_id": "rmm2026_p5_parallelogram_circumcircle",
+  "problem": "RMM 2026 Problem 5: In triangle ABC with AB < AC, let O be the circumcenter. Let XYZT be a parallelogram inside triangle ABC such that angle AXB = angle AZC, angle AZB = angle AXC, angle AYB = angle ATC, and angle ATB = angle AYC. Prove that the intersection of diagonals XZ and YT lies on the circumcircle of triangle BOC.",
+  "roadmaps_attempted": 2,
+  "phase1_signals": {
+    "phase1_success": true,
+    "review_passed": true,
+    "falsifier_passed": true
+  },
+  "crash_free": true,
+  "prompt_telemetry": {
+    "calls": 64,
+    "max_prompt_chars": 38154,
+    "max_transcript_chars": 12561,
+    "max_prompt_tokens_estimate": 12718,
+    "near_limit_calls": 0,
+    "used_native_resume_calls": 0,
+    "retried_calls": 0,
+    "max_retry_count": 0,
+    "by_callsite": {
+      "assistant.extract_proved_proposition": {
+        "calls": 10,
+        "max_prompt_chars": 2798,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 933,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant.summarize_step_for_memo": {
+        "calls": 3,
+        "max_prompt_chars": 2602,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 868,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant.compile_complete_proof": {
+        "calls": 1,
+        "max_prompt_chars": 38154,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 12718,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "notes:full": 1
+        }
+      },
+      "step_reviewer.review_step": {
+        "calls": 10,
+        "max_prompt_chars": 18181,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 6061,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.work_step.verify": {
+        "calls": 11,
+        "max_prompt_chars": 7243,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2415,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 8,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 2,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 1
+        }
+      },
+      "thinking.re_evaluate_roadmap": {
+        "calls": 9,
+        "max_prompt_chars": 8837,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2946,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.assess_completeness": {
+        "calls": 1,
+        "max_prompt_chars": 10889,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3630,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.work_step.prove": {
+        "calls": 11,
+        "max_prompt_chars": 15618,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 5206,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 2,
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 8,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 1
+        }
+      },
+      "thinking.re_evaluate_after_failure": {
+        "calls": 1,
+        "max_prompt_chars": 5069,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1690,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.repair_proof": {
+        "calls": 1,
+        "max_prompt_chars": 7070,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2357,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.generate_roadmaps": {
+        "calls": 2,
+        "max_prompt_chars": 7719,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2573,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "slim_memo:full,failure_ledger:full,graph:full": 2
+        }
+      },
+      "falsifier.verdict": {
+        "calls": 1,
+        "max_prompt_chars": 14783,
+        "max_transcript_chars": 12561,
+        "max_prompt_tokens_estimate": 4928,
+        "max_transcript_tokens_estimate": 4201,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 1
+        }
+      },
+      "falsifier.analysis": {
+        "calls": 1,
+        "max_prompt_chars": 7815,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2605,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 1
+        }
+      },
+      "review.review_proof": {
+        "calls": 2,
+        "max_prompt_chars": 13005,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4335,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:full,proof:proof:full": 2
+        }
+      }
+    },
+    "by_role_callsite": {
+      "assistant:assistant.extract_proved_proposition": {
+        "role": "assistant",
+        "callsite": "assistant.extract_proved_proposition",
+        "calls": 10,
+        "max_prompt_chars": 2798,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 933,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant:assistant.summarize_step_for_memo": {
+        "role": "assistant",
+        "callsite": "assistant.summarize_step_for_memo",
+        "calls": 3,
+        "max_prompt_chars": 2602,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 868,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant:assistant.compile_complete_proof": {
+        "role": "assistant",
+        "callsite": "assistant.compile_complete_proof",
+        "calls": 1,
+        "max_prompt_chars": 38154,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 12718,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "notes:full": 1
+        }
+      },
+      "step_reviewer:step_reviewer.review_step": {
+        "role": "step_reviewer",
+        "callsite": "step_reviewer.review_step",
+        "calls": 10,
+        "max_prompt_chars": 18181,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 6061,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.work_step.verify": {
+        "role": "thinking",
+        "callsite": "thinking.work_step.verify",
+        "calls": 11,
+        "max_prompt_chars": 7243,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2415,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 8,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 2,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 1
+        }
+      },
+      "thinking:thinking.re_evaluate_roadmap": {
+        "role": "thinking",
+        "callsite": "thinking.re_evaluate_roadmap",
+        "calls": 9,
+        "max_prompt_chars": 8837,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2946,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.assess_completeness": {
+        "role": "thinking",
+        "callsite": "thinking.assess_completeness",
+        "calls": 1,
+        "max_prompt_chars": 10889,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3630,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.work_step.prove": {
+        "role": "thinking",
+        "callsite": "thinking.work_step.prove",
+        "calls": 11,
+        "max_prompt_chars": 15618,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 5206,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 2,
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 8,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 1
+        }
+      },
+      "thinking:thinking.re_evaluate_after_failure": {
+        "role": "thinking",
+        "callsite": "thinking.re_evaluate_after_failure",
+        "calls": 1,
+        "max_prompt_chars": 5069,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1690,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.repair_proof": {
+        "role": "thinking",
+        "callsite": "thinking.repair_proof",
+        "calls": 1,
+        "max_prompt_chars": 7070,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2357,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.generate_roadmaps": {
+        "role": "thinking",
+        "callsite": "thinking.generate_roadmaps",
+        "calls": 2,
+        "max_prompt_chars": 7719,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2573,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "slim_memo:full,failure_ledger:full,graph:full": 2
+        }
+      },
+      "falsifier:falsifier.verdict": {
+        "role": "falsifier",
+        "callsite": "falsifier.verdict",
+        "calls": 1,
+        "max_prompt_chars": 14783,
+        "max_transcript_chars": 12561,
+        "max_prompt_tokens_estimate": 4928,
+        "max_transcript_tokens_estimate": 4201,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 1
+        }
+      },
+      "falsifier:falsifier.analysis": {
+        "role": "falsifier",
+        "callsite": "falsifier.analysis",
+        "calls": 1,
+        "max_prompt_chars": 7815,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2605,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 1
+        }
+      },
+      "review-2-1:review.review_proof": {
+        "role": "review-2-1",
+        "callsite": "review.review_proof",
+        "calls": 1,
+        "max_prompt_chars": 12871,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4291,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:full,proof:proof:full": 1
+        }
+      },
+      "review-2-0:review.review_proof": {
+        "role": "review-2-0",
+        "callsite": "review.review_proof",
+        "calls": 1,
+        "max_prompt_chars": 13005,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4335,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:full,proof:proof:full": 1
+        }
+      }
+    }
+  },
+  "runtime": {
+    "backend": "codex",
+    "model": "gpt-5.5"
+  },
+  "timestamp": "20260424_174203",
+  "resumed_from": null
+}

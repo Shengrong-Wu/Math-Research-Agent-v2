@@ -1,0 +1,11 @@
+{
+  "role": "assistant",
+  "backend": "codex",
+  "model": "gpt-5.5",
+  "session_id": "",
+  "invocation_count": 14,
+  "supports_native_resume": true,
+  "last_invocation_at": "2026-04-24T11:01:08.837716+00:00",
+  "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174203",
+  "exported_contexts": []
+}

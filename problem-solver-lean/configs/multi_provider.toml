@@ -1,0 +1,48 @@
+# Example: different CLI backend+model for each agent.
+#
+# Usage:
+#   math-lean --config configs/multi_provider.toml --problem harmonic_sum_not_integer
+
+[hyperparameters]
+n_min = 5
+n_max = 15
+C = 8
+K = 3
+lean_mode = "advisory"
+
+[runtime]
+backend = "codex"
+model = "gpt-5.4"
+effort = "low"
+sandbox = "workspace-write"
+approval_policy = "on-request"
+persist_session = true
+
+[agents.thinking]
+backend = "codex"
+model = "gpt-5.4"
+temperature = 0.7
+
+[agents.assistant]
+backend = "claude"
+model = "sonnet"
+temperature = 0.3
+
+[agents.formalizer]
+backend = "claude"
+model = "sonnet"
+temperature = 0.2
+
+[agents.review]
+backend = "codex"
+model = "gpt-5.4-mini"
+temperature = 0.5
+
+[agents.falsifier]
+backend = "claude"
+model = "sonnet"
+
+[lean]
+toolchain = "leanprover/lean4:v4.14.0"
+mathlib = true
+workspace = ".cache/lean-workspace"

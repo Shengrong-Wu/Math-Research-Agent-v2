@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "math-lean"
+version = "0.1.0"
+description = "Lean-first math proof agent with CLI runtimes only"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.23",
+    "tomli>=2.0;python_version<'3.12'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+math-lean = "math_agent.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"math_agent.agents" = ["prompts/*.md"]

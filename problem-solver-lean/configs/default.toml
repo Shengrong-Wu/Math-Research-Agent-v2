@@ -1,0 +1,30 @@
+[hyperparameters]
+n_min = 5
+n_max = 15
+C = 8
+K = 3
+max_roadmap_attempts = 8
+lean_mode = "advisory"
+
+[runtime]
+backend = "codex"
+model = "gpt-5.5"
+effort = "medium"
+sandbox = "workspace-write"
+approval_policy = "on-request"
+resume_mode = "explicit"
+max_retries = 2
+retry_backoff_ms = 500
+
+[prompt_budgets]
+roadmap_generation = 60000
+step_work = 12000
+proof_compilation = 140000
+review = 24000
+falsifier = 40000
+near_limit_chars = 750000
+
+[lean]
+toolchain = "leanprover/lean4:v4.14.0"
+mathlib = true
+workspace = ".cache/lean-workspace"

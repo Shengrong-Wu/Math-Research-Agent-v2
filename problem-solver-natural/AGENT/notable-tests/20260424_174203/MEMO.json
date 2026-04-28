@@ -1,0 +1,786 @@
+{
+  "current_roadmap_id": "20260424_174203-roadmap-2",
+  "current_approach": "Use real coordinates with BC horizontal and convert the angle swaps into cotangent equations. For each opposite pair with midpoint P, the equations force its diagonal direction to lie in one fixed line through P unless P satisfies two scalar equations. Since the parallelogram gives two non-parallel diagonal directions, those scalar equations must hold; a direct coordinate check then places P on the circle through B, O, C.",
+  "current_roadmap": [
+    {
+      "step_index": 1,
+      "description": "Apply a direct similarity and rotation so that A=(0,a), B=(-b,0), C=(c,0), with a>0, b+c>0, and AB<AC giving c^2>b^2. Let P=(r,s) be the common midpoint of the parallelogram diagonals, and write X=P+d1, Z=P-d1, Y=P+d2, T=P-d2, where d1=(m1,n1), d2=(m2,n2) are non-parallel because the parallelogram is nondegenerate.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174203-roadmap-2",
+      "step_id": "20260424_174203-roadmap-2:step:1",
+      "result": null,
+      "claim": "Apply a direct similarity and rotation so that A=(0,a), B=(-b,0), C=(c,0), with a>0, b+c>0, and AB<AC giving c^2>b^2. Let P=(r,s) be the common midpoint of the parallelogram diagonals, and write X=P+d1, Z=P-d1, Y=P+d2, T=P-d2, where d1=(m1,n1), d2=(m2,n2) are non-parallel because the parallelogram is nondegenerate.",
+      "proof_text": "Step 1 is valid as a coordinate normalization.\n\nLet \\(H\\) be the foot of the perpendicular from \\(A\\) to the line \\(BC\\). Choose coordinates with origin \\(H\\), \\(x\\)-axis the line \\(BC\\) directed from \\(B\\) to \\(C\\), and positive \\(y\\)-axis pointing into the half-plane containing \\(A\\). This is achieved by a similarity of the plane, and all relevant properties are preserved: angle equalities, parallelograms, midpoint relations, containment in the triangle, circumcenters/circles, and circle incidence.\n\nThus\n\\[\nA=(0,a)\n\\]\nwith \\(a=AH>0\\). Since \\(B,C\\in BC\\), write\n\\[\nB=(-b,0),\\qquad C=(c,0)\n\\]\nfor real numbers \\(b,c\\). Because the \\(x\\)-axis is directed from \\(B\\) to \\(C\\),\n\\[\nc-(-b)=b+c=BC>0.\n\\]\nAlso\n\\[\nAB^2=a^2+b^2,\\qquad AC^2=a^2+c^2.\n\\]\nThe hypothesis \\(AB<AC\\) gives\n\\[\na^2+b^2<a^2+c^2,\n\\]\nhence\n\\[\nb^2<c^2,\n\\]\nor equivalently \\(c^2>b^2\\).\n\nNow let \\(P\\) be the intersection point of the diagonals of the parallelogram \\(XYZT\\). Diagonals of a parallelogram bisect each other, so\n\\[\nP=\\frac{X+Z}{2}=\\frac{Y+T}{2}.\n\\]\nWrite \\(P=(r,s)\\). Define\n\\[\nd_1=X-P=(m_1,n_1),\\qquad d_2=Y-P=(m_2,n_2).\n\\]\nThen, from the midpoint equalities,\n\\[\nZ=2P-X=P-d_1,\\qquad T=2P-Y=P-d_2.\n\\]\nTherefore\n\\[\nX=P+d_1,\\quad Z=P-d_1,\\quad Y=P+d_2,\\quad T=P-d_2.\n\\]\n\nFinally, since \\(XYZT\\) is a genuine nondegenerate parallelogram, its adjacent side vectors are not parallel. The two diagonal directions are therefore not parallel either: if the diagonals \\(XZ\\) and \\(YT\\) were parallel, then the parallelogram would have zero area. Hence \\(d_1\\) and \\(d_2\\) are non-parallel.\n\nThis proves the claimed coordinate setup.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "coordinate_normalization"
+      ],
+      "downstream_obligations": [
+        "boundary_or_small_cases"
+      ]
+    },
+    {
+      "step_index": 2,
+      "description": "For an arbitrary interior point U=(x,y), prove the cotangent formulas cot angle AUB = (x(x+b)+y^2-ay)/(a(x+b)-by) and cot angle AUC = (x^2-cx+y^2-ay)/(a(c-x)-cy). Verify that the two denominators are positive for interior points, so equality of the corresponding angles is exactly equality of these cotangents.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174203-roadmap-2",
+      "step_id": "20260424_174203-roadmap-2:step:2",
+      "result": null,
+      "claim": "For an arbitrary interior point U=(x,y), prove the cotangent formulas cot angle AUB = (x(x+b)+y^2-ay)/(a(x+b)-by) and cot angle AUC = (x^2-cx+y^2-ay)/(a(c-x)-cy). Verify that the two denominators are positive for interior points, so equality of the corresponding angles is exactly equality of these cotangents.",
+      "proof_text": "Let \\(U=(x,y)\\) be an interior point of \\(\\triangle ABC\\). Write\n\\[\n\\vec{UA}=(-x,a-y),\\qquad \\vec{UB}=(-b-x,-y),\\qquad \\vec{UC}=(c-x,-y).\n\\]\nFor two nonzero vectors \\(p,q\\) forming an angle \\(\\theta\\in(0,\\pi)\\),\n\\[\n\\cot\\theta=\\frac{p\\cdot q}{|\\det(p,q)|}.\n\\]\n\nFor \\(\\angle AUB\\),\n\\[\n\\vec{UA}\\cdot\\vec{UB}\n=(-x)(-b-x)+(a-y)(-y)\n=x(x+b)+y^2-ay,\n\\]\nand\n\\[\n\\det(\\vec{UA},\\vec{UB})\n=(-x)(-y)-(a-y)(-b-x)\n=a(x+b)-by.\n\\]\nThus, once this determinant is positive,\n\\[\n\\cot\\angle AUB\n=\n\\frac{x(x+b)+y^2-ay}{a(x+b)-by}.\n\\]\n\nFor \\(\\angle AUC\\),\n\\[\n\\vec{UA}\\cdot\\vec{UC}\n=(-x)(c-x)+(a-y)(-y)\n=x^2-cx+y^2-ay,\n\\]\nwhile\n\\[\n\\det(\\vec{UA},\\vec{UC})\n=(-x)(-y)-(a-y)(c-x)\n=-a(c-x)+cy.\n\\]\nHence\n\\[\n|\\det(\\vec{UA},\\vec{UC})|=a(c-x)-cy\n\\]\nprovided this quantity is positive, and therefore\n\\[\n\\cot\\angle AUC\n=\n\\frac{x^2-cx+y^2-ay}{a(c-x)-cy}.\n\\]\n\nIt remains to justify the positivity. Since \\(U\\) is interior, there exist positive barycentric coefficients \\(\\alpha,\\beta,\\gamma>0\\), \\(\\alpha+\\beta+\\gamma=1\\), such that\n\\[\nU=\\alpha A+\\beta B+\\gamma C.\n\\]\nThus\n\\[\nx=-\\beta b+\\gamma c,\\qquad y=\\alpha a.\n\\]\nThen\n\\[\na(x+b)-by\n=a\\bigl(-\\beta b+\\gamma c+b\\bigr)-b\\alpha a\n=a\\bigl(\\gamma c+b(\\alpha+\\gamma)\\bigr)-ab\\alpha\n=a\\gamma(b+c)>0,\n\\]\nbecause \\(a>0\\), \\(\\gamma>0\\), and \\(b+c>0\\). Similarly,\n\\[\na(c-x)-cy\n=a\\bigl(c+\\beta b-\\gamma c\\bigr)-c\\alpha a\n=a\\bigl(\\beta b+c(\\alpha+\\beta)\\bigr)-ac\\alpha\n=a\\beta(b+c)>0.\n\\]\n\nTherefore both displayed denominators are positive for every interior point \\(U\\). Since \\(\\cot\\theta\\) is strictly decreasing, hence injective, on \\((0,\\pi)\\), equality of such angles is exactly equality of their cotangents. This proves Step 2.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "cot_AUB_AUC_formulas"
+      ],
+      "downstream_obligations": [
+        "necessary_direction"
+      ]
+    },
+    {
+      "step_index": 3,
+      "description": "For a general opposite pair U=P+d and V=P-d, with d=(m,n), translate angle AUB=angle AVC and angle AVB=angle AUC into the two cross-multiplied polynomial equations B(P+d)=C(P-d) and C(P+d)=B(P-d), where B and C denote the two cotangent functions from the previous step.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174203-roadmap-2",
+      "step_id": "20260424_174203-roadmap-2:step:3",
+      "result": null,
+      "claim": "For a general opposite pair U=P+d and V=P-d, with d=(m,n), translate angle AUB=angle AVC and angle AVB=angle AUC into the two cross-multiplied polynomial equations B(P+d)=C(P-d) and C(P+d)=B(P-d), where B and C denote the two cotangent functions from the previous step.",
+      "proof_text": "Let\n\n\\[\n\\mathcal B(x,y)=\\frac{x(x+b)+y^2-ay}{a(x+b)-by},\n\\qquad\n\\mathcal C(x,y)=\\frac{x^2-cx+y^2-ay}{a(c-x)-cy}.\n\\]\n\nBy Step 2, for every interior point \\(W=(x,y)\\),\n\n\\[\n\\mathcal B(W)=\\cot \\angle AWB,\\qquad\n\\mathcal C(W)=\\cot \\angle AWC,\n\\]\n\nand both denominators are positive.\n\nNow take an admissible opposite pair\n\n\\[\nU=P+d=(r+m,s+n),\\qquad V=P-d=(r-m,s-n).\n\\]\n\nSince \\(U,V\\) are vertices of the parallelogram inside \\(\\triangle ABC\\), both are interior points, so Step 2 applies to both.\n\nThe condition\n\n\\[\n\\angle AUB=\\angle AVC\n\\]\n\nis equivalent, because both angles lie in \\((0,\\pi)\\) and \\(\\cot\\) is injective on \\((0,\\pi)\\), to\n\n\\[\n\\cot \\angle AUB=\\cot \\angle AVC.\n\\]\n\nUsing Step 2 at \\(U\\) and \\(V\\), this becomes\n\n\\[\n\\mathcal B(U)=\\mathcal C(V),\n\\]\n\nthat is,\n\n\\[\n\\mathcal B(P+d)=\\mathcal C(P-d).\n\\]\n\nSimilarly,\n\n\\[\n\\angle AVB=\\angle AUC\n\\]\n\nis equivalent to\n\n\\[\n\\cot \\angle AVB=\\cot \\angle AUC,\n\\]\n\nhence to\n\n\\[\n\\mathcal B(V)=\\mathcal C(U),\n\\]\n\nor equivalently\n\n\\[\n\\mathcal C(P+d)=\\mathcal B(P-d).\n\\]\n\nBecause all four denominators are positive, none is zero, so clearing denominators is legitimate and introduces no extra solutions. Explicitly, the first equation is the polynomial identity\n\n\\[\nN_B(P+d)D_C(P-d)=N_C(P-d)D_B(P+d),\n\\]\n\nand the second is\n\n\\[\nN_C(P+d)D_B(P-d)=N_B(P-d)D_C(P+d),\n\\]\n\nwhere\n\n\\[\nN_B(x,y)=x(x+b)+y^2-ay,\\quad D_B(x,y)=a(x+b)-by,\n\\]\n\n\\[\nN_C(x,y)=x^2-cx+y^2-ay,\\quad D_C(x,y)=a(c-x)-cy.\n\\]\n\nThus the two angle-swap conditions for the opposite pair \\(U=P+d,\\ V=P-d\\) translate exactly into the two cross-multiplied polynomial equations\n\n\\[\n\\mathcal B(P+d)=\\mathcal C(P-d),\\qquad\n\\mathcal C(P+d)=\\mathcal B(P-d).\n\\]\n\nThis proves Step 3.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "opposite_pair_angle_swap_polynomial_equiv"
+      ],
+      "downstream_obligations": [
+        "necessary_direction"
+      ]
+    },
+    {
+      "step_index": 4,
+      "description": "Add the two polynomial equations and simplify. With h=a-s, prove the universal constraint n(m^2+n^2+r^2-h^2)+2mrh=0 for every admissible opposite pair.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174203-roadmap-2",
+      "step_id": "20260424_174203-roadmap-2:step:4",
+      "result": null,
+      "claim": "Add the two polynomial equations and simplify. With h=a-s, prove the universal constraint n(m^2+n^2+r^2-h^2)+2mrh=0 for every admissible opposite pair.",
+      "proof_text": "Proof of Step 4.\n\nLet \\(U=P+d\\) and \\(V=P-d\\). Write\n\\[\nU=(r+m,s+n),\\qquad V=(r-m,s-n),\n\\]\nand set \\(h=a-s\\). For a point \\(W=(x,y)\\), put\n\\[\n\\ell(W)=a-y,\\qquad Q(W)=x^2+y^2-ay=x^2+\\ell(W)^2-a\\ell(W).\n\\]\nThen the numerator and denominator of the two cotangent functions can be written as\n\\[\nN_B=Q+bx,\\quad D_B=ax+b\\ell,\n\\]\n\\[\nN_C=Q-cx,\\quad D_C=c\\ell-ax.\n\\]\n\nFor \\(U\\), write\n\\[\nx_1=r+m,\\qquad \\ell_1=h-n,\\qquad Q_1=x_1^2+\\ell_1^2-a\\ell_1,\n\\]\nand for \\(V\\), write\n\\[\nx_2=r-m,\\qquad \\ell_2=h+n,\\qquad Q_2=x_2^2+\\ell_2^2-a\\ell_2.\n\\]\n\nBy Step 3, the two cross-multiplied equations are\n\\[\n(Q_1+bx_1)(c\\ell_2-ax_2)-(Q_2-cx_2)(ax_1+b\\ell_1)=0\n\\]\nand\n\\[\n(Q_1-cx_1)(ax_2+b\\ell_2)-(Q_2+bx_2)(c\\ell_1-ax_1)=0.\n\\]\n\nAdd them. The \\(Q_1\\)-terms give\n\\[\nQ_1\\bigl((c\\ell_2-ax_2)+(ax_2+b\\ell_2)\\bigr)=(b+c)Q_1\\ell_2.\n\\]\nThe \\(Q_2\\)-terms give\n\\[\n-Q_2\\bigl((ax_1+b\\ell_1)+(c\\ell_1-ax_1)\\bigr)=-(b+c)Q_2\\ell_1.\n\\]\nThe remaining terms cancel:\n\\[\n\\begin{aligned}\n&bx_1(c\\ell_2-ax_2)+cx_2(ax_1+b\\ell_1)\\\\\n&\\quad -cx_1(ax_2+b\\ell_2)-bx_2(c\\ell_1-ax_1)=0.\n\\end{aligned}\n\\]\nHence\n\\[\n0=(b+c)(Q_1\\ell_2-Q_2\\ell_1).\n\\]\nSince \\(b+c>0\\), we get\n\\[\nQ_1\\ell_2-Q_2\\ell_1=0.\n\\]\n\nNow simplify this last expression:\n\\[\n\\begin{aligned}\nQ_1\\ell_2-Q_2\\ell_1\n&=\\ell_2(x_1^2+\\ell_1^2-a\\ell_1)-\\ell_1(x_2^2+\\ell_2^2-a\\ell_2)\\\\\n&=\\ell_2x_1^2-\\ell_1x_2^2+\\ell_1\\ell_2(\\ell_1-\\ell_2).\n\\end{aligned}\n\\]\nSubstituting\n\\[\nx_1=r+m,\\quad x_2=r-m,\\quad \\ell_1=h-n,\\quad \\ell_2=h+n,\n\\]\nwe obtain\n\\[\n\\begin{aligned}\nQ_1\\ell_2-Q_2\\ell_1\n&=(h+n)(r+m)^2-(h-n)(r-m)^2\\\\\n&\\quad +(h^2-n^2)((h-n)-(h+n))\\\\\n&=2n(r^2+m^2)+4mrh+2n(n^2-h^2)\\\\\n&=2\\bigl(n(m^2+n^2+r^2-h^2)+2mrh\\bigr).\n\\end{aligned}\n\\]\nTherefore\n\\[\nn(m^2+n^2+r^2-h^2)+2mrh=0.\n\\]\n\nThis proves the universal constraint for every admissible opposite pair.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "opposite_pair_constraint"
+      ],
+      "downstream_obligations": [
+        "necessary_direction"
+      ]
+    },
+    {
+      "step_index": 5,
+      "description": "Subtract the two polynomial equations and reduce using the universal constraint. For n not equal to 0 and t=m/n, prove the factorization (rt-h)(ht+r)(M(P)t+N(P))=0, where M(P)=2ar-(c-b)s and N(P)=-a^2+2as+bc+(c-b)r. Treat the n=0 case separately and show it leads to the same homogeneous linear condition M(P)m+N(P)n=0 unless one of the same excluded degeneracies occurs.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174203-roadmap-2",
+      "step_id": "20260424_174203-roadmap-2:step:5",
+      "result": null,
+      "claim": "Subtract the two polynomial equations and reduce using the universal constraint. For n not equal to 0 and t=m/n, prove the factorization (rt-h)(ht+r)(M(P)t+N(P))=0, where M(P)=2ar-(c-b)s and N(P)=-a^2+2as+bc+(c-b)r. Treat the n=0 case separately and show it leads to the same homogeneous linear condition M(P)m+N(P)n=0 unless one of the same excluded degeneracies occurs.",
+      "proof_text": "Proof of Step 5.\n\nWrite \\(\\lambda=a-y\\). For \\(W=(x,y)\\), set\n\\[\nQ(W)=x^2+\\lambda^2-a\\lambda.\n\\]\nThen\n\\[\n\\mathcal B(W)=\\frac{Q(W)+bx}{ax+b\\lambda},\\qquad\n\\mathcal C(W)=\\frac{Q(W)-cx}{c\\lambda-ax}.\n\\]\nFor\n\\[\nU=P+d=(r+m,s+n),\\qquad V=P-d=(r-m,s-n),\n\\]\nwe have \\(\\lambda_U=h-n,\\lambda_V=h+n\\), where \\(h=a-s\\). Put\n\\[\nx_+=r+m,\\quad \\lambda_+=h-n,\\quad Q_+=x_+^2+\\lambda_+^2-a\\lambda_+,\n\\]\n\\[\nx_-=r-m,\\quad \\lambda_-=h+n,\\quad Q_-=x_-^2+\\lambda_-^2-a\\lambda_-.\n\\]\nThe two polynomial equations from Step 3 are\n\\[\nE_1=(Q_+ + bx_+)(c\\lambda_- - ax_-)\n      -(Q_- - cx_-)(ax_+ + b\\lambda_+)=0,\n\\]\n\\[\nE_2=(Q_+ - cx_+)(ax_- + b\\lambda_-)\n      -(Q_- + bx_-)(c\\lambda_+ - ax_+)=0.\n\\]\nLet \\(S=E_1-E_2\\). Step 4 gives\n\\[\nn(m^2+n^2+r^2-h^2)+2mrh=0. \\tag{1}\n\\]\n\nAssume first that \\(n\\neq 0\\), and put \\(t=m/n\\). Then (1) becomes\n\\[\nn^2(1+t^2)+r^2-h^2+2rht=0. \\tag{2}\n\\]\nAlso, since \\(s=a-h\\),\n\\[\nM=2ar-(c-b)(a-h),\\qquad\nN=a^2-2ah+bc+(c-b)r.\n\\]\nA direct expansion of \\(S=E_1-E_2\\), after substituting \\(m=nt\\), gives the polynomial identity\n\\[\n(1+t^2)S+4(rt-h)(ht+r)(Mt+N)\n\\]\n\\[\n=2\\bigl(M(t^2-1)+2Nt\\bigr)\n\\bigl(n^2(1+t^2)+r^2-h^2+2rht\\bigr).\n\\]\nBut \\(S=0\\) and the last factor is \\(0\\) by (2). Hence\n\\[\n(rt-h)(ht+r)(Mt+N)=0,\n\\]\nas required.\n\nNow suppose \\(n=0\\). Since \\(d\\neq 0\\), we have \\(m\\neq 0\\). The universal constraint (1) gives\n\\[\n2mrh=0,\n\\]\nso \\(rh=0\\).\n\nIf \\(r=0\\), then substituting \\(n=r=0\\) into \\(S=0\\) gives\n\\[\n0=S=2(a-h)(b-c)(h^2+m^2).\n\\]\nHere \\(a-h=s>0\\), \\(h^2+m^2>0\\), and \\(b-c\\neq 0\\) because \\(c^2>b^2\\) and \\(b+c>0\\). Contradiction. Thus this branch gives no admissible pair.\n\nIf \\(h=0\\), then substituting \\(n=h=0\\) into \\(S=0\\) gives\n\\[\n0=S=-2a(r-m)(r+m)(b-c+2r).\n\\]\nBut in this case\n\\[\nM=2ar-(c-b)a=a(b-c+2r).\n\\]\nHence, unless \\(r=m\\) or \\(r=-m\\), we get \\(M=0\\), and therefore\n\\[\nMm+Nn=Mm=0.\n\\]\nIf \\(r=m\\), then\n\\[\nV=P-d=(r-m,a)=(0,a)=A;\n\\]\nif \\(r=-m\\), then\n\\[\nU=P+d=(r+m,a)=(0,a)=A.\n\\]\nThese are exactly the excluded vertex-at-\\(A\\) degeneracies.\n\nThus the \\(n=0\\) case also yields the homogeneous linear condition\n\\[\nM(P)m+N(P)n=0\n\\]\nunless an excluded degeneracy occurs. This proves Step 5.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "step5_factor_or_linear_condition"
+      ],
+      "downstream_obligations": [
+        "necessary_direction",
+        "boundary_or_small_cases"
+      ]
+    },
+    {
+      "step_index": 6,
+      "description": "Exclude the two spurious factors. Show that rt-h=0 is incompatible with a real nonzero admissible d after using the universal constraint, except for the impossible case P=A; and ht+r=0 forces d to be parallel and equal in length to AP, so one of U,V is A, impossible for an interior parallelogram. Conclude that every valid opposite-pair direction d satisfies M(P)m+N(P)n=0.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174203-roadmap-2",
+      "step_id": "20260424_174203-roadmap-2:step:6",
+      "result": null,
+      "claim": "Exclude the two spurious factors. Show that rt-h=0 is incompatible with a real nonzero admissible d after using the universal constraint, except for the impossible case P=A; and ht+r=0 forces d to be parallel and equal in length to AP, so one of U,V is A, impossible for an interior parallelogram. Conclude that every valid opposite-pair direction d satisfies M(P)m+N(P)n=0.",
+      "proof_text": "Let \\(U=P+d\\), \\(V=P-d\\), where \\(d=(m,n)\\ne(0,0)\\), and write \\(h=a-s\\). Since \\(U,V\\) are interior points of the triangle and the triangle is convex, \\(P=(r,s)\\) is also interior, so\n\\[\n0<s<a,\\qquad h=a-s>0.\n\\]\n\nAssume first that \\(n\\ne0\\), and put \\(t=m/n\\). By Step 4,\n\\[\n(1+t^2)n^2+r^2-h^2+2trh=0. \\tag{1}\n\\]\nBy Step 5,\n\\[\n(rt-h)(ht+r)(M(P)t+N(P))=0. \\tag{2}\n\\]\n\nWe exclude the first two factors.\n\nIf \\(rt-h=0\\), then \\(rm=hn\\). If \\(r=0\\), then \\(h=0\\), hence \\(P=A\\), impossible because \\(P\\) is interior. If \\(r\\ne0\\), then \\(t=h/r\\). Substituting in (1) gives\n\\[\n0=\\left(1+\\frac{h^2}{r^2}\\right)n^2+r^2-h^2+2h^2\n=\\frac{r^2+h^2}{r^2}n^2+r^2+h^2,\n\\]\nwhich is strictly positive, contradiction. Thus \\(rt-h\\ne0\\).\n\nIf \\(ht+r=0\\), then \\(hm+rn=0\\). Hence \\(d=(m,n)\\) is parallel to\n\\[\nA-P=(-r,h),\n\\]\nbecause\n\\[\n\\det(d,A-P)=mh+rn=0.\n\\]\nSubstituting \\(t=-r/h\\) in (1) gives\n\\[\n0=\\left(1+\\frac{r^2}{h^2}\\right)n^2+r^2-h^2-2r^2\n=\\frac{r^2+h^2}{h^2}n^2-(r^2+h^2).\n\\]\nSince \\(r^2+h^2>0\\), this implies \\(n^2=h^2\\), and then \\(m=-rn/h\\). Therefore\n\\[\nd=(-r,h)=A-P\n\\quad\\text{or}\\quad\nd=(r,-h)=-(A-P).\n\\]\nSo either \\(U=P+d=A\\) or \\(V=P-d=A\\), impossible for an admissible interior opposite pair. Thus \\(ht+r\\ne0\\).\n\nTherefore the third factor in (2) must vanish:\n\\[\nM(P)t+N(P)=0.\n\\]\nMultiplying by \\(n\\ne0\\),\n\\[\nM(P)m+N(P)n=0.\n\\]\n\nIt remains only to rule out \\(n=0\\). Then \\(m\\ne0\\), and the universal constraint gives\n\\[\n2mrh=0.\n\\]\nSince \\(m\\ne0\\) and \\(h>0\\), we get \\(r=0\\). Put\n\\[\nK=m^2+h^2-ah.\n\\]\nThe equation \\(\\mathcal B(P+d)=\\mathcal C(P-d)\\) becomes\n\\[\n\\frac{K+bm}{am+bh}=\\frac{K+cm}{ch+am}.\n\\]\nCross-multiplying and simplifying,\n\\[\n(K+bm)(ch+am)=(K+cm)(am+bh),\n\\]\nso\n\\[\n(c-b)(hK-am^2)=0.\n\\]\nBut \\(c^2>b^2\\) and \\(b+c>0\\), hence \\(c-b>0\\). Thus\n\\[\nhK-am^2=0.\n\\]\nUsing \\(K=m^2+h^2-ah\\),\n\\[\n0=h(m^2+h^2-ah)-am^2\n=(h-a)(m^2+h^2)\n=-s(m^2+h^2),\n\\]\nwhich is impossible because \\(s>0\\) and \\(m^2+h^2>0\\).\n\nHence every admissible opposite-pair direction has \\(n\\ne0\\), and for every such direction we have proved\n\\[\n\\boxed{M(P)m+N(P)n=0}.\n\\]",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "admissible_direction_linear_constraint"
+      ],
+      "downstream_obligations": [
+        "necessary_direction",
+        "boundary_or_small_cases",
+        "final_target_link"
+      ]
+    },
+    {
+      "step_index": 7,
+      "description": "Apply the linear direction condition to both diagonal directions d1 and d2. Since d1 and d2 are non-parallel, the only linear form vanishing on both is the zero form; hence M(P)=0 and N(P)=0.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174203-roadmap-2",
+      "step_id": "20260424_174203-roadmap-2:step:7",
+      "result": null,
+      "claim": "Apply the linear direction condition to both diagonal directions d1 and d2. Since d1 and d2 are non-parallel, the only linear form vanishing on both is the zero form; hence M(P)=0 and N(P)=0.",
+      "proof_text": "For the opposite pair \\(X,Z\\), write\n\\[\nX=P+d_1,\\qquad Z=P-d_1,\\qquad d_1=(m_1,n_1).\n\\]\nThe given angle conditions\n\\[\n\\angle AXB=\\angle AZC,\\qquad \\angle AZB=\\angle AXC\n\\]\nare exactly the admissible opposite-pair conditions from Step 6. Therefore Step 6 gives\n\\[\nM(P)m_1+N(P)n_1=0.\n\\]\n\nSimilarly, for the opposite pair \\(Y,T\\), write\n\\[\nY=P+d_2,\\qquad T=P-d_2,\\qquad d_2=(m_2,n_2).\n\\]\nThe given angle conditions\n\\[\n\\angle AYB=\\angle ATC,\\qquad \\angle ATB=\\angle AYC\n\\]\nagain match the hypotheses of Step 6, so\n\\[\nM(P)m_2+N(P)n_2=0.\n\\]\n\nThus the vector \\((M(P),N(P))\\) is orthogonal to both \\(d_1\\) and \\(d_2\\):\n\\[\n\\begin{pmatrix}\nm_1 & n_1\\\\\nm_2 & n_2\n\\end{pmatrix}\n\\begin{pmatrix}\nM(P)\\\\\nN(P)\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n0\\\\\n0\n\\end{pmatrix}.\n\\]\n\nBecause the parallelogram is nondegenerate, its two diagonals are not parallel, so \\(d_1\\) and \\(d_2\\) are nonparallel. Hence\n\\[\nm_1n_2-m_2n_1\\ne 0,\n\\]\nand the above \\(2\\times2\\) matrix is invertible. Therefore its kernel is trivial, forcing\n\\[\nM(P)=0,\\qquad N(P)=0.\n\\]\n\nSo the two scalar equations are\n\\[\n2ar-(c-b)s=0\n\\]\nand\n\\[\n-a^2+2as+bc+(c-b)r=0.\n\\]\n\nThis proves Step 7.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "parallelogram_center_equations"
+      ],
+      "downstream_obligations": [
+        "necessary_direction",
+        "final_target_link"
+      ]
+    },
+    {
+      "step_index": 8,
+      "description": "Solve M(P)=N(P)=0 explicitly to obtain r=(c-b)(a^2-bc)/(4a^2+(c-b)^2) and s=2a(a^2-bc)/(4a^2+(c-b)^2).",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174203-roadmap-2",
+      "step_id": "20260424_174203-roadmap-2:step:8",
+      "result": null,
+      "claim": "Solve M(P)=N(P)=0 explicitly to obtain r=(c-b)(a^2-bc)/(4a^2+(c-b)^2) and s=2a(a^2-bc)/(4a^2+(c-b)^2).",
+      "proof_text": "From Step 7 we have\n\n\\[\nM(P)=0,\\qquad N(P)=0,\n\\]\n\nwhere\n\n\\[\nM(P)=2ar-(c-b)s\n\\]\n\nand\n\n\\[\nN(P)=-a^2+2as+bc+(c-b)r.\n\\]\n\nThus \\(r,s\\) satisfy the linear system\n\n\\[\n2ar-(c-b)s=0\n\\tag{1}\n\\]\n\nand\n\n\\[\n(c-b)r+2as=a^2-bc.\n\\tag{2}\n\\]\n\nEquivalently,\n\n\\[\n\\begin{pmatrix}\n2a & -(c-b)\\\\\nc-b & 2a\n\\end{pmatrix}\n\\begin{pmatrix}\nr\\\\\ns\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n0\\\\\na^2-bc\n\\end{pmatrix}.\n\\]\n\nThe determinant of the coefficient matrix is\n\n\\[\n(2a)(2a)-\\bigl(-(c-b)\\bigr)(c-b)\n=\n4a^2+(c-b)^2.\n\\]\n\nSince \\(a>0\\), this determinant is strictly positive, so the system has a unique solution.\n\nBy Cramer’s rule,\n\n\\[\nr=\n\\frac{\n\\begin{vmatrix}\n0 & -(c-b)\\\\\na^2-bc & 2a\n\\end{vmatrix}\n}{\n4a^2+(c-b)^2\n}\n=\n\\frac{(c-b)(a^2-bc)}{4a^2+(c-b)^2}.\n\\]\n\nSimilarly,\n\n\\[\ns=\n\\frac{\n\\begin{vmatrix}\n2a & 0\\\\\nc-b & a^2-bc\n\\end{vmatrix}\n}{\n4a^2+(c-b)^2\n}\n=\n\\frac{2a(a^2-bc)}{4a^2+(c-b)^2}.\n\\]\n\nTherefore\n\n\\[\n\\boxed{\nr=\\frac{(c-b)(a^2-bc)}{4a^2+(c-b)^2},\n\\qquad\ns=\\frac{2a(a^2-bc)}{4a^2+(c-b)^2}.\n}\n\\]\n\nThis proves Step 8.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "solve_rs_from_MN_zero"
+      ],
+      "downstream_obligations": [
+        "necessary_direction"
+      ]
+    },
+    {
+      "step_index": 9,
+      "description": "Compute O=((c-b)/2,(a^2-bc)/(2a)). For a^2 not equal to bc, write the equation of the circle through B, O, C and substitute the coordinates of P from the previous step to verify the equation identically. If a^2=bc, then O lies on BC and the same equations give P=(0,0), which lies on the degenerate limiting circle line BOC; otherwise this right-angle case is excluded by the phrase circumcircle of triangle BOC.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174203-roadmap-2",
+      "step_id": "20260424_174203-roadmap-2:step:9",
+      "result": null,
+      "claim": "Compute O=((c-b)/2,(a^2-bc)/(2a)). For a^2 not equal to bc, write the equation of the circle through B, O, C and substitute the coordinates of P from the previous step to verify the equation identically. If a^2=bc, then O lies on BC and the same equations give P=(0,0), which lies on the degenerate limiting circle line BOC; otherwise this right-angle case is excluded by the phrase circumcircle of triangle BOC.",
+      "proof_text": "Proof of Step 9.\n\nLet\n\\[\n\\Delta=c-b,\\qquad \\alpha=a^2-bc,\\qquad L=4a^2+\\Delta^2.\n\\]\nBy Step 8,\n\\[\nP=(r,s)=\\left(\\frac{\\Delta\\alpha}{L},\\frac{2a\\alpha}{L}\\right).\n\\]\n\nFirst compute the circumcenter \\(O\\) of \\(\\triangle ABC\\). Since \\(B=(-b,0)\\) and \\(C=(c,0)\\), the perpendicular bisector of \\(BC\\) is\n\\[\nx=\\frac{c-b}{2}=\\frac{\\Delta}{2}.\n\\]\nWrite \\(O=(\\Delta/2,k)\\). From \\(OA=OB\\),\n\\[\n\\left(\\frac{\\Delta}{2}\\right)^2+(k-a)^2\n=\n\\left(\\frac{b+c}{2}\\right)^2+k^2.\n\\]\nThus\n\\[\n-2ak+a^2=bc,\n\\]\nso\n\\[\nk=\\frac{a^2-bc}{2a}=\\frac{\\alpha}{2a}.\n\\]\nHence\n\\[\nO=\\left(\\frac{c-b}{2},\\frac{a^2-bc}{2a}\\right).\n\\]\n\nAssume first that \\(\\alpha\\ne0\\), so \\(B,O,C\\) are not collinear. Define\n\\[\n\\Phi(x,y)=x^2+y^2-\\Delta x-bc.\n\\]\nEvery circle through \\(B\\) and \\(C\\) has equation\n\\[\n\\Phi(x,y)+\\lambda y=0,\n\\]\nbecause substituting \\(B=(-b,0)\\) and \\(C=(c,0)\\) forces the coefficients of \\(x\\) and the constant term to be \\(-\\Delta\\) and \\(-bc\\).\n\nSince \\(O_y=\\alpha/(2a)\\ne0\\), the circle through \\(B,O,C\\) is determined by\n\\[\n\\frac{\\Phi(x,y)}{y}=\\frac{\\Phi(O)}{O_y}.\n\\]\nSo it is enough to prove\n\\[\n\\frac{\\Phi(P)}{s}=\\frac{\\Phi(O)}{O_y}.\n\\]\n\nNow\n\\[\n\\Phi(O)\n=\n\\frac{\\Delta^2}{4}+\\frac{\\alpha^2}{4a^2}-\\frac{\\Delta^2}{2}-bc\n=\n\\frac{\\alpha^2}{4a^2}-\\frac{(b+c)^2}{4},\n\\]\nhence\n\\[\n\\frac{\\Phi(O)}{O_y}\n=\n\\frac{\\alpha^2-a^2(b+c)^2}{2a\\alpha}.\n\\]\n\nAlso,\n\\[\nr^2+s^2\n=\n\\frac{\\alpha^2(\\Delta^2+4a^2)}{L^2}\n=\n\\frac{\\alpha^2}{L}.\n\\]\nTherefore\n\\[\n\\Phi(P)\n=\n\\frac{\\alpha^2}{L}-\\frac{\\alpha\\Delta^2}{L}-bc\n=\n\\frac{\\alpha^2-\\alpha\\Delta^2-bcL}{L}.\n\\]\nSince \\(s=2a\\alpha/L\\),\n\\[\n\\frac{\\Phi(P)}s\n=\n\\frac{\\alpha^2-\\alpha\\Delta^2-bcL}{2a\\alpha}.\n\\]\nBut\n\\[\n\\alpha\\Delta^2+bcL\n=\n(a^2-bc)\\Delta^2+bc(4a^2+\\Delta^2)\n=\na^2(\\Delta^2+4bc)\n=\na^2(b+c)^2.\n\\]\nThus\n\\[\n\\frac{\\Phi(P)}s\n=\n\\frac{\\alpha^2-a^2(b+c)^2}{2a\\alpha}\n=\n\\frac{\\Phi(O)}{O_y}.\n\\]\nSo \\(P\\) lies on the circle through \\(B,O,C\\).\n\nFinally, if \\(\\alpha=a^2-bc=0\\), then\n\\[\nO=\\left(\\frac{c-b}{2},0\\right)\n\\]\nlies on \\(BC\\), and Step 8 gives\n\\[\nP=(0,0).\n\\]\nThus \\(P\\) lies on the line \\(BC\\), the degenerate limiting circle through \\(B,O,C\\). If “circumcircle of triangle \\(BOC\\)” is taken literally as a genuine circle, this right-angle case is excluded by the non-collinearity required for \\(\\triangle BOC\\).",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "step9_P_on_BOC_circumcircle"
+      ],
+      "downstream_obligations": [
+        "final_target_link",
+        "boundary_or_small_cases"
+      ]
+    }
+  ],
+  "proved_propositions": [
+    {
+      "prop_id": "unit_circumcircle_parallelogram_normalization",
+      "statement": "For a nondegenerate triangle \\(ABC\\) with circumcenter \\(O\\) and radius \\(R>0\\), the direct similarity \\(P\\mapsto(P-O)/R\\) permits WLOG \\(O=0\\), \\(|a|=|b|=|c|=1\\), preserves the hypotheses and desired circle incidence, and for parallelogram \\(XYZT\\) with diagonal midpoint \\(p\\), one has \\(z=2p-x\\) and \\(t=2p-y\\).",
+      "source": "Roadmap 1, step 1",
+      "source_roadmap_id": "20260424_174203-roadmap-1",
+      "source_step_id": "20260424_174203-roadmap-1:step:1",
+      "note_id": "proof:unit_circumcircle_parallelogram_normalization",
+      "suspect": false
+    },
+    {
+      "prop_id": "coordinate_normalization",
+      "statement": "After a similarity, the configuration may be written with \\(A=(0,a)\\), \\(a>0\\), \\(B=(-b,0)\\), \\(C=(c,0)\\), \\(b+c>0\\), \\(c^2>b^2\\); and for nondegenerate parallelogram \\(XYZT\\), with center \\(P=(r,s)\\), there are nonparallel \\(d_1,d_2\\) such that \\(X=P+d_1,\\ Z=P-d_1,\\ Y=P+d_2,\\ T=P-d_2\\).",
+      "source": "Roadmap 2, step 1",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:1",
+      "note_id": "proof:coordinate_normalization",
+      "suspect": false
+    },
+    {
+      "prop_id": "cot_AUB_AUC_formulas",
+      "statement": "For \\(A=(0,a)\\), \\(B=(-b,0)\\), \\(C=(c,0)\\) with \\(a,b,c>0\\) and interior \\(U=(x,y)\\), \\(a(x+b)-by>0\\), \\(a(c-x)-cy>0\\), \\(\\cot\\angle AUB=\\frac{x(x+b)+y^2-ay}{a(x+b)-by}\\), \\(\\cot\\angle AUC=\\frac{x^2-cx+y^2-ay}{a(c-x)-cy}\\), and \\(\\angle AUB=\\angle AUC\\) iff these two cotangents are equal.",
+      "source": "Roadmap 2, step 2",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:2",
+      "note_id": "proof:cot_AUB_AUC_formulas",
+      "suspect": false
+    },
+    {
+      "prop_id": "opposite_pair_angle_swap_polynomial_equiv",
+      "statement": "For any admissible opposite pair \\(U=P+d,\\ V=P-d\\) inside \\(\\triangle ABC\\), the angle-swap conditions \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) are equivalent to \\(\\mathcal B(P+d)=\\mathcal C(P-d)\\) and \\(\\mathcal C(P+d)=\\mathcal B(P-d)\\), equivalently to the two stated cross-multiplied polynomial equations since all denominators are positive.",
+      "source": "Roadmap 2, step 3",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:3",
+      "note_id": "proof:opposite_pair_angle_swap_polynomial_equiv",
+      "suspect": false
+    },
+    {
+      "prop_id": "opposite_pair_constraint",
+      "statement": "For every admissible opposite pair \\(U=P+d,V=P-d\\) with \\(P=(r,s)\\), \\(d=(m,n)\\), and \\(h=a-s\\), one has \\(n(m^2+n^2+r^2-h^2)+2mrh=0\\).",
+      "source": "Roadmap 2, step 4",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:4",
+      "note_id": "proof:opposite_pair_constraint",
+      "suspect": false
+    },
+    {
+      "prop_id": "step5_factor_or_linear_condition",
+      "statement": "Under the Step 3 equations \\(E_1=E_2=0\\) and the Step 4 constraint, with \\(P=(r,s)\\), \\(d=(m,n)\\), \\(h=a-s\\), \\(M=2ar-(c-b)(a-h)\\), and \\(N=a^2-2ah+bc+(c-b)r\\), if \\(n\\ne0\\) and \\(t=m/n\\) then \\((rt-h)(ht+r)(Mt+N)=0\\); if \\(n=0\\), then \\(Mm+Nn=0\\) unless \\(P\\pm d=A\\).",
+      "source": "Roadmap 2, step 5",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:5",
+      "note_id": "proof:step5_factor_or_linear_condition",
+      "suspect": false
+    },
+    {
+      "prop_id": "admissible_direction_linear_constraint",
+      "statement": "For any admissible interior opposite pair \\(U=P+d,\\ V=P-d\\) with \\(P=(r,s)\\), \\(d=(m,n)\\ne(0,0)\\), under the standing assumptions \\(c^2>b^2\\) and \\(b+c>0\\), one has \\(n\\ne0\\) and \\(M(P)m+N(P)n=0\\).",
+      "source": "Roadmap 2, step 6",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:6",
+      "note_id": "proof:admissible_direction_linear_constraint",
+      "suspect": false
+    },
+    {
+      "prop_id": "parallelogram_center_equations",
+      "statement": "If \\(X,Y,Z,T\\) form a nondegenerate parallelogram with center \\(P=(r,s)\\), and the opposite pairs \\(X,Z\\) and \\(Y,T\\) satisfy \\(\\angle AXB=\\angle AZC,\\ \\angle AZB=\\angle AXC,\\ \\angle AYB=\\angle ATC,\\ \\angle ATB=\\angle AYC\\), then \\(M(P)=N(P)=0\\), equivalently \\(2ar-(c-b)s=0\\) and \\(-a^2+2as+bc+(c-b)r=0\\).",
+      "source": "Roadmap 2, step 7",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:7",
+      "note_id": "proof:parallelogram_center_equations",
+      "suspect": false
+    },
+    {
+      "prop_id": "solve_rs_from_MN_zero",
+      "statement": "If \\(a>0\\) and \\(2ar-(c-b)s=0,\\ (c-b)r+2as=a^2-bc\\), then \\(r=\\frac{(c-b)(a^2-bc)}{4a^2+(c-b)^2}\\) and \\(s=\\frac{2a(a^2-bc)}{4a^2+(c-b)^2}\\).",
+      "source": "Roadmap 2, step 8",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:8",
+      "note_id": "proof:solve_rs_from_MN_zero",
+      "suspect": false
+    },
+    {
+      "prop_id": "step9_P_on_BOC_circumcircle",
+      "statement": "With \\(A=(0,a)\\), \\(B=(-b,0)\\), \\(C=(c,0)\\), \\(\\Delta=c-b\\), \\(\\alpha=a^2-bc\\), \\(L=4a^2+\\Delta^2\\), \\(O=(\\Delta/2,\\alpha/(2a))\\), and \\(P=(\\Delta\\alpha/L,2a\\alpha/L)\\), if \\(\\alpha\\ne0\\) then \\(P\\) lies on the circumcircle of \\(\\triangle BOC\\); if \\(\\alpha=0\\), then \\(B,O,C,P\\) are collinear.",
+      "source": "Roadmap 2, step 9",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:9",
+      "note_id": "proof:step9_P_on_BOC_circumcircle",
+      "suspect": false
+    }
+  ],
+  "refuted_propositions": [
+    {
+      "step_index": 2,
+      "description": "For a general pair u,v with v=2p-u, translate the two angle conditions into directed-angle realness conditions: ((a-u)(c-v))/((b-u)(a-v)) is real and ((a-v)(c-u))/((b-v)(a-u)) is real, with the positive branch selected by the fact that the points lie inside triangle ABC.",
+      "diagnosis": "FALSE_PROPOSITION",
+      "explanation": "The candidate shows the stated ratios encode supplementary angle conditions, not the requested equal-angle conditions, under the standard directed-angle interpretation for interior points. Thus it does not prove the exact step; it argues the roadmap’s Step 2 formulas are false.",
+      "false_claim": "The claim that \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) translate to \\(\\frac{(a-u)(c-v)}{(b-u)(a-v)}\\in\\mathbb R\\) and \\(\\frac{(a-v)(c-u)}{(b-v)(a-u)}\\in\\mathbb R\\)."
+    }
+  ],
+  "previous_roadmaps": [
+    {
+      "name": "Roadmap 1",
+      "approach": "Use complex coordinates with the circumcircle of ABC as the unit circle and eliminate the two parallelogram vertices.",
+      "failure_reason": "Step 2 failed and was critical. 1/8 steps proved.",
+      "roadmap_id": "20260424_174203-roadmap-1",
+      "achieved": [
+        "unit_circumcircle_parallelogram_normalization"
+      ],
+      "lesson": "Critical step 2 failed: For a general pair u,v with v=2p-u, translate the two angle conditions into directed-angle realness conditions: ((a-u)(c-v))/((b-u)(a-v)) is real and ((a-v)(c-u))/((b-v)(a-u)) is real, with the positive branch selected by the fact that the points lie inside triangle ABC.",
+      "artifact_summaries": [
+        "Apply a similarity so that O is the origin and the circumcircle of ABC is |z|=1. [informally_justified] [DEBT: temporary_hole]",
+        "For a general pair u,v with v=2p-u, translate the two angle conditions into dire [informally_justified] [DEBT: temporary_hole]"
+      ],
+      "review_rejected": false,
+      "failed_steps": [
+        {
+          "step_index": 2,
+          "description": "For a general pair u,v with v=2p-u, translate the two angle conditions into directed-angle realness conditions: ((a-u)(c-v))/((b-u)(a-v)) is real and ((a-v)(c-u))/((b-v)(a-u)) is real, with the positive branch selected by the fact that the points lie inside triangle ABC.",
+          "diagnosis": "FALSE_PROPOSITION",
+          "explanation": "The candidate shows the stated ratios encode supplementary angle conditions, not the requested equal-angle conditions, under the standard directed-angle interpretation for interior points. Thus it does not prove the exact step; it argues the roadmap’s Step 2 formulas are false.",
+          "false_claim": "The claim that \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) translate to \\(\\frac{(a-u)(c-v)}{(b-u)(a-v)}\\in\\mathbb R\\) and \\(\\frac{(a-v)(c-u)}{(b-v)(a-u)}\\in\\mathbb R\\)."
+        }
+      ]
+    }
+  ],
+  "runner_up_roadmaps": [],
+  "handoff": null,
+  "formal_artifacts": [
+    {
+      "claim": "Apply a similarity so that O is the origin and the circumcircle of ABC is |z|=1. Denote the affixes of A,B,C,X,Y,Z,T and the diagonal midpoint by a,b,c,x,y,z,t,p, so z=2p-x and t=2p-y.",
+      "proof_text": "Let \\(R\\) be the circumradius of \\(\\triangle ABC\\). Since \\(A,B,C\\) are non-collinear, \\(R>0\\). Identify the plane with the complex plane after choosing an orientation-preserving orthonormal coordinate system with origin at \\(O\\), and then apply the direct similarity\n\\[\nP\\longmapsto \\frac{P-O}{R}.\n\\]\nThis sends \\(O\\) to \\(0\\) and sends the circumcircle of \\(\\triangle ABC\\) to the unit circle \\(|w|=1\\). Thus, if the images of \\(A,B,C\\) have affixes \\(a,b,c\\), then\n\\[\n|a|=|b|=|c|=1.\n\\]\n\nThis transformation is a similarity, so it preserves directed angles, ratios of lengths, parallelograms, midpoints, betweenness, and the property of lying inside \\(\\triangle ABC\\). Therefore the given angle conditions and the condition that \\(XYZT\\) is a parallelogram inside the triangle are unchanged in the normalized picture. Also, the desired conclusion is preserved: a point lies on the circumcircle of \\(BOC\\) in the original plane if and only if its image lies on the circumcircle through \\(b,0,c\\).\n\nNow denote by\n\\[\nx,y,z,t\n\\]\nthe affixes of \\(X,Y,Z,T\\), respectively, and let \\(p\\) be the affix of the intersection of the diagonals \\(XZ\\) and \\(YT\\). Since \\(XYZT\\) is a parallelogram, its diagonals bisect each other. Hence their common intersection is the midpoint of both \\(XZ\\) and \\(YT\\). In complex coordinates, midpoint affixes are arithmetic means, so\n\\[\np=\\frac{x+z}{2}=\\frac{y+t}{2}.\n\\]\nTherefore\n\\[\nz=2p-x,\\qquad t=2p-y.\n\\]\n\nThus, without loss of generality, we may work in complex coordinates with \\(O=0\\), the circumcircle of \\(ABC\\) equal to \\(|w|=1\\), affixes \\(a,b,c,x,y,z,t,p\\), and\n\\[\n|a|=|b|=|c|=1,\\qquad z=2p-x,\\qquad t=2p-y.\n\\]\nThis proves Step 1.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "For a general pair u,v with v=2p-u, translate the two angle conditions into directed-angle realness conditions: ((a-u)(c-v))/((b-u)(a-v)) is real and ((a-v)(c-u))/((b-v)(a-u)) is real, with the positive branch selected by the fact that the points lie inside triangle ABC.",
+      "proof_text": "Step 2 is not correct as stated, so it cannot be proved rigorously under the usual meaning of the angles.\n\nAssume \\(A,B,C\\) are counterclockwise and \\(U,V\\) are interior points. For any interior point \\(Q\\),\n\n\\[\n\\arg \\frac{b-q}{a-q}= \\angle AQB,\\qquad\n\\arg \\frac{c-q}{a-q}= -\\angle AQC,\n\\]\n\nbecause \\(Q\\) lies on the same side of \\(AB\\) as \\(C\\), but on the same side of \\(AC\\) as \\(B\\), giving opposite orientations for the two directed angles.\n\nHence\n\n\\[\n\\arg\\frac{(b-u)(c-v)}{(a-u)(a-v)}\n=\n\\angle AUB-\\angle AVC.\n\\]\n\nTherefore\n\n\\[\n\\angle AUB=\\angle AVC\n\\]\n\nis equivalent to\n\n\\[\n\\frac{(b-u)(c-v)}{(a-u)(a-v)}\\in \\mathbb R_{>0}.\n\\]\n\nSimilarly,\n\n\\[\n\\angle AVB=\\angle AUC\n\\]\n\nis equivalent to\n\n\\[\n\\frac{(b-v)(c-u)}{(a-v)(a-u)}\\in \\mathbb R_{>0}.\n\\]\n\nThese are the realness conditions selected by the inside-triangle branch.\n\nBy contrast, the first ratio in the proposed Step 2 satisfies\n\n\\[\n\\arg\\frac{(a-u)(c-v)}{(b-u)(a-v)}\n=\n-\\angle AUB-\\angle AVC.\n\\]\n\nThus its realness means\n\n\\[\n\\angle AUB+\\angle AVC=\\pi\n\\]\n\nin the nondegenerate interior case, not \\(\\angle AUB=\\angle AVC\\). The second proposed ratio has the same issue.\n\nSo the valid replacement for Step 2 should be:\n\n\\[\n\\boxed{\n\\frac{(b-u)(c-v)}{(a-u)(a-v)}\\in \\mathbb R_{>0},\n\\qquad\n\\frac{(b-v)(c-u)}{(a-v)(a-u)}\\in \\mathbb R_{>0}.\n}\n\\]\n\nThe roadmap’s stated formulas correspond to supplementary angle relations, so later steps depending on them need revision.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Apply a direct similarity and rotation so that A=(0,a), B=(-b,0), C=(c,0), with a>0, b+c>0, and AB<AC giving c^2>b^2. Let P=(r,s) be the common midpoint of the parallelogram diagonals, and write X=P+d1, Z=P-d1, Y=P+d2, T=P-d2, where d1=(m1,n1), d2=(m2,n2) are non-parallel because the parallelogram is nondegenerate.",
+      "proof_text": "Step 1 is valid as a coordinate normalization.\n\nLet \\(H\\) be the foot of the perpendicular from \\(A\\) to the line \\(BC\\). Choose coordinates with origin \\(H\\), \\(x\\)-axis the line \\(BC\\) directed from \\(B\\) to \\(C\\), and positive \\(y\\)-axis pointing into the half-plane containing \\(A\\). This is achieved by a similarity of the plane, and all relevant properties are preserved: angle equalities, parallelograms, midpoint relations, containment in the triangle, circumcenters/circles, and circle incidence.\n\nThus\n\\[\nA=(0,a)\n\\]\nwith \\(a=AH>0\\). Since \\(B,C\\in BC\\), write\n\\[\nB=(-b,0),\\qquad C=(c,0)\n\\]\nfor real numbers \\(b,c\\). Because the \\(x\\)-axis is directed from \\(B\\) to \\(C\\),\n\\[\nc-(-b)=b+c=BC>0.\n\\]\nAlso\n\\[\nAB^2=a^2+b^2,\\qquad AC^2=a^2+c^2.\n\\]\nThe hypothesis \\(AB<AC\\) gives\n\\[\na^2+b^2<a^2+c^2,\n\\]\nhence\n\\[\nb^2<c^2,\n\\]\nor equivalently \\(c^2>b^2\\).\n\nNow let \\(P\\) be the intersection point of the diagonals of the parallelogram \\(XYZT\\). Diagonals of a parallelogram bisect each other, so\n\\[\nP=\\frac{X+Z}{2}=\\frac{Y+T}{2}.\n\\]\nWrite \\(P=(r,s)\\). Define\n\\[\nd_1=X-P=(m_1,n_1),\\qquad d_2=Y-P=(m_2,n_2).\n\\]\nThen, from the midpoint equalities,\n\\[\nZ=2P-X=P-d_1,\\qquad T=2P-Y=P-d_2.\n\\]\nTherefore\n\\[\nX=P+d_1,\\quad Z=P-d_1,\\quad Y=P+d_2,\\quad T=P-d_2.\n\\]\n\nFinally, since \\(XYZT\\) is a genuine nondegenerate parallelogram, its adjacent side vectors are not parallel. The two diagonal directions are therefore not parallel either: if the diagonals \\(XZ\\) and \\(YT\\) were parallel, then the parallelogram would have zero area. Hence \\(d_1\\) and \\(d_2\\) are non-parallel.\n\nThis proves the claimed coordinate setup.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "For an arbitrary interior point U=(x,y), prove the cotangent formulas cot angle AUB = (x(x+b)+y^2-ay)/(a(x+b)-by) and cot angle AUC = (x^2-cx+y^2-ay)/(a(c-x)-cy). Verify that the two denominators are positive for interior points, so equality of the corresponding angles is exactly equality of these cotangents.",
+      "proof_text": "Let \\(U=(x,y)\\) be an interior point of \\(\\triangle ABC\\). Write\n\\[\n\\vec{UA}=(-x,a-y),\\qquad \\vec{UB}=(-b-x,-y),\\qquad \\vec{UC}=(c-x,-y).\n\\]\nFor two nonzero vectors \\(p,q\\) forming an angle \\(\\theta\\in(0,\\pi)\\),\n\\[\n\\cot\\theta=\\frac{p\\cdot q}{|\\det(p,q)|}.\n\\]\n\nFor \\(\\angle AUB\\),\n\\[\n\\vec{UA}\\cdot\\vec{UB}\n=(-x)(-b-x)+(a-y)(-y)\n=x(x+b)+y^2-ay,\n\\]\nand\n\\[\n\\det(\\vec{UA},\\vec{UB})\n=(-x)(-y)-(a-y)(-b-x)\n=a(x+b)-by.\n\\]\nThus, once this determinant is positive,\n\\[\n\\cot\\angle AUB\n=\n\\frac{x(x+b)+y^2-ay}{a(x+b)-by}.\n\\]\n\nFor \\(\\angle AUC\\),\n\\[\n\\vec{UA}\\cdot\\vec{UC}\n=(-x)(c-x)+(a-y)(-y)\n=x^2-cx+y^2-ay,\n\\]\nwhile\n\\[\n\\det(\\vec{UA},\\vec{UC})\n=(-x)(-y)-(a-y)(c-x)\n=-a(c-x)+cy.\n\\]\nHence\n\\[\n|\\det(\\vec{UA},\\vec{UC})|=a(c-x)-cy\n\\]\nprovided this quantity is positive, and therefore\n\\[\n\\cot\\angle AUC\n=\n\\frac{x^2-cx+y^2-ay}{a(c-x)-cy}.\n\\]\n\nIt remains to justify the positivity. Since \\(U\\) is interior, there exist positive barycentric coefficients \\(\\alpha,\\beta,\\gamma>0\\), \\(\\alpha+\\beta+\\gamma=1\\), such that\n\\[\nU=\\alpha A+\\beta B+\\gamma C.\n\\]\nThus\n\\[\nx=-\\beta b+\\gamma c,\\qquad y=\\alpha a.\n\\]\nThen\n\\[\na(x+b)-by\n=a\\bigl(-\\beta b+\\gamma c+b\\bigr)-b\\alpha a\n=a\\bigl(\\gamma c+b(\\alpha+\\gamma)\\bigr)-ab\\alpha\n=a\\gamma(b+c)>0,\n\\]\nbecause \\(a>0\\), \\(\\gamma>0\\), and \\(b+c>0\\). Similarly,\n\\[\na(c-x)-cy\n=a\\bigl(c+\\beta b-\\gamma c\\bigr)-c\\alpha a\n=a\\bigl(\\beta b+c(\\alpha+\\beta)\\bigr)-ac\\alpha\n=a\\beta(b+c)>0.\n\\]\n\nTherefore both displayed denominators are positive for every interior point \\(U\\). Since \\(\\cot\\theta\\) is strictly decreasing, hence injective, on \\((0,\\pi)\\), equality of such angles is exactly equality of their cotangents. This proves Step 2.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "For a general opposite pair U=P+d and V=P-d, with d=(m,n), translate angle AUB=angle AVC and angle AVB=angle AUC into the two cross-multiplied polynomial equations B(P+d)=C(P-d) and C(P+d)=B(P-d), where B and C denote the two cotangent functions from the previous step.",
+      "proof_text": "Let\n\n\\[\n\\mathcal B(x,y)=\\frac{x(x+b)+y^2-ay}{a(x+b)-by},\n\\qquad\n\\mathcal C(x,y)=\\frac{x^2-cx+y^2-ay}{a(c-x)-cy}.\n\\]\n\nBy Step 2, for every interior point \\(W=(x,y)\\),\n\n\\[\n\\mathcal B(W)=\\cot \\angle AWB,\\qquad\n\\mathcal C(W)=\\cot \\angle AWC,\n\\]\n\nand both denominators are positive.\n\nNow take an admissible opposite pair\n\n\\[\nU=P+d=(r+m,s+n),\\qquad V=P-d=(r-m,s-n).\n\\]\n\nSince \\(U,V\\) are vertices of the parallelogram inside \\(\\triangle ABC\\), both are interior points, so Step 2 applies to both.\n\nThe condition\n\n\\[\n\\angle AUB=\\angle AVC\n\\]\n\nis equivalent, because both angles lie in \\((0,\\pi)\\) and \\(\\cot\\) is injective on \\((0,\\pi)\\), to\n\n\\[\n\\cot \\angle AUB=\\cot \\angle AVC.\n\\]\n\nUsing Step 2 at \\(U\\) and \\(V\\), this becomes\n\n\\[\n\\mathcal B(U)=\\mathcal C(V),\n\\]\n\nthat is,\n\n\\[\n\\mathcal B(P+d)=\\mathcal C(P-d).\n\\]\n\nSimilarly,\n\n\\[\n\\angle AVB=\\angle AUC\n\\]\n\nis equivalent to\n\n\\[\n\\cot \\angle AVB=\\cot \\angle AUC,\n\\]\n\nhence to\n\n\\[\n\\mathcal B(V)=\\mathcal C(U),\n\\]\n\nor equivalently\n\n\\[\n\\mathcal C(P+d)=\\mathcal B(P-d).\n\\]\n\nBecause all four denominators are positive, none is zero, so clearing denominators is legitimate and introduces no extra solutions. Explicitly, the first equation is the polynomial identity\n\n\\[\nN_B(P+d)D_C(P-d)=N_C(P-d)D_B(P+d),\n\\]\n\nand the second is\n\n\\[\nN_C(P+d)D_B(P-d)=N_B(P-d)D_C(P+d),\n\\]\n\nwhere\n\n\\[\nN_B(x,y)=x(x+b)+y^2-ay,\\quad D_B(x,y)=a(x+b)-by,\n\\]\n\n\\[\nN_C(x,y)=x^2-cx+y^2-ay,\\quad D_C(x,y)=a(c-x)-cy.\n\\]\n\nThus the two angle-swap conditions for the opposite pair \\(U=P+d,\\ V=P-d\\) translate exactly into the two cross-multiplied polynomial equations\n\n\\[\n\\mathcal B(P+d)=\\mathcal C(P-d),\\qquad\n\\mathcal C(P+d)=\\mathcal B(P-d).\n\\]\n\nThis proves Step 3.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Add the two polynomial equations and simplify. With h=a-s, prove the universal constraint n(m^2+n^2+r^2-h^2)+2mrh=0 for every admissible opposite pair.",
+      "proof_text": "Proof of Step 4.\n\nLet \\(U=P+d\\) and \\(V=P-d\\). Write\n\\[\nU=(r+m,s+n),\\qquad V=(r-m,s-n),\n\\]\nand set \\(h=a-s\\). For a point \\(W=(x,y)\\), put\n\\[\n\\ell(W)=a-y,\\qquad Q(W)=x^2+y^2-ay=x^2+\\ell(W)^2-a\\ell(W).\n\\]\nThen the numerator and denominator of the two cotangent functions can be written as\n\\[\nN_B=Q+bx,\\quad D_B=ax+b\\ell,\n\\]\n\\[\nN_C=Q-cx,\\quad D_C=c\\ell-ax.\n\\]\n\nFor \\(U\\), write\n\\[\nx_1=r+m,\\qquad \\ell_1=h-n,\\qquad Q_1=x_1^2+\\ell_1^2-a\\ell_1,\n\\]\nand for \\(V\\), write\n\\[\nx_2=r-m,\\qquad \\ell_2=h+n,\\qquad Q_2=x_2^2+\\ell_2^2-a\\ell_2.\n\\]\n\nBy Step 3, the two cross-multiplied equations are\n\\[\n(Q_1+bx_1)(c\\ell_2-ax_2)-(Q_2-cx_2)(ax_1+b\\ell_1)=0\n\\]\nand\n\\[\n(Q_1-cx_1)(ax_2+b\\ell_2)-(Q_2+bx_2)(c\\ell_1-ax_1)=0.\n\\]\n\nAdd them. The \\(Q_1\\)-terms give\n\\[\nQ_1\\bigl((c\\ell_2-ax_2)+(ax_2+b\\ell_2)\\bigr)=(b+c)Q_1\\ell_2.\n\\]\nThe \\(Q_2\\)-terms give\n\\[\n-Q_2\\bigl((ax_1+b\\ell_1)+(c\\ell_1-ax_1)\\bigr)=-(b+c)Q_2\\ell_1.\n\\]\nThe remaining terms cancel:\n\\[\n\\begin{aligned}\n&bx_1(c\\ell_2-ax_2)+cx_2(ax_1+b\\ell_1)\\\\\n&\\quad -cx_1(ax_2+b\\ell_2)-bx_2(c\\ell_1-ax_1)=0.\n\\end{aligned}\n\\]\nHence\n\\[\n0=(b+c)(Q_1\\ell_2-Q_2\\ell_1).\n\\]\nSince \\(b+c>0\\), we get\n\\[\nQ_1\\ell_2-Q_2\\ell_1=0.\n\\]\n\nNow simplify this last expression:\n\\[\n\\begin{aligned}\nQ_1\\ell_2-Q_2\\ell_1\n&=\\ell_2(x_1^2+\\ell_1^2-a\\ell_1)-\\ell_1(x_2^2+\\ell_2^2-a\\ell_2)\\\\\n&=\\ell_2x_1^2-\\ell_1x_2^2+\\ell_1\\ell_2(\\ell_1-\\ell_2).\n\\end{aligned}\n\\]\nSubstituting\n\\[\nx_1=r+m,\\quad x_2=r-m,\\quad \\ell_1=h-n,\\quad \\ell_2=h+n,\n\\]\nwe obtain\n\\[\n\\begin{aligned}\nQ_1\\ell_2-Q_2\\ell_1\n&=(h+n)(r+m)^2-(h-n)(r-m)^2\\\\\n&\\quad +(h^2-n^2)((h-n)-(h+n))\\\\\n&=2n(r^2+m^2)+4mrh+2n(n^2-h^2)\\\\\n&=2\\bigl(n(m^2+n^2+r^2-h^2)+2mrh\\bigr).\n\\end{aligned}\n\\]\nTherefore\n\\[\nn(m^2+n^2+r^2-h^2)+2mrh=0.\n\\]\n\nThis proves the universal constraint for every admissible opposite pair.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Subtract the two polynomial equations and reduce using the universal constraint. For n not equal to 0 and t=m/n, prove the factorization (rt-h)(ht+r)(M(P)t+N(P))=0, where M(P)=2ar-(c-b)s and N(P)=-a^2+2as+bc+(c-b)r. Treat the n=0 case separately and show it leads to the same homogeneous linear condition M(P)m+N(P)n=0 unless one of the same excluded degeneracies occurs.",
+      "proof_text": "Proof of Step 5.\n\nWrite \\(\\lambda=a-y\\). For \\(W=(x,y)\\), set\n\\[\nQ(W)=x^2+\\lambda^2-a\\lambda.\n\\]\nThen\n\\[\n\\mathcal B(W)=\\frac{Q(W)+bx}{ax+b\\lambda},\\qquad\n\\mathcal C(W)=\\frac{Q(W)-cx}{c\\lambda-ax}.\n\\]\nFor\n\\[\nU=P+d=(r+m,s+n),\\qquad V=P-d=(r-m,s-n),\n\\]\nwe have \\(\\lambda_U=h-n,\\lambda_V=h+n\\), where \\(h=a-s\\). Put\n\\[\nx_+=r+m,\\quad \\lambda_+=h-n,\\quad Q_+=x_+^2+\\lambda_+^2-a\\lambda_+,\n\\]\n\\[\nx_-=r-m,\\quad \\lambda_-=h+n,\\quad Q_-=x_-^2+\\lambda_-^2-a\\lambda_-.\n\\]\nThe two polynomial equations from Step 3 are\n\\[\nE_1=(Q_+ + bx_+)(c\\lambda_- - ax_-)\n      -(Q_- - cx_-)(ax_+ + b\\lambda_+)=0,\n\\]\n\\[\nE_2=(Q_+ - cx_+)(ax_- + b\\lambda_-)\n      -(Q_- + bx_-)(c\\lambda_+ - ax_+)=0.\n\\]\nLet \\(S=E_1-E_2\\). Step 4 gives\n\\[\nn(m^2+n^2+r^2-h^2)+2mrh=0. \\tag{1}\n\\]\n\nAssume first that \\(n\\neq 0\\), and put \\(t=m/n\\). Then (1) becomes\n\\[\nn^2(1+t^2)+r^2-h^2+2rht=0. \\tag{2}\n\\]\nAlso, since \\(s=a-h\\),\n\\[\nM=2ar-(c-b)(a-h),\\qquad\nN=a^2-2ah+bc+(c-b)r.\n\\]\nA direct expansion of \\(S=E_1-E_2\\), after substituting \\(m=nt\\), gives the polynomial identity\n\\[\n(1+t^2)S+4(rt-h)(ht+r)(Mt+N)\n\\]\n\\[\n=2\\bigl(M(t^2-1)+2Nt\\bigr)\n\\bigl(n^2(1+t^2)+r^2-h^2+2rht\\bigr).\n\\]\nBut \\(S=0\\) and the last factor is \\(0\\) by (2). Hence\n\\[\n(rt-h)(ht+r)(Mt+N)=0,\n\\]\nas required.\n\nNow suppose \\(n=0\\). Since \\(d\\neq 0\\), we have \\(m\\neq 0\\). The universal constraint (1) gives\n\\[\n2mrh=0,\n\\]\nso \\(rh=0\\).\n\nIf \\(r=0\\), then substituting \\(n=r=0\\) into \\(S=0\\) gives\n\\[\n0=S=2(a-h)(b-c)(h^2+m^2).\n\\]\nHere \\(a-h=s>0\\), \\(h^2+m^2>0\\), and \\(b-c\\neq 0\\) because \\(c^2>b^2\\) and \\(b+c>0\\). Contradiction. Thus this branch gives no admissible pair.\n\nIf \\(h=0\\), then substituting \\(n=h=0\\) into \\(S=0\\) gives\n\\[\n0=S=-2a(r-m)(r+m)(b-c+2r).\n\\]\nBut in this case\n\\[\nM=2ar-(c-b)a=a(b-c+2r).\n\\]\nHence, unless \\(r=m\\) or \\(r=-m\\), we get \\(M=0\\), and therefore\n\\[\nMm+Nn=Mm=0.\n\\]\nIf \\(r=m\\), then\n\\[\nV=P-d=(r-m,a)=(0,a)=A;\n\\]\nif \\(r=-m\\), then\n\\[\nU=P+d=(r+m,a)=(0,a)=A.\n\\]\nThese are exactly the excluded vertex-at-\\(A\\) degeneracies.\n\nThus the \\(n=0\\) case also yields the homogeneous linear condition\n\\[\nM(P)m+N(P)n=0\n\\]\nunless an excluded degeneracy occurs. This proves Step 5.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Exclude the two spurious factors. Show that rt-h=0 is incompatible with a real nonzero admissible d after using the universal constraint, except for the impossible case P=A; and ht+r=0 forces d to be parallel and equal in length to AP, so one of U,V is A, impossible for an interior parallelogram. Conclude that every valid opposite-pair direction d satisfies M(P)m+N(P)n=0.",
+      "proof_text": "Let \\(U=P+d\\), \\(V=P-d\\), where \\(d=(m,n)\\ne(0,0)\\), and write \\(h=a-s\\). Since \\(U,V\\) are interior points of the triangle and the triangle is convex, \\(P=(r,s)\\) is also interior, so\n\\[\n0<s<a,\\qquad h=a-s>0.\n\\]\n\nAssume first that \\(n\\ne0\\), and put \\(t=m/n\\). By Step 4,\n\\[\n(1+t^2)n^2+r^2-h^2+2trh=0. \\tag{1}\n\\]\nBy Step 5,\n\\[\n(rt-h)(ht+r)(M(P)t+N(P))=0. \\tag{2}\n\\]\n\nWe exclude the first two factors.\n\nIf \\(rt-h=0\\), then \\(rm=hn\\). If \\(r=0\\), then \\(h=0\\), hence \\(P=A\\), impossible because \\(P\\) is interior. If \\(r\\ne0\\), then \\(t=h/r\\). Substituting in (1) gives\n\\[\n0=\\left(1+\\frac{h^2}{r^2}\\right)n^2+r^2-h^2+2h^2\n=\\frac{r^2+h^2}{r^2}n^2+r^2+h^2,\n\\]\nwhich is strictly positive, contradiction. Thus \\(rt-h\\ne0\\).\n\nIf \\(ht+r=0\\), then \\(hm+rn=0\\). Hence \\(d=(m,n)\\) is parallel to\n\\[\nA-P=(-r,h),\n\\]\nbecause\n\\[\n\\det(d,A-P)=mh+rn=0.\n\\]\nSubstituting \\(t=-r/h\\) in (1) gives\n\\[\n0=\\left(1+\\frac{r^2}{h^2}\\right)n^2+r^2-h^2-2r^2\n=\\frac{r^2+h^2}{h^2}n^2-(r^2+h^2).\n\\]\nSince \\(r^2+h^2>0\\), this implies \\(n^2=h^2\\), and then \\(m=-rn/h\\). Therefore\n\\[\nd=(-r,h)=A-P\n\\quad\\text{or}\\quad\nd=(r,-h)=-(A-P).\n\\]\nSo either \\(U=P+d=A\\) or \\(V=P-d=A\\), impossible for an admissible interior opposite pair. Thus \\(ht+r\\ne0\\).\n\nTherefore the third factor in (2) must vanish:\n\\[\nM(P)t+N(P)=0.\n\\]\nMultiplying by \\(n\\ne0\\),\n\\[\nM(P)m+N(P)n=0.\n\\]\n\nIt remains only to rule out \\(n=0\\). Then \\(m\\ne0\\), and the universal constraint gives\n\\[\n2mrh=0.\n\\]\nSince \\(m\\ne0\\) and \\(h>0\\), we get \\(r=0\\). Put\n\\[\nK=m^2+h^2-ah.\n\\]\nThe equation \\(\\mathcal B(P+d)=\\mathcal C(P-d)\\) becomes\n\\[\n\\frac{K+bm}{am+bh}=\\frac{K+cm}{ch+am}.\n\\]\nCross-multiplying and simplifying,\n\\[\n(K+bm)(ch+am)=(K+cm)(am+bh),\n\\]\nso\n\\[\n(c-b)(hK-am^2)=0.\n\\]\nBut \\(c^2>b^2\\) and \\(b+c>0\\), hence \\(c-b>0\\). Thus\n\\[\nhK-am^2=0.\n\\]\nUsing \\(K=m^2+h^2-ah\\),\n\\[\n0=h(m^2+h^2-ah)-am^2\n=(h-a)(m^2+h^2)\n=-s(m^2+h^2),\n\\]\nwhich is impossible because \\(s>0\\) and \\(m^2+h^2>0\\).\n\nHence every admissible opposite-pair direction has \\(n\\ne0\\), and for every such direction we have proved\n\\[\n\\boxed{M(P)m+N(P)n=0}.\n\\]",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Apply the linear direction condition to both diagonal directions d1 and d2. Since d1 and d2 are non-parallel, the only linear form vanishing on both is the zero form; hence M(P)=0 and N(P)=0.",
+      "proof_text": "For the opposite pair \\(X,Z\\), write\n\\[\nX=P+d_1,\\qquad Z=P-d_1,\\qquad d_1=(m_1,n_1).\n\\]\nThe given angle conditions\n\\[\n\\angle AXB=\\angle AZC,\\qquad \\angle AZB=\\angle AXC\n\\]\nare exactly the admissible opposite-pair conditions from Step 6. Therefore Step 6 gives\n\\[\nM(P)m_1+N(P)n_1=0.\n\\]\n\nSimilarly, for the opposite pair \\(Y,T\\), write\n\\[\nY=P+d_2,\\qquad T=P-d_2,\\qquad d_2=(m_2,n_2).\n\\]\nThe given angle conditions\n\\[\n\\angle AYB=\\angle ATC,\\qquad \\angle ATB=\\angle AYC\n\\]\nagain match the hypotheses of Step 6, so\n\\[\nM(P)m_2+N(P)n_2=0.\n\\]\n\nThus the vector \\((M(P),N(P))\\) is orthogonal to both \\(d_1\\) and \\(d_2\\):\n\\[\n\\begin{pmatrix}\nm_1 & n_1\\\\\nm_2 & n_2\n\\end{pmatrix}\n\\begin{pmatrix}\nM(P)\\\\\nN(P)\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n0\\\\\n0\n\\end{pmatrix}.\n\\]\n\nBecause the parallelogram is nondegenerate, its two diagonals are not parallel, so \\(d_1\\) and \\(d_2\\) are nonparallel. Hence\n\\[\nm_1n_2-m_2n_1\\ne 0,\n\\]\nand the above \\(2\\times2\\) matrix is invertible. Therefore its kernel is trivial, forcing\n\\[\nM(P)=0,\\qquad N(P)=0.\n\\]\n\nSo the two scalar equations are\n\\[\n2ar-(c-b)s=0\n\\]\nand\n\\[\n-a^2+2as+bc+(c-b)r=0.\n\\]\n\nThis proves Step 7.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Solve M(P)=N(P)=0 explicitly to obtain r=(c-b)(a^2-bc)/(4a^2+(c-b)^2) and s=2a(a^2-bc)/(4a^2+(c-b)^2).",
+      "proof_text": "From Step 7 we have\n\n\\[\nM(P)=0,\\qquad N(P)=0,\n\\]\n\nwhere\n\n\\[\nM(P)=2ar-(c-b)s\n\\]\n\nand\n\n\\[\nN(P)=-a^2+2as+bc+(c-b)r.\n\\]\n\nThus \\(r,s\\) satisfy the linear system\n\n\\[\n2ar-(c-b)s=0\n\\tag{1}\n\\]\n\nand\n\n\\[\n(c-b)r+2as=a^2-bc.\n\\tag{2}\n\\]\n\nEquivalently,\n\n\\[\n\\begin{pmatrix}\n2a & -(c-b)\\\\\nc-b & 2a\n\\end{pmatrix}\n\\begin{pmatrix}\nr\\\\\ns\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n0\\\\\na^2-bc\n\\end{pmatrix}.\n\\]\n\nThe determinant of the coefficient matrix is\n\n\\[\n(2a)(2a)-\\bigl(-(c-b)\\bigr)(c-b)\n=\n4a^2+(c-b)^2.\n\\]\n\nSince \\(a>0\\), this determinant is strictly positive, so the system has a unique solution.\n\nBy Cramer’s rule,\n\n\\[\nr=\n\\frac{\n\\begin{vmatrix}\n0 & -(c-b)\\\\\na^2-bc & 2a\n\\end{vmatrix}\n}{\n4a^2+(c-b)^2\n}\n=\n\\frac{(c-b)(a^2-bc)}{4a^2+(c-b)^2}.\n\\]\n\nSimilarly,\n\n\\[\ns=\n\\frac{\n\\begin{vmatrix}\n2a & 0\\\\\nc-b & a^2-bc\n\\end{vmatrix}\n}{\n4a^2+(c-b)^2\n}\n=\n\\frac{2a(a^2-bc)}{4a^2+(c-b)^2}.\n\\]\n\nTherefore\n\n\\[\n\\boxed{\nr=\\frac{(c-b)(a^2-bc)}{4a^2+(c-b)^2},\n\\qquad\ns=\\frac{2a(a^2-bc)}{4a^2+(c-b)^2}.\n}\n\\]\n\nThis proves Step 8.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Compute O=((c-b)/2,(a^2-bc)/(2a)). For a^2 not equal to bc, write the equation of the circle through B, O, C and substitute the coordinates of P from the previous step to verify the equation identically. If a^2=bc, then O lies on BC and the same equations give P=(0,0), which lies on the degenerate limiting circle line BOC; otherwise this right-angle case is excluded by the phrase circumcircle of triangle BOC.",
+      "proof_text": "Proof of Step 9.\n\nLet\n\\[\n\\Delta=c-b,\\qquad \\alpha=a^2-bc,\\qquad L=4a^2+\\Delta^2.\n\\]\nBy Step 8,\n\\[\nP=(r,s)=\\left(\\frac{\\Delta\\alpha}{L},\\frac{2a\\alpha}{L}\\right).\n\\]\n\nFirst compute the circumcenter \\(O\\) of \\(\\triangle ABC\\). Since \\(B=(-b,0)\\) and \\(C=(c,0)\\), the perpendicular bisector of \\(BC\\) is\n\\[\nx=\\frac{c-b}{2}=\\frac{\\Delta}{2}.\n\\]\nWrite \\(O=(\\Delta/2,k)\\). From \\(OA=OB\\),\n\\[\n\\left(\\frac{\\Delta}{2}\\right)^2+(k-a)^2\n=\n\\left(\\frac{b+c}{2}\\right)^2+k^2.\n\\]\nThus\n\\[\n-2ak+a^2=bc,\n\\]\nso\n\\[\nk=\\frac{a^2-bc}{2a}=\\frac{\\alpha}{2a}.\n\\]\nHence\n\\[\nO=\\left(\\frac{c-b}{2},\\frac{a^2-bc}{2a}\\right).\n\\]\n\nAssume first that \\(\\alpha\\ne0\\), so \\(B,O,C\\) are not collinear. Define\n\\[\n\\Phi(x,y)=x^2+y^2-\\Delta x-bc.\n\\]\nEvery circle through \\(B\\) and \\(C\\) has equation\n\\[\n\\Phi(x,y)+\\lambda y=0,\n\\]\nbecause substituting \\(B=(-b,0)\\) and \\(C=(c,0)\\) forces the coefficients of \\(x\\) and the constant term to be \\(-\\Delta\\) and \\(-bc\\).\n\nSince \\(O_y=\\alpha/(2a)\\ne0\\), the circle through \\(B,O,C\\) is determined by\n\\[\n\\frac{\\Phi(x,y)}{y}=\\frac{\\Phi(O)}{O_y}.\n\\]\nSo it is enough to prove\n\\[\n\\frac{\\Phi(P)}{s}=\\frac{\\Phi(O)}{O_y}.\n\\]\n\nNow\n\\[\n\\Phi(O)\n=\n\\frac{\\Delta^2}{4}+\\frac{\\alpha^2}{4a^2}-\\frac{\\Delta^2}{2}-bc\n=\n\\frac{\\alpha^2}{4a^2}-\\frac{(b+c)^2}{4},\n\\]\nhence\n\\[\n\\frac{\\Phi(O)}{O_y}\n=\n\\frac{\\alpha^2-a^2(b+c)^2}{2a\\alpha}.\n\\]\n\nAlso,\n\\[\nr^2+s^2\n=\n\\frac{\\alpha^2(\\Delta^2+4a^2)}{L^2}\n=\n\\frac{\\alpha^2}{L}.\n\\]\nTherefore\n\\[\n\\Phi(P)\n=\n\\frac{\\alpha^2}{L}-\\frac{\\alpha\\Delta^2}{L}-bc\n=\n\\frac{\\alpha^2-\\alpha\\Delta^2-bcL}{L}.\n\\]\nSince \\(s=2a\\alpha/L\\),\n\\[\n\\frac{\\Phi(P)}s\n=\n\\frac{\\alpha^2-\\alpha\\Delta^2-bcL}{2a\\alpha}.\n\\]\nBut\n\\[\n\\alpha\\Delta^2+bcL\n=\n(a^2-bc)\\Delta^2+bc(4a^2+\\Delta^2)\n=\na^2(\\Delta^2+4bc)\n=\na^2(b+c)^2.\n\\]\nThus\n\\[\n\\frac{\\Phi(P)}s\n=\n\\frac{\\alpha^2-a^2(b+c)^2}{2a\\alpha}\n=\n\\frac{\\Phi(O)}{O_y}.\n\\]\nSo \\(P\\) lies on the circle through \\(B,O,C\\).\n\nFinally, if \\(\\alpha=a^2-bc=0\\), then\n\\[\nO=\\left(\\frac{c-b}{2},0\\right)\n\\]\nlies on \\(BC\\), and Step 8 gives\n\\[\nP=(0,0).\n\\]\nThus \\(P\\) lies on the line \\(BC\\), the degenerate limiting circle through \\(B,O,C\\). If “circumcircle of triangle \\(BOC\\)” is taken literally as a genuine circle, this right-angle case is excluded by the non-collinearity required for \\(\\triangle BOC\\).",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    }
+  ],
+  "knowledge_graph": {
+    "nodes": [
+      {
+        "node_id": "strategy_20260424_174203-roadmap-1",
+        "node_type": "strategy",
+        "statement": "Use complex coordinates with the circumcircle of ABC as the unit circle and eliminate the two parallelogram vertices.",
+        "status": "proposed",
+        "source_attempt": 1,
+        "source_step": null,
+        "evidence_summary": "Apply a similarity so that O is the origin and the circumcircle of ABC is |z|=1. Denote the affixes of A,B,C,X,Y,Z,T and the diagonal midpoint by a,b,c,x,y,z,t,p, so z=2p-x and t=2p-y.; For a general pair u,v with v=2p-u, translate the two angle conditions into directed-angle realness conditions: ((a-u)(c-v))/((b-u)(a-",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_unit_circumcircle_parallelogram_normalization",
+        "node_type": "claim",
+        "statement": "For a nondegenerate triangle \\(ABC\\) with circumcenter \\(O\\) and radius \\(R>0\\), the direct similarity \\(P\\mapsto(P-O)/R\\) permits WLOG \\(O=0\\), \\(|a|=|b|=|c|=1\\), preserves the hypotheses and desired circle incidence, and for parallelogram \\(XYZT\\) with diagonal midpoint \\(p\\), one has \\(z=2p-x\\) and \\(t=2p-y\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 1,
+        "evidence_summary": "unit_circumcircle_parallelogram_normalization recorded from Roadmap 1, step 1",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "refuted_claim_1",
+        "node_type": "claim",
+        "statement": "The claim that \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) translate to \\(\\frac{(a-u)(c-v)}{(b-u)(a-v)}\\in\\mathbb R\\) and \\(\\frac{(a-v)(c-u)}{(b-v)(a-u)}\\in\\mathbb R\\).",
+        "status": "refuted",
+        "source_attempt": 0,
+        "source_step": 2,
+        "evidence_summary": "The candidate shows the stated ratios encode supplementary angle conditions, not the requested equal-angle conditions, under the standard directed-angle interpretation for interior points. Thus it does not prove the exact step; it argues the roadmap’s Step 2 formulas are false.",
+        "reusable": false,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "obstruction_refuted_1",
+        "node_type": "obstruction",
+        "statement": "The candidate shows the stated ratios encode supplementary angle conditions, not the requested equal-angle conditions, under the standard directed-angle interpretation for interior points. Thus it doe",
+        "status": "refuted",
+        "source_attempt": 0,
+        "source_step": 2,
+        "evidence_summary": "The candidate shows the stated ratios encode supplementary angle conditions, not the requested equal-angle conditions, under the standard directed-angle interpretation for interior points. Thus it does not prove the exact step; it argues the roadmap’s Step 2 formulas are false.",
+        "reusable": false,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "obstruction_1_2_1",
+        "node_type": "obstruction",
+        "statement": "The claim that \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) translate to \\(\\frac{(a-u)(c-v)}{(b-u)(a-v)}\\in\\mathbb R\\) and \\(\\frac{(a-v)(c-u)}{(b-v)(a-u)}\\in\\mathbb R\\).",
+        "status": "refuted",
+        "source_attempt": 1,
+        "source_step": 2,
+        "evidence_summary": "The candidate shows the stated ratios encode supplementary angle conditions, not the requested equal-angle conditions, under the standard directed-angle interpretation for interior points. Thus it does not prove the exact step; it argues the roadmap’s Step 2 formulas are false.",
+        "reusable": false,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "strategy_20260424_174203-roadmap-2",
+        "node_type": "strategy",
+        "statement": "Use real coordinates with BC horizontal and convert the angle swaps into cotangent equations. For each opposite pair with midpoint P, the equations force its diagonal direction to lie in one fixed line through P unless P satisfies two scalar equations. Since the parallelogram gives two non-parallel diagonal directions, those scalar equations must hold; a direct coordinate check then places P on the circle through B, O, C.",
+        "status": "proposed",
+        "source_attempt": 2,
+        "source_step": null,
+        "evidence_summary": "Apply a direct similarity and rotation so that A=(0,a), B=(-b,0), C=(c,0), with a>0, b+c>0, and AB<AC giving c^2>b^2. Let P=(r,s) be the common midpoint of the parallelogram diagonals, and write X=P+d1, Z=P-d1, Y=P+d2, T=P-d2, where d1=(m1,n1), d2=(m2,n2) are non-parallel because the parallelogram is nondegenerate.; Fo",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_coordinate_normalization",
+        "node_type": "claim",
+        "statement": "After a similarity, the configuration may be written with \\(A=(0,a)\\), \\(a>0\\), \\(B=(-b,0)\\), \\(C=(c,0)\\), \\(b+c>0\\), \\(c^2>b^2\\); and for nondegenerate parallelogram \\(XYZT\\), with center \\(P=(r,s)\\), there are nonparallel \\(d_1,d_2\\) such that \\(X=P+d_1,\\ Z=P-d_1,\\ Y=P+d_2,\\ T=P-d_2\\).",
+        "status": "argued",
+        "source_attempt": 2,
+        "source_step": 1,
+        "evidence_summary": "coordinate_normalization recorded from Roadmap 2, step 1",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_cot_AUB_AUC_formulas",
+        "node_type": "claim",
+        "statement": "For \\(A=(0,a)\\), \\(B=(-b,0)\\), \\(C=(c,0)\\) with \\(a,b,c>0\\) and interior \\(U=(x,y)\\), \\(a(x+b)-by>0\\), \\(a(c-x)-cy>0\\), \\(\\cot\\angle AUB=\\frac{x(x+b)+y^2-ay}{a(x+b)-by}\\), \\(\\cot\\angle AUC=\\frac{x^2-cx+y^2-ay}{a(c-x)-cy}\\), and \\(\\angle AUB=\\angle AUC\\) iff these two cotangents are equal.",
+        "status": "argued",
+        "source_attempt": 2,
+        "source_step": 2,
+        "evidence_summary": "cot_AUB_AUC_formulas recorded from Roadmap 2, step 2",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_opposite_pair_angle_swap_polynomial_equiv",
+        "node_type": "claim",
+        "statement": "For any admissible opposite pair \\(U=P+d,\\ V=P-d\\) inside \\(\\triangle ABC\\), the angle-swap conditions \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) are equivalent to \\(\\mathcal B(P+d)=\\mathcal C(P-d)\\) and \\(\\mathcal C(P+d)=\\mathcal B(P-d)\\), equivalently to the two stated cross-multiplied polynomial equations since all denominators are positive.",
+        "status": "argued",
+        "source_attempt": 2,
+        "source_step": 3,
+        "evidence_summary": "opposite_pair_angle_swap_polynomial_equiv recorded from Roadmap 2, step 3",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_opposite_pair_constraint",
+        "node_type": "claim",
+        "statement": "For every admissible opposite pair \\(U=P+d,V=P-d\\) with \\(P=(r,s)\\), \\(d=(m,n)\\), and \\(h=a-s\\), one has \\(n(m^2+n^2+r^2-h^2)+2mrh=0\\).",
+        "status": "argued",
+        "source_attempt": 2,
+        "source_step": 4,
+        "evidence_summary": "opposite_pair_constraint recorded from Roadmap 2, step 4",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_step5_factor_or_linear_condition",
+        "node_type": "claim",
+        "statement": "Under the Step 3 equations \\(E_1=E_2=0\\) and the Step 4 constraint, with \\(P=(r,s)\\), \\(d=(m,n)\\), \\(h=a-s\\), \\(M=2ar-(c-b)(a-h)\\), and \\(N=a^2-2ah+bc+(c-b)r\\), if \\(n\\ne0\\) and \\(t=m/n\\) then \\((rt-h)(ht+r)(Mt+N)=0\\); if \\(n=0\\), then \\(Mm+Nn=0\\) unless \\(P\\pm d=A\\).",
+        "status": "argued",
+        "source_attempt": 2,
+        "source_step": 5,
+        "evidence_summary": "step5_factor_or_linear_condition recorded from Roadmap 2, step 5",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_admissible_direction_linear_constraint",
+        "node_type": "claim",
+        "statement": "For any admissible interior opposite pair \\(U=P+d,\\ V=P-d\\) with \\(P=(r,s)\\), \\(d=(m,n)\\ne(0,0)\\), under the standing assumptions \\(c^2>b^2\\) and \\(b+c>0\\), one has \\(n\\ne0\\) and \\(M(P)m+N(P)n=0\\).",
+        "status": "argued",
+        "source_attempt": 2,
+        "source_step": 6,
+        "evidence_summary": "admissible_direction_linear_constraint recorded from Roadmap 2, step 6",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_parallelogram_center_equations",
+        "node_type": "claim",
+        "statement": "If \\(X,Y,Z,T\\) form a nondegenerate parallelogram with center \\(P=(r,s)\\), and the opposite pairs \\(X,Z\\) and \\(Y,T\\) satisfy \\(\\angle AXB=\\angle AZC,\\ \\angle AZB=\\angle AXC,\\ \\angle AYB=\\angle ATC,\\ \\angle ATB=\\angle AYC\\), then \\(M(P)=N(P)=0\\), equivalently \\(2ar-(c-b)s=0\\) and \\(-a^2+2as+bc+(c-b)r=0\\).",
+        "status": "argued",
+        "source_attempt": 2,
+        "source_step": 7,
+        "evidence_summary": "parallelogram_center_equations recorded from Roadmap 2, step 7",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_solve_rs_from_MN_zero",
+        "node_type": "claim",
+        "statement": "If \\(a>0\\) and \\(2ar-(c-b)s=0,\\ (c-b)r+2as=a^2-bc\\), then \\(r=\\frac{(c-b)(a^2-bc)}{4a^2+(c-b)^2}\\) and \\(s=\\frac{2a(a^2-bc)}{4a^2+(c-b)^2}\\).",
+        "status": "argued",
+        "source_attempt": 2,
+        "source_step": 8,
+        "evidence_summary": "solve_rs_from_MN_zero recorded from Roadmap 2, step 8",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_step9_P_on_BOC_circumcircle",
+        "node_type": "claim",
+        "statement": "With \\(A=(0,a)\\), \\(B=(-b,0)\\), \\(C=(c,0)\\), \\(\\Delta=c-b\\), \\(\\alpha=a^2-bc\\), \\(L=4a^2+\\Delta^2\\), \\(O=(\\Delta/2,\\alpha/(2a))\\), and \\(P=(\\Delta\\alpha/L,2a\\alpha/L)\\), if \\(\\alpha\\ne0\\) then \\(P\\) lies on the circumcircle of \\(\\triangle BOC\\); if \\(\\alpha=0\\), then \\(B,O,C,P\\) are collinear.",
+        "status": "argued",
+        "source_attempt": 2,
+        "source_step": 9,
+        "evidence_summary": "step9_P_on_BOC_circumcircle recorded from Roadmap 2, step 9",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      }
+    ],
+    "edges": [
+      {
+        "source": "obstruction_refuted_1",
+        "target": "refuted_claim_1",
+        "edge_type": "refutes"
+      },
+      {
+        "source": "obstruction_1_2_1",
+        "target": "strategy_20260424_174203-roadmap-1",
+        "edge_type": "refutes"
+      }
+    ]
+  },
+  "failure_ledger": [
+    {
+      "key": "FALSE_PROPOSITION|the claim that \\(\\angle aub=\\angle avc\\) and \\(\\angle avb=\\angle auc\\) translate to \\(\\fra|the candidate shows the stated ratios encode supplementary angle conditions, not the requested equal-angle conditions, u",
+      "source_roadmap_id": "20260424_174203-roadmap-1",
+      "count": 1,
+      "attempts": [
+        1
+      ],
+      "first_attempt": 1,
+      "last_attempt": 1,
+      "diagnosis": "FALSE_PROPOSITION",
+      "blocked_claim": "The claim that \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) translate to \\(\\frac{(a-u)(c-v)}{(b-u)(a-v)}\\in\\mathbb R\\) and \\(\\frac{(a-v)(c-u)}{(b-v)(a-u)}\\in\\mathbb R\\).",
+      "motif": "The candidate shows the stated ratios encode supplementary angle conditions, not the requested equal-angle conditions, under the standard directed-angle interpretation for interior points. Thus it doe",
+      "example_reason": "The candidate shows the stated ratios encode supplementary angle conditions, not the requested equal-angle conditions, under the standard directed-angle interpretation for interior points. Thus it does not prove the exact step; it argues the roadmap’s Step 2 formulas are false.",
+      "do_not_retry_guidance": "Do not retry this false claim: The claim that \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) translate to \\(\\frac{(a-u)(c-v)}{(b-u)(a-v)}\\in\\mathbb R\\) and \\(\\frac{(a-v)(c-u)}{(b-v)(a-u)}\\in\\mathbb R\\).",
+      "source_kind": "failed_step",
+      "linked_strategies": [
+        "Roadmap 1"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "boundary_or_small_cases",
+      "label": "Handle the boundary, degenerate, or small cases explicitly.",
+      "status": "covered",
+      "supporting_steps": [
+        1,
+        5,
+        6,
+        9
+      ],
+      "supporting_claim_ids": [
+        "unit_circumcircle_parallelogram_normalization",
+        "coordinate_normalization",
+        "step5_factor_or_linear_condition",
+        "admissible_direction_linear_constraint",
+        "step9_P_on_BOC_circumcircle"
+      ],
+      "notes": ""
+    },
+    {
+      "obligation_id": "final_target_link",
+      "label": "Combine intermediate claims into the exact original theorem.",
+      "status": "covered",
+      "supporting_steps": [
+        6,
+        7,
+        9
+      ],
+      "supporting_claim_ids": [
+        "admissible_direction_linear_constraint",
+        "parallelogram_center_equations",
+        "step9_P_on_BOC_circumcircle"
+      ],
+      "notes": ""
+    },
+    {
+      "obligation_id": "necessary_direction",
+      "label": "Derive the necessary direction / constraints from the hypothesis.",
+      "status": "covered",
+      "supporting_steps": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "supporting_claim_ids": [
+        "cot_AUB_AUC_formulas",
+        "opposite_pair_angle_swap_polynomial_equiv",
+        "opposite_pair_constraint",
+        "step5_factor_or_linear_condition",
+        "admissible_direction_linear_constraint",
+        "parallelogram_center_equations",
+        "solve_rs_from_MN_zero"
+      ],
+      "notes": ""
+    }
+  ],
+  "frontier": {
+    "roadmap_number": 2,
+    "roadmap_id": "20260424_174203-roadmap-2",
+    "active_step_index": 0,
+    "active_step_id": "",
+    "active_step_label": "",
+    "next_step_indices": [],
+    "current_blockers": [
+      "[FALSE_PROPOSITION] The claim that \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) translate to \\(\\frac{(a-u)(c-v)}{(b-u)(a-v)}\\in\\mathbb R\\) and \\(\\frac{(a-v)(c-u)}{(b-v)(a-u)}\\in\\mathbb R\\)."
+    ],
+    "needed_proof_keys": [],
+    "open_obligations": [],
+    "last_update_event": ""
+  },
+  "proof_index": [
+    {
+      "prop_id": "admissible_direction_linear_constraint",
+      "statement": "For any admissible interior opposite pair \\(U=P+d,\\ V=P-d\\) with \\(P=(r,s)\\), \\(d=(m,n)\\ne(0,0)\\), under the standing assumptions \\(c^2>b^2\\) and \\(b+c>0\\), one has \\(n\\ne0\\) and \\(M(P)m+N(P)n=0\\).",
+      "source": "Roadmap 2, step 6",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:6",
+      "suspect": false,
+      "summary": "For any admissible interior opposite pair \\(U=P+d,\\ V=P-d\\) with \\(P=(r,s)\\), \\(d=(m,n)\\ne(0,0)\\), under the standing assumptions \\(c^2>b^2\\) and \\(b+c>0\\), one has \\(n\\ne0\\) an...",
+      "note_key": "admissible_direction_linear_constraint",
+      "note_id": "proof:admissible_direction_linear_constraint",
+      "dependencies": []
+    },
+    {
+      "prop_id": "coordinate_normalization",
+      "statement": "After a similarity, the configuration may be written with \\(A=(0,a)\\), \\(a>0\\), \\(B=(-b,0)\\), \\(C=(c,0)\\), \\(b+c>0\\), \\(c^2>b^2\\); and for nondegenerate parallelogram \\(XYZT\\), with center \\(P=(r,s)\\), there are nonparallel \\(d_1,d_2\\) such that \\(X=P+d_1,\\ Z=P-d_1,\\ Y=P+d_2,\\ T=P-d_2\\).",
+      "source": "Roadmap 2, step 1",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:1",
+      "suspect": false,
+      "summary": "After a similarity, the configuration may be written with \\(A=(0,a)\\), \\(a>0\\), \\(B=(-b,0)\\), \\(C=(c,0)\\), \\(b+c>0\\), \\(c^2>b^2\\); and for nondegenerate parallelogram \\(XYZT\\),...",
+      "note_key": "coordinate_normalization",
+      "note_id": "proof:coordinate_normalization",
+      "dependencies": []
+    },
+    {
+      "prop_id": "cot_AUB_AUC_formulas",
+      "statement": "For \\(A=(0,a)\\), \\(B=(-b,0)\\), \\(C=(c,0)\\) with \\(a,b,c>0\\) and interior \\(U=(x,y)\\), \\(a(x+b)-by>0\\), \\(a(c-x)-cy>0\\), \\(\\cot\\angle AUB=\\frac{x(x+b)+y^2-ay}{a(x+b)-by}\\), \\(\\cot\\angle AUC=\\frac{x^2-cx+y^2-ay}{a(c-x)-cy}\\), and \\(\\angle AUB=\\angle AUC\\) iff these two cotangents are equal.",
+      "source": "Roadmap 2, step 2",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:2",
+      "suspect": false,
+      "summary": "For \\(A=(0,a)\\), \\(B=(-b,0)\\), \\(C=(c,0)\\) with \\(a,b,c>0\\) and interior \\(U=(x,y)\\), \\(a(x+b)-by>0\\), \\(a(c-x)-cy>0\\), \\(\\cot\\angle AUB=\\frac{x(x+b)+y^2-ay}{a(x+b)-by}\\), \\(\\co...",
+      "note_key": "cot_AUB_AUC_formulas",
+      "note_id": "proof:cot_AUB_AUC_formulas",
+      "dependencies": []
+    },
+    {
+      "prop_id": "opposite_pair_angle_swap_polynomial_equiv",
+      "statement": "For any admissible opposite pair \\(U=P+d,\\ V=P-d\\) inside \\(\\triangle ABC\\), the angle-swap conditions \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) are equivalent to \\(\\mathcal B(P+d)=\\mathcal C(P-d)\\) and \\(\\mathcal C(P+d)=\\mathcal B(P-d)\\), equivalently to the two stated cross-multiplied polynomial equations since all denominators are positive.",
+      "source": "Roadmap 2, step 3",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:3",
+      "suspect": false,
+      "summary": "For any admissible opposite pair \\(U=P+d,\\ V=P-d\\) inside \\(\\triangle ABC\\), the angle-swap conditions \\(\\angle AUB=\\angle AVC\\) and \\(\\angle AVB=\\angle AUC\\) are equivalent to...",
+      "note_key": "opposite_pair_angle_swap_polynomial_equiv",
+      "note_id": "proof:opposite_pair_angle_swap_polynomial_equiv",
+      "dependencies": []
+    },
+    {
+      "prop_id": "opposite_pair_constraint",
+      "statement": "For every admissible opposite pair \\(U=P+d,V=P-d\\) with \\(P=(r,s)\\), \\(d=(m,n)\\), and \\(h=a-s\\), one has \\(n(m^2+n^2+r^2-h^2)+2mrh=0\\).",
+      "source": "Roadmap 2, step 4",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:4",
+      "suspect": false,
+      "summary": "For every admissible opposite pair \\(U=P+d,V=P-d\\) with \\(P=(r,s)\\), \\(d=(m,n)\\), and \\(h=a-s\\), one has \\(n(m^2+n^2+r^2-h^2)+2mrh=0\\).",
+      "note_key": "opposite_pair_constraint",
+      "note_id": "proof:opposite_pair_constraint",
+      "dependencies": []
+    },
+    {
+      "prop_id": "parallelogram_center_equations",
+      "statement": "If \\(X,Y,Z,T\\) form a nondegenerate parallelogram with center \\(P=(r,s)\\), and the opposite pairs \\(X,Z\\) and \\(Y,T\\) satisfy \\(\\angle AXB=\\angle AZC,\\ \\angle AZB=\\angle AXC,\\ \\angle AYB=\\angle ATC,\\ \\angle ATB=\\angle AYC\\), then \\(M(P)=N(P)=0\\), equivalently \\(2ar-(c-b)s=0\\) and \\(-a^2+2as+bc+(c-b)r=0\\).",
+      "source": "Roadmap 2, step 7",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:7",
+      "suspect": false,
+      "summary": "If \\(X,Y,Z,T\\) form a nondegenerate parallelogram with center \\(P=(r,s)\\), and the opposite pairs \\(X,Z\\) and \\(Y,T\\) satisfy \\(\\angle AXB=\\angle AZC,\\ \\angle AZB=\\angle AXC,\\ \\...",
+      "note_key": "parallelogram_center_equations",
+      "note_id": "proof:parallelogram_center_equations",
+      "dependencies": []
+    },
+    {
+      "prop_id": "solve_rs_from_MN_zero",
+      "statement": "If \\(a>0\\) and \\(2ar-(c-b)s=0,\\ (c-b)r+2as=a^2-bc\\), then \\(r=\\frac{(c-b)(a^2-bc)}{4a^2+(c-b)^2}\\) and \\(s=\\frac{2a(a^2-bc)}{4a^2+(c-b)^2}\\).",
+      "source": "Roadmap 2, step 8",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:8",
+      "suspect": false,
+      "summary": "If \\(a>0\\) and \\(2ar-(c-b)s=0,\\ (c-b)r+2as=a^2-bc\\), then \\(r=\\frac{(c-b)(a^2-bc)}{4a^2+(c-b)^2}\\) and \\(s=\\frac{2a(a^2-bc)}{4a^2+(c-b)^2}\\).",
+      "note_key": "solve_rs_from_MN_zero",
+      "note_id": "proof:solve_rs_from_MN_zero",
+      "dependencies": []
+    },
+    {
+      "prop_id": "step5_factor_or_linear_condition",
+      "statement": "Under the Step 3 equations \\(E_1=E_2=0\\) and the Step 4 constraint, with \\(P=(r,s)\\), \\(d=(m,n)\\), \\(h=a-s\\), \\(M=2ar-(c-b)(a-h)\\), and \\(N=a^2-2ah+bc+(c-b)r\\), if \\(n\\ne0\\) and \\(t=m/n\\) then \\((rt-h)(ht+r)(Mt+N)=0\\); if \\(n=0\\), then \\(Mm+Nn=0\\) unless \\(P\\pm d=A\\).",
+      "source": "Roadmap 2, step 5",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:5",
+      "suspect": false,
+      "summary": "Under the Step 3 equations \\(E_1=E_2=0\\) and the Step 4 constraint, with \\(P=(r,s)\\), \\(d=(m,n)\\), \\(h=a-s\\), \\(M=2ar-(c-b)(a-h)\\), and \\(N=a^2-2ah+bc+(c-b)r\\), if \\(n\\ne0\\) and...",
+      "note_key": "step5_factor_or_linear_condition",
+      "note_id": "proof:step5_factor_or_linear_condition",
+      "dependencies": []
+    },
+    {
+      "prop_id": "step9_P_on_BOC_circumcircle",
+      "statement": "With \\(A=(0,a)\\), \\(B=(-b,0)\\), \\(C=(c,0)\\), \\(\\Delta=c-b\\), \\(\\alpha=a^2-bc\\), \\(L=4a^2+\\Delta^2\\), \\(O=(\\Delta/2,\\alpha/(2a))\\), and \\(P=(\\Delta\\alpha/L,2a\\alpha/L)\\), if \\(\\alpha\\ne0\\) then \\(P\\) lies on the circumcircle of \\(\\triangle BOC\\); if \\(\\alpha=0\\), then \\(B,O,C,P\\) are collinear.",
+      "source": "Roadmap 2, step 9",
+      "source_roadmap_id": "20260424_174203-roadmap-2",
+      "source_step_id": "20260424_174203-roadmap-2:step:9",
+      "suspect": false,
+      "summary": "With \\(A=(0,a)\\), \\(B=(-b,0)\\), \\(C=(c,0)\\), \\(\\Delta=c-b\\), \\(\\alpha=a^2-bc\\), \\(L=4a^2+\\Delta^2\\), \\(O=(\\Delta/2,\\alpha/(2a))\\), and \\(P=(\\Delta\\alpha/L,2a\\alpha/L)\\), if \\(\\a...",
+      "note_key": "step9_P_on_BOC_circumcircle",
+      "note_id": "proof:step9_P_on_BOC_circumcircle",
+      "dependencies": []
+    },
+    {
+      "prop_id": "unit_circumcircle_parallelogram_normalization",
+      "statement": "For a nondegenerate triangle \\(ABC\\) with circumcenter \\(O\\) and radius \\(R>0\\), the direct similarity \\(P\\mapsto(P-O)/R\\) permits WLOG \\(O=0\\), \\(|a|=|b|=|c|=1\\), preserves the hypotheses and desired circle incidence, and for parallelogram \\(XYZT\\) with diagonal midpoint \\(p\\), one has \\(z=2p-x\\) and \\(t=2p-y\\).",
+      "source": "Roadmap 1, step 1",
+      "source_roadmap_id": "20260424_174203-roadmap-1",
+      "source_step_id": "20260424_174203-roadmap-1:step:1",
+      "suspect": false,
+      "summary": "For a nondegenerate triangle \\(ABC\\) with circumcenter \\(O\\) and radius \\(R>0\\), the direct similarity \\(P\\mapsto(P-O)/R\\) permits WLOG \\(O=0\\), \\(|a|=|b|=|c|=1\\), preserves the...",
+      "note_key": "unit_circumcircle_parallelogram_normalization",
+      "note_id": "proof:unit_circumcircle_parallelogram_normalization",
+      "dependencies": []
+    }
+  ]
+}

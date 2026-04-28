@@ -1,0 +1,51 @@
+{
+  "content": "ID: earlier_layer_precedes_unique_long_layer\nSTATEMENT: If \\(D_t=\\{x_1<\\cdots<x_{k+1}\\}\\) is the unique increasing subsequence of length \\(k+1\\), then for every \\(r<t\\), writing \\(D_r=\\{y_1<\\cdots<y_k\\}\\), one has \\(y_i<x_i\\) for all \\(1\\le i\\le k\\).",
+  "model": "gpt-5.5",
+  "backend": "codex",
+  "session_id": "",
+  "used_native_resume": false,
+  "structured_output": null,
+  "metadata": {
+    "invocation_dir": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227/agent_runtime/assistant/invocations/0005",
+    "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "role": "assistant",
+    "callsite": "assistant.extract_proved_proposition",
+    "prompt_chars": 1942,
+    "reconstructed_prompt_chars": 1942,
+    "stdin_payload_chars": 1920,
+    "transcript_chars": 0,
+    "hidden_transcript_chars": 0,
+    "hidden_transcript_share": 0.0,
+    "prompt_token_estimate": 648,
+    "transcript_token_estimate": 0,
+    "document_char_counts": {
+      "proof_detail": 1363
+    },
+    "transcript_char_counts": {},
+    "used_fresh_replay": true,
+    "near_limit": false,
+    "stdin_near_limit": false,
+    "hidden_context_pressure": false,
+    "retry_count": 0,
+    "retry_reasons": [],
+    "explicit_context_only": true
+  },
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "--ask-for-approval",
+    "on-request",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.5",
+    "-c",
+    "reasoning_effort=\"xhigh\"",
+    "--cd",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "--add-dir",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227"
+  ]
+}

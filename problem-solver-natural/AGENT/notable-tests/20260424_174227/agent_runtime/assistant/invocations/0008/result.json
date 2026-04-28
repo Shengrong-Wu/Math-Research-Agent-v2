@@ -1,0 +1,51 @@
+{
+  "content": "ID: bounds_imply_floor_min_sum\nSTATEMENT: For any positive integer \\(k\\), real numbers \\(x_1,\\dots,x_{k+1}\\), and \\(t\\in\\{1,\\dots,k\\}\\), if \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\), then \\(\\min_{1\\le i\\le k}\\left\\lfloor x_i/i\\right\\rfloor+\\min_{2\\le i\\le k+1}\\left\\lfloor (k^2+2-x_i)/(k+2-i)\\right\\rfloor\\ge k+1\\).",
+  "model": "gpt-5.5",
+  "backend": "codex",
+  "session_id": "",
+  "used_native_resume": false,
+  "structured_output": null,
+  "metadata": {
+    "invocation_dir": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227/agent_runtime/assistant/invocations/0008",
+    "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "role": "assistant",
+    "callsite": "assistant.extract_proved_proposition",
+    "prompt_chars": 1800,
+    "reconstructed_prompt_chars": 1800,
+    "stdin_payload_chars": 1778,
+    "transcript_chars": 0,
+    "hidden_transcript_chars": 0,
+    "hidden_transcript_share": 0.0,
+    "prompt_token_estimate": 600,
+    "transcript_token_estimate": 0,
+    "document_char_counts": {
+      "proof_detail": 1221
+    },
+    "transcript_char_counts": {},
+    "used_fresh_replay": true,
+    "near_limit": false,
+    "stdin_near_limit": false,
+    "hidden_context_pressure": false,
+    "retry_count": 0,
+    "retry_reasons": [],
+    "explicit_context_only": true
+  },
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "--ask-for-approval",
+    "on-request",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.5",
+    "-c",
+    "reasoning_effort=\"xhigh\"",
+    "--cd",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "--add-dir",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227"
+  ]
+}

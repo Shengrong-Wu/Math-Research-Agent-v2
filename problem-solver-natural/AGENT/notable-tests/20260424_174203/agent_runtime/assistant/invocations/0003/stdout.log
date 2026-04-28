@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"019dbf02-9feb-7be2-87ce-9c192cbcf46c"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"ID: cot_AUB_AUC_formulas\nSTATEMENT: For \\(A=(0,a)\\), \\(B=(-b,0)\\), \\(C=(c,0)\\) with \\(a,b,c>0\\) and interior \\(U=(x,y)\\), \\(a(x+b)-by>0\\), \\(a(c-x)-cy>0\\), \\(\\cot\\angle AUB=\\frac{x(x+b)+y^2-ay}{a(x+b)-by}\\), \\(\\cot\\angle AUC=\\frac{x^2-cx+y^2-ay}{a(c-x)-cy}\\), and \\(\\angle AUB=\\angle AUC\\) iff these two cotangents are equal."}}
+{"type":"turn.completed","usage":{"input_tokens":23953,"cached_input_tokens":22912,"output_tokens":486}}

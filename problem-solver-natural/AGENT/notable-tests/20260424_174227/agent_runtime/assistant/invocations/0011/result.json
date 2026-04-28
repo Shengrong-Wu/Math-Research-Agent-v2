@@ -1,0 +1,51 @@
+{
+  "content": "ID: sufficiency_chain_partition\nSTATEMENT: If \\(n=k^2+1\\), \\(1\\le x_1<\\cdots<x_{k+1}\\le n\\), and \\(A+B\\ge k+1\\) for \\(A=\\min_{1\\le i\\le k}\\lfloor x_i/i\\rfloor\\), \\(B=\\min_{2\\le i\\le k+1}\\lfloor(n+1-x_i)/(k+2-i)\\rfloor\\), then with \\(t=A\\), \\(\\{1,\\dots,n\\}\\setminus X\\) partitions into \\(t-1\\) increasing \\(k\\)-chains \\(U_r\\) with \\(U_{r,i}<x_i\\) and \\(k-t\\) increasing \\(k\\)-chains \\(L_r\\) with \\(L_{r,i}>x_{i+1}\\).",
+  "model": "gpt-5.5",
+  "backend": "codex",
+  "session_id": "",
+  "used_native_resume": false,
+  "structured_output": null,
+  "metadata": {
+    "invocation_dir": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227/agent_runtime/assistant/invocations/0011",
+    "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "role": "assistant",
+    "callsite": "assistant.extract_proved_proposition",
+    "prompt_chars": 3535,
+    "reconstructed_prompt_chars": 3535,
+    "stdin_payload_chars": 3513,
+    "transcript_chars": 0,
+    "hidden_transcript_chars": 0,
+    "hidden_transcript_share": 0.0,
+    "prompt_token_estimate": 1179,
+    "transcript_token_estimate": 0,
+    "document_char_counts": {
+      "proof_detail": 2956
+    },
+    "transcript_char_counts": {},
+    "used_fresh_replay": true,
+    "near_limit": false,
+    "stdin_near_limit": false,
+    "hidden_context_pressure": false,
+    "retry_count": 0,
+    "retry_reasons": [],
+    "explicit_context_only": true
+  },
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "--ask-for-approval",
+    "on-request",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.5",
+    "-c",
+    "reasoning_effort=\"xhigh\"",
+    "--cd",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "--add-dir",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227"
+  ]
+}

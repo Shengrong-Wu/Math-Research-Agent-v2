@@ -1,0 +1,337 @@
+{
+  "success": true,
+  "phase": "phase1_only",
+  "problem_id": "rmm2026_p6_permutation_floor_inequality",
+  "problem": "RMM 2026 Problem 6: Let k > 1 be an integer, and let S be the set of all (k+1)-tuples X = (x_1, ..., x_{k+1}) of integers with 1 <= x_1 < ... < x_{k+1} <= k^2 + 1. For a permutation sigma of {1, 2, ..., k^2 + 1}, call an element X of S sigma-good if sigma(x_1), sigma(x_2), ..., sigma(x_{k+1}) is monotone. Prove that min_{1<=i<=k} floor(x_i / i) + min_{2<=i<=k+1} floor((k^2 + 2 - x_i) / (k + 2 - i)) >= k + 1 if and only if there exists a permutation sigma such that X is the unique sigma-good tuple in S.",
+  "roadmaps_attempted": 1,
+  "phase1_signals": {
+    "phase1_success": true,
+    "review_passed": true,
+    "falsifier_passed": true
+  },
+  "crash_free": true,
+  "prompt_telemetry": {
+    "calls": 83,
+    "max_prompt_chars": 61890,
+    "max_transcript_chars": 15047,
+    "max_prompt_tokens_estimate": 20630,
+    "near_limit_calls": 0,
+    "used_native_resume_calls": 0,
+    "retried_calls": 0,
+    "max_retry_count": 0,
+    "by_callsite": {
+      "assistant.summarize_step_for_memo": {
+        "calls": 5,
+        "max_prompt_chars": 3880,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1294,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant.extract_proved_proposition": {
+        "calls": 13,
+        "max_prompt_chars": 4076,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1359,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant.compile_complete_proof": {
+        "calls": 1,
+        "max_prompt_chars": 61890,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 20630,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "notes:full": 1
+        }
+      },
+      "step_reviewer.review_step": {
+        "calls": 15,
+        "max_prompt_chars": 19298,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 6433,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.work_step.verify": {
+        "calls": 16,
+        "max_prompt_chars": 8103,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2701,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 11,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 2,
+          "premises:full,worker_memory:compact,keyed_notes:none,repair_feedback:full": 1,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 2
+        }
+      },
+      "thinking.re_evaluate_roadmap": {
+        "calls": 11,
+        "max_prompt_chars": 8853,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2951,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.work_step.prove": {
+        "calls": 16,
+        "max_prompt_chars": 15653,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 5218,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 11,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 2,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 2,
+          "premises:full,worker_memory:compact,keyed_notes:none,repair_feedback:full": 1
+        }
+      },
+      "thinking.assess_completeness": {
+        "calls": 2,
+        "max_prompt_chars": 11645,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3882,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.generate_roadmaps": {
+        "calls": 1,
+        "max_prompt_chars": 3401,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1134,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "slim_memo:full,failure_ledger:full,graph:full": 1
+        }
+      },
+      "falsifier.verdict": {
+        "calls": 1,
+        "max_prompt_chars": 17497,
+        "max_transcript_chars": 15047,
+        "max_prompt_tokens_estimate": 5833,
+        "max_transcript_tokens_estimate": 5030,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 1
+        }
+      },
+      "falsifier.analysis": {
+        "calls": 1,
+        "max_prompt_chars": 9686,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3229,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 1
+        }
+      },
+      "review.review_proof": {
+        "calls": 1,
+        "max_prompt_chars": 14612,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4871,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:full,proof:proof:full": 1
+        }
+      }
+    },
+    "by_role_callsite": {
+      "assistant:assistant.summarize_step_for_memo": {
+        "role": "assistant",
+        "callsite": "assistant.summarize_step_for_memo",
+        "calls": 5,
+        "max_prompt_chars": 3880,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1294,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant:assistant.extract_proved_proposition": {
+        "role": "assistant",
+        "callsite": "assistant.extract_proved_proposition",
+        "calls": 13,
+        "max_prompt_chars": 4076,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1359,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant:assistant.compile_complete_proof": {
+        "role": "assistant",
+        "callsite": "assistant.compile_complete_proof",
+        "calls": 1,
+        "max_prompt_chars": 61890,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 20630,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "notes:full": 1
+        }
+      },
+      "step_reviewer:step_reviewer.review_step": {
+        "role": "step_reviewer",
+        "callsite": "step_reviewer.review_step",
+        "calls": 15,
+        "max_prompt_chars": 19298,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 6433,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.work_step.verify": {
+        "role": "thinking",
+        "callsite": "thinking.work_step.verify",
+        "calls": 16,
+        "max_prompt_chars": 8103,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2701,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 11,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 2,
+          "premises:full,worker_memory:compact,keyed_notes:none,repair_feedback:full": 1,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 2
+        }
+      },
+      "thinking:thinking.re_evaluate_roadmap": {
+        "role": "thinking",
+        "callsite": "thinking.re_evaluate_roadmap",
+        "calls": 11,
+        "max_prompt_chars": 8853,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2951,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.work_step.prove": {
+        "role": "thinking",
+        "callsite": "thinking.work_step.prove",
+        "calls": 16,
+        "max_prompt_chars": 15653,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 5218,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 11,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 2,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 2,
+          "premises:full,worker_memory:compact,keyed_notes:none,repair_feedback:full": 1
+        }
+      },
+      "thinking:thinking.assess_completeness": {
+        "role": "thinking",
+        "callsite": "thinking.assess_completeness",
+        "calls": 2,
+        "max_prompt_chars": 11645,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3882,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.generate_roadmaps": {
+        "role": "thinking",
+        "callsite": "thinking.generate_roadmaps",
+        "calls": 1,
+        "max_prompt_chars": 3401,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1134,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "slim_memo:full,failure_ledger:full,graph:full": 1
+        }
+      },
+      "falsifier:falsifier.verdict": {
+        "role": "falsifier",
+        "callsite": "falsifier.verdict",
+        "calls": 1,
+        "max_prompt_chars": 17497,
+        "max_transcript_chars": 15047,
+        "max_prompt_tokens_estimate": 5833,
+        "max_transcript_tokens_estimate": 5030,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 1
+        }
+      },
+      "falsifier:falsifier.analysis": {
+        "role": "falsifier",
+        "callsite": "falsifier.analysis",
+        "calls": 1,
+        "max_prompt_chars": 9686,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3229,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 1
+        }
+      },
+      "review-1-0:review.review_proof": {
+        "role": "review-1-0",
+        "callsite": "review.review_proof",
+        "calls": 1,
+        "max_prompt_chars": 14612,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4871,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:full,proof:proof:full": 1
+        }
+      }
+    }
+  },
+  "runtime": {
+    "backend": "codex",
+    "model": "gpt-5.5"
+  },
+  "timestamp": "20260424_174227",
+  "resumed_from": null
+}

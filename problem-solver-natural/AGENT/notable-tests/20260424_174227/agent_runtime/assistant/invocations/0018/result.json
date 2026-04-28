@@ -1,0 +1,51 @@
+{
+  "content": "ID: AB_threshold_witness\nSTATEMENT: For \\(k\\ge1\\) and integers \\(1\\le x_1<\\cdots<x_{k+1}\\le k^2+1\\), with \\(A,B\\) as defined above, if \\(A+B\\ge k+1\\), then there exists \\(t\\in\\{1,\\dots,k\\}\\) such that \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\).",
+  "model": "gpt-5.5",
+  "backend": "codex",
+  "session_id": "",
+  "used_native_resume": false,
+  "structured_output": null,
+  "metadata": {
+    "invocation_dir": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227/agent_runtime/assistant/invocations/0018",
+    "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "role": "assistant",
+    "callsite": "assistant.extract_proved_proposition",
+    "prompt_chars": 2370,
+    "reconstructed_prompt_chars": 2370,
+    "stdin_payload_chars": 2348,
+    "transcript_chars": 0,
+    "hidden_transcript_chars": 0,
+    "hidden_transcript_share": 0.0,
+    "prompt_token_estimate": 790,
+    "transcript_token_estimate": 0,
+    "document_char_counts": {
+      "proof_detail": 1791
+    },
+    "transcript_char_counts": {},
+    "used_fresh_replay": true,
+    "near_limit": false,
+    "stdin_near_limit": false,
+    "hidden_context_pressure": false,
+    "retry_count": 0,
+    "retry_reasons": [],
+    "explicit_context_only": true
+  },
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "--ask-for-approval",
+    "on-request",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.5",
+    "-c",
+    "reasoning_effort=\"xhigh\"",
+    "--cd",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227",
+    "--add-dir",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_174227"
+  ]
+}

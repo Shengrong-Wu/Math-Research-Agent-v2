@@ -1,0 +1,446 @@
+{
+  "success": true,
+  "phase": "phase1_only",
+  "problem_id": "erdos_696_divisor_congruence_chains",
+  "problem": "Let h(n) be the largest ell such that there is a sequence of primes p_1 < ... < p_ell, all dividing n, with p_{i+1} congruent to 1 modulo p_i for every i. Let H(n) be the largest u such that there is a sequence of divisors d_1 < ... < d_u of n with d_{i+1} congruent to 1 modulo d_i for every i. Estimate h(n) and H(n). Is it true that H(n) / h(n) tends to infinity for almost all n?",
+  "roadmaps_attempted": 4,
+  "phase1_signals": {
+    "phase1_success": true,
+    "review_passed": true,
+    "falsifier_passed": true
+  },
+  "crash_free": true,
+  "prompt_telemetry": {
+    "calls": 164,
+    "max_prompt_chars": 51216,
+    "max_transcript_chars": 14197,
+    "max_prompt_tokens_estimate": 17072,
+    "near_limit_calls": 0,
+    "used_native_resume_calls": 0,
+    "retried_calls": 0,
+    "max_retry_count": 0,
+    "by_callsite": {
+      "assistant.extract_proved_proposition": {
+        "calls": 23,
+        "max_prompt_chars": 5580,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1860,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant.summarize_step_for_memo": {
+        "calls": 8,
+        "max_prompt_chars": 5384,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1795,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant.compile_complete_proof": {
+        "calls": 2,
+        "max_prompt_chars": 51216,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 17072,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "notes:full": 2
+        }
+      },
+      "step_reviewer.review_step": {
+        "calls": 24,
+        "max_prompt_chars": 19390,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 6464,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.work_step.prove": {
+        "calls": 33,
+        "max_prompt_chars": 16720,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 5574,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:compact,keyed_notes:none,repair_feedback:full": 7,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 10,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 5,
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 10
+        }
+      },
+      "thinking.re_evaluate_roadmap": {
+        "calls": 20,
+        "max_prompt_chars": 10125,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3375,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.work_step.verify": {
+        "calls": 33,
+        "max_prompt_chars": 8610,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2870,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:compact,keyed_notes:none,repair_feedback:full": 7,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 10,
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 10,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 5
+        }
+      },
+      "thinking.generate_roadmaps": {
+        "calls": 4,
+        "max_prompt_chars": 39886,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 13296,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "slim_memo:full,failure_ledger:full,graph:full": 4
+        }
+      },
+      "thinking.diagnose_step_failure": {
+        "calls": 2,
+        "max_prompt_chars": 2766,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 922,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.assess_completeness": {
+        "calls": 2,
+        "max_prompt_chars": 12601,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4201,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.re_evaluate_after_failure": {
+        "calls": 3,
+        "max_prompt_chars": 7290,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2430,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking.repair_proof": {
+        "calls": 2,
+        "max_prompt_chars": 9294,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3098,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "falsifier.analysis": {
+        "calls": 2,
+        "max_prompt_chars": 10540,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3514,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 2
+        }
+      },
+      "falsifier.verdict": {
+        "calls": 2,
+        "max_prompt_chars": 16681,
+        "max_transcript_chars": 14197,
+        "max_prompt_tokens_estimate": 5561,
+        "max_transcript_tokens_estimate": 4747,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 2
+        }
+      },
+      "review.review_proof": {
+        "calls": 4,
+        "max_prompt_chars": 16246,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 5416,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:compact,proof:proof:full": 2,
+          "context:roadmap_summary:full,trust_summary:full,proof:proof:full": 2
+        }
+      }
+    },
+    "by_role_callsite": {
+      "assistant:assistant.extract_proved_proposition": {
+        "role": "assistant",
+        "callsite": "assistant.extract_proved_proposition",
+        "calls": 23,
+        "max_prompt_chars": 5580,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1860,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant:assistant.summarize_step_for_memo": {
+        "role": "assistant",
+        "callsite": "assistant.summarize_step_for_memo",
+        "calls": 8,
+        "max_prompt_chars": 5384,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 1795,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "assistant:assistant.compile_complete_proof": {
+        "role": "assistant",
+        "callsite": "assistant.compile_complete_proof",
+        "calls": 2,
+        "max_prompt_chars": 51216,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 17072,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "notes:full": 2
+        }
+      },
+      "step_reviewer:step_reviewer.review_step": {
+        "role": "step_reviewer",
+        "callsite": "step_reviewer.review_step",
+        "calls": 24,
+        "max_prompt_chars": 19390,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 6464,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.work_step.prove": {
+        "role": "thinking",
+        "callsite": "thinking.work_step.prove",
+        "calls": 33,
+        "max_prompt_chars": 16720,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 5574,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:compact,keyed_notes:none,repair_feedback:full": 7,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 10,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 5,
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 10
+        }
+      },
+      "thinking:thinking.re_evaluate_roadmap": {
+        "role": "thinking",
+        "callsite": "thinking.re_evaluate_roadmap",
+        "calls": 20,
+        "max_prompt_chars": 10125,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3375,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.work_step.verify": {
+        "role": "thinking",
+        "callsite": "thinking.work_step.verify",
+        "calls": 33,
+        "max_prompt_chars": 8610,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2870,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "premises:full,worker_memory:compact,keyed_notes:none,repair_feedback:full": 7,
+          "premises:full,worker_memory:full,keyed_notes:none,repair_feedback:full": 10,
+          "premises:full,worker_memory:full,keyed_notes:full,repair_feedback:full": 10,
+          "premises:full,worker_memory:full,keyed_notes:compact,repair_feedback:full": 5
+        }
+      },
+      "thinking:thinking.generate_roadmaps": {
+        "role": "thinking",
+        "callsite": "thinking.generate_roadmaps",
+        "calls": 4,
+        "max_prompt_chars": 39886,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 13296,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "slim_memo:full,failure_ledger:full,graph:full": 4
+        }
+      },
+      "thinking:thinking.diagnose_step_failure": {
+        "role": "thinking",
+        "callsite": "thinking.diagnose_step_failure",
+        "calls": 2,
+        "max_prompt_chars": 2766,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 922,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.assess_completeness": {
+        "role": "thinking",
+        "callsite": "thinking.assess_completeness",
+        "calls": 2,
+        "max_prompt_chars": 12601,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4201,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.re_evaluate_after_failure": {
+        "role": "thinking",
+        "callsite": "thinking.re_evaluate_after_failure",
+        "calls": 3,
+        "max_prompt_chars": 7290,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 2430,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "thinking:thinking.repair_proof": {
+        "role": "thinking",
+        "callsite": "thinking.repair_proof",
+        "calls": 2,
+        "max_prompt_chars": 9294,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3098,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {}
+      },
+      "falsifier:falsifier.analysis": {
+        "role": "falsifier",
+        "callsite": "falsifier.analysis",
+        "calls": 2,
+        "max_prompt_chars": 10540,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 3514,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 2
+        }
+      },
+      "falsifier:falsifier.verdict": {
+        "role": "falsifier",
+        "callsite": "falsifier.verdict",
+        "calls": 2,
+        "max_prompt_chars": 16681,
+        "max_transcript_chars": 14197,
+        "max_prompt_tokens_estimate": 5561,
+        "max_transcript_tokens_estimate": 4747,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "proof:full": 2
+        }
+      },
+      "review-3-0:review.review_proof": {
+        "role": "review-3-0",
+        "callsite": "review.review_proof",
+        "calls": 1,
+        "max_prompt_chars": 12772,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4258,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:compact,proof:proof:full": 1
+        }
+      },
+      "review-4-1:review.review_proof": {
+        "role": "review-4-1",
+        "callsite": "review.review_proof",
+        "calls": 1,
+        "max_prompt_chars": 12517,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4173,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:compact,proof:proof:full": 1
+        }
+      },
+      "review-4-0:review.review_proof": {
+        "role": "review-4-0",
+        "callsite": "review.review_proof",
+        "calls": 1,
+        "max_prompt_chars": 13609,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 4537,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:full,proof:proof:full": 1
+        }
+      },
+      "review-4-2:review.review_proof": {
+        "role": "review-4-2",
+        "callsite": "review.review_proof",
+        "calls": 1,
+        "max_prompt_chars": 16246,
+        "max_transcript_chars": 0,
+        "max_prompt_tokens_estimate": 5416,
+        "max_transcript_tokens_estimate": 0,
+        "near_limit_calls": 0,
+        "retried_calls": 0,
+        "assembly_profiles": {
+          "context:roadmap_summary:full,trust_summary:full,proof:proof:full": 1
+        }
+      }
+    }
+  },
+  "runtime": {
+    "backend": "codex",
+    "model": "gpt-5.5"
+  },
+  "timestamp": "20260424_200958",
+  "resumed_from": "20260424_161103"
+}

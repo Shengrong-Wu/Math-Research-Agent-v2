@@ -1,0 +1,51 @@
+{
+  "content": "**MEMO**\n\nStep 4 proves that, with probability \\(1-o(1)\\), every pair \\((j,p)\\) with \\(j<J\\) and prime \\(p\\le B_j\\) has a prime successor divisor \\(q\\mid n\\), \\(q\\le B_{j+1}\\), \\(q\\equiv 1\\pmod p\\).\n\n**NOTES**\n\nFix \\(j<J\\), prime \\(p\\le B_j\\), and set \\(Y=B_{j+1}\\),\n\\[\n\\mathcal Q_{j,p}=\\{q\\le Y:q\\equiv1\\pmod p\\}.\n\\]\nBy Step 3,\n\\[\nA_{j,p}:=\\sum_{q\\in\\mathcal Q_{j,p}}\\frac1q\\ge \\frac K3\\log B_j.\n\\]\n\nUse Brun\u2019s upper-bound sieve: for any finite prime set \\(\\mathcal Q\\subseteq[1,Y]\\), with \\(A=\\sum_{q\\in\\mathcal Q}1/q\\ge1\\) and \\(k=\\lceil2A\\rceil\\),\n\\[\n\\#\\{n\\le x:q\\nmid n\\ \\forall q\\in\\mathcal Q\\}\n\\le 2xe^{-A}+O((2k+1)Y^{2k}).\n\\]\nThis follows from Bonferroni truncation at even level \\(2k\\), replacing floors by main terms plus \\(O(1)\\), bounding the combinatorial error by \\((2k+1)Y^{2k}\\), and bounding the truncated main term by\n\\[\n\\prod_{q\\in\\mathcal Q}(1-1/q)+\\sum_{m\\ge2k+1}E_m\n\\le e^{-A}+e^{-A},\n\\]\nusing \\(E_m\\le A^m/m!\\) and \\(2k+1\\ge4A\\).\n\nApply this to \\(\\mathcal Q_{j,p}\\). Since \\(j<J\\),\n\\[\n\\log Y=\\exp(KB_j\\log B_j)\\le(\\log x)^{1/2}.\n\\]\nAlso\n\\[\nA_{j,p}\\le \\sum_{q\\le Y}\\frac1q\\le \\log\\log Y+O(1)\n=KB_j\\log B_j+O(1)\\le \\tfrac12\\log\\log x+O(1),\n\\]\nso \\(k\\ll\\log\\log x\\) uniformly. Hence\n\\[\n(2k+1)Y^{2k}=\\exp(o(\\log x)),\n\\]\nand therefore\n\\[\n\\frac{(2k+1)Y^{2k}}x=o(B_j^{-K/4}),\n\\]\nuniformly in \\(j,p\\).\n\nThus\n\\[\n\\mathbb P_x(q\\nmid n\\ \\forall q\\in\\mathcal Q_{j,p})\n\\le 2e^{-A_{j,p}}+o(B_j^{-K/4}).\n\\]\nUsing Step 3,\n\\[\n2e^{-A_{j,p}}\\le 2B_j^{-K/3}\\le \\tfrac12 B_j^{-K/4}\n\\]\nfor large \\(x\\), since \\(B_j\\ge B_0\\to\\infty\\). Therefore\n\\[\n\\mathbb P_x(q\\nmid n\\ \\forall q\\in\\mathcal Q_{j,p})\n\\le B_j^{-K/4}.\n\\]\n\nFinally union bound over all \\(j<J\\) and primes \\(p\\le B_j\\):\n\\[\n\\sum_{j<J}\\sum_{p\\le B_j}B_j^{-K/4}\n\\le \\sum_{j<J}B_j^{1-K/4}.\n\\]\nChoose \\(K>4\\), so \\(\\eta=K/4-1>0\\). The rapid growth of \\(B_j\\) gives\n\\[\n\\sum_{j<J}B_j^{-\\eta}\\le 2B_0^{-\\eta}=o(1).\n\\]\nHence the total exceptional probability is \\(o(1)\\), proving that for all but \\(o(x)\\) integers \\(n\\le x\\), every \\(j<J\\) and prime \\(p\\le B_j\\) has some prime divisor\n\\[\nq\\mid n,\\qquad q\\le B_{j+1},\\qquad q\\equiv1\\pmod p.\n\\]\n\nThis is the uniform prime-successor covering lemma.",
+  "model": "gpt-5.5",
+  "backend": "codex",
+  "session_id": "",
+  "used_native_resume": false,
+  "structured_output": null,
+  "metadata": {
+    "invocation_dir": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958/agent_runtime/assistant/invocations/0013",
+    "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958",
+    "role": "assistant",
+    "callsite": "assistant.summarize_step_for_memo",
+    "prompt_chars": 3461,
+    "reconstructed_prompt_chars": 3461,
+    "stdin_payload_chars": 3439,
+    "transcript_chars": 0,
+    "hidden_transcript_chars": 0,
+    "hidden_transcript_share": 0.0,
+    "prompt_token_estimate": 1154,
+    "transcript_token_estimate": 0,
+    "document_char_counts": {
+      "reasoning": 3078
+    },
+    "transcript_char_counts": {},
+    "used_fresh_replay": true,
+    "near_limit": false,
+    "stdin_near_limit": false,
+    "hidden_context_pressure": false,
+    "retry_count": 0,
+    "retry_reasons": [],
+    "explicit_context_only": true
+  },
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "--ask-for-approval",
+    "on-request",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.5",
+    "-c",
+    "reasoning_effort=\"xhigh\"",
+    "--cd",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958",
+    "--add-dir",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958"
+  ]
+}

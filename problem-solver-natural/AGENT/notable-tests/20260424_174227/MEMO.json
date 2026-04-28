@@ -1,0 +1,982 @@
+{
+  "current_roadmap_id": "20260424_174227-roadmap-1",
+  "current_approach": "Normalize to a unique increasing subsequence and use patience-sorting rank layers; the inequality records how many rank layers must lie on each side of X.",
+  "current_roadmap": [
+    {
+      "step_index": 1,
+      "description": "Replace sigma by its value-reversal if necessary, so that X is the unique increasing (k+1)-subsequence; then prove that there is no decreasing (k+1)-subsequence.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:1",
+      "result": null,
+      "claim": "Replace sigma by its value-reversal if necessary, so that X is the unique increasing (k+1)-subsequence; then prove that there is no decreasing (k+1)-subsequence.",
+      "proof_text": "Let `n = k^2 + 1`, and assume there is a permutation `sigma` for which `X` is the unique `sigma`-good tuple in `S`.\n\nSince `X` is `sigma`-good, the sequence\n\n\\[\n\\sigma(x_1),\\sigma(x_2),\\dots,\\sigma(x_{k+1})\n\\]\n\nis monotone. Because `sigma` is a permutation, all these values are distinct, so the sequence is either strictly increasing or strictly decreasing.\n\nIf it is strictly increasing, leave `sigma` unchanged. If it is strictly decreasing, define a new permutation\n\n\\[\n\\tau(p)=n+1-\\sigma(p) \\qquad (1\\le p\\le n).\n\\]\n\nThis is again a permutation of `{1,2,\\dots,n}`. Moreover, for every tuple\n\n\\[\nY=(y_1,\\dots,y_{k+1})\\in S,\n\\]\n\nthe sequence\n\n\\[\n\\tau(y_1),\\dots,\\tau(y_{k+1})\n\\]\n\nis increasing exactly when\n\n\\[\n\\sigma(y_1),\\dots,\\sigma(y_{k+1})\n\\]\n\nis decreasing, and it is decreasing exactly when the corresponding `sigma`-sequence is increasing. Hence `Y` is monotone for `tau` if and only if `Y` is monotone for `sigma`.\n\nTherefore the set of good tuples is unchanged by this value-reversal. In particular, `X` is still the unique good tuple. After this replacement if necessary, we may assume\n\n\\[\n\\sigma(x_1)<\\sigma(x_2)<\\cdots<\\sigma(x_{k+1}).\n\\]\n\nThus `X` is an increasing subsequence of length `k+1`. It is the unique such increasing subsequence, because any other increasing `(k+1)`-tuple would also be `sigma`-good, contradicting uniqueness of `X`.\n\nIt remains to show there is no decreasing subsequence of length `k+1`. Suppose, for contradiction, that\n\n\\[\nY=(y_1,\\dots,y_{k+1})\\in S\n\\]\n\nsatisfies\n\n\\[\n\\sigma(y_1)>\\sigma(y_2)>\\cdots>\\sigma(y_{k+1}).\n\\]\n\nThen `Y` is `sigma`-good. Since `X` is the unique `sigma`-good tuple, we must have `Y=X`. But `X` is increasing under `sigma`, while `Y` is decreasing under `sigma`; this is impossible because the values are distinct and `k+1\\ge 2`.\n\nHence, after possibly replacing `sigma` by its value-reversal, `X` is the unique increasing subsequence of length `k+1`, and there is no decreasing subsequence of length `k+1`.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "value_reversal_unique_good_normal_form"
+      ],
+      "downstream_obligations": [
+        "necessary_direction"
+      ]
+    },
+    {
+      "step_index": 2,
+      "description": "For each position p, define d(p) as the length of the longest decreasing subsequence ending at p. Prove that each level D_r = {p : d(p)=r} is increasing, and that the levels D_1,...,D_k partition all positions.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:2",
+      "result": null,
+      "claim": "For each position p, define d(p) as the length of the longest decreasing subsequence ending at p. Prove that each level D_r = {p : d(p)=r} is increasing, and that the levels D_1,...,D_k partition all positions.",
+      "proof_text": "Let \\(n=k^2+1\\), and work in the normalized situation from Step 1: \\(X\\) is the unique increasing subsequence of length \\(k+1\\), and there is no decreasing subsequence of length \\(k+1\\).\n\nFor each position \\(p\\in\\{1,\\dots,n\\}\\), define\n\n\\[\nd(p)=\\max\\{m:\\exists\\, p_1<\\cdots<p_m=p\n\\text{ with }\n\\sigma(p_1)>\\cdots>\\sigma(p_m)\\}.\n\\]\n\nSo \\(d(p)\\) is the length of the longest decreasing subsequence ending at \\(p\\). For \\(1\\le r\\le k\\), set\n\n\\[\nD_r=\\{p:d(p)=r\\}.\n\\]\n\nWe first prove that each \\(D_r\\) is increasing. Take two positions \\(p<q\\) in the same level \\(D_r\\). Suppose, for contradiction, that\n\n\\[\n\\sigma(p)>\\sigma(q).\n\\]\n\nSince \\(d(p)=r\\), there exists a decreasing subsequence of length \\(r\\) ending at \\(p\\):\n\n\\[\np_1<\\cdots<p_r=p,\n\\qquad\n\\sigma(p_1)>\\cdots>\\sigma(p_r)=\\sigma(p).\n\\]\n\nBecause \\(p<q\\) and \\(\\sigma(p)>\\sigma(q)\\), appending \\(q\\) gives\n\n\\[\np_1<\\cdots<p_r=p<q\n\\]\n\nand\n\n\\[\n\\sigma(p_1)>\\cdots>\\sigma(p_r)=\\sigma(p)>\\sigma(q).\n\\]\n\nThus there is a decreasing subsequence of length \\(r+1\\) ending at \\(q\\). Hence\n\n\\[\nd(q)\\ge r+1,\n\\]\n\ncontradicting \\(q\\in D_r\\), i.e. \\(d(q)=r\\). Therefore \\(\\sigma(p)>\\sigma(q)\\) is impossible. Since \\(\\sigma\\) is a permutation, \\(\\sigma(p)\\neq \\sigma(q)\\), so necessarily\n\n\\[\n\\sigma(p)<\\sigma(q).\n\\]\n\nThus whenever \\(p<q\\) are both in \\(D_r\\), the corresponding values increase. Hence \\(D_r\\), ordered by position, is an increasing subsequence.\n\nNow we prove that \\(D_1,\\dots,D_k\\) partition all positions. For every position \\(p\\), the one-term subsequence \\((p)\\) is decreasing, so\n\n\\[\nd(p)\\ge 1.\n\\]\n\nOn the other hand, Step 1 says there is no decreasing subsequence of length \\(k+1\\). Therefore no decreasing subsequence ending at any \\(p\\) can have length \\(k+1\\), so\n\n\\[\nd(p)\\le k.\n\\]\n\nThus every \\(p\\) satisfies \\(d(p)\\in\\{1,\\dots,k\\}\\), and hence belongs to exactly one of the sets \\(D_1,\\dots,D_k\\). The sets are disjoint by definition, because \\(d(p)\\) has a unique value.\n\nTherefore the levels \\(D_1,\\dots,D_k\\) partition \\(\\{1,\\dots,k^2+1\\}\\), and each level is increasing.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "decreasing_level_partition"
+      ],
+      "downstream_obligations": [
+        "necessary_direction",
+        "existence_or_construction"
+      ]
+    },
+    {
+      "step_index": 3,
+      "description": "Use |D_1|+...+|D_k|=k^2+1 to show that some level has at least k+1 points; since every level is increasing and X is the unique increasing (k+1)-subsequence, prove that X is exactly one level D_t and all other levels have size k.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:3",
+      "result": null,
+      "claim": "Use |D_1|+...+|D_k|=k^2+1 to show that some level has at least k+1 points; since every level is increasing and X is the unique increasing (k+1)-subsequence, prove that X is exactly one level D_t and all other levels have size k.",
+      "proof_text": "Let \\(n=k^2+1\\), and keep the normalized setting from Steps 1 and 2: \\(X=(x_1,\\dots,x_{k+1})\\) is the unique increasing subsequence of length \\(k+1\\), there is no decreasing subsequence of length \\(k+1\\), and the sets\n\n\\[\nD_r=\\{p:d(p)=r\\},\\qquad 1\\le r\\le k,\n\\]\n\npartition \\(\\{1,\\dots,n\\}\\), with each \\(D_r\\) increasing.\n\nSince the \\(D_r\\) partition all positions,\n\n\\[\n|D_1|+\\cdots+|D_k|=n=k^2+1.\n\\]\n\nIf all levels had size at most \\(k\\), then the left side would be at most \\(k\\cdot k=k^2\\), contradiction. Hence some level \\(D_t\\) satisfies\n\n\\[\n|D_t|\\ge k+1.\n\\]\n\nList the elements of \\(D_t\\) in increasing order of position:\n\n\\[\np_1< p_2<\\cdots <p_m,\n\\qquad m=|D_t|\\ge k+1.\n\\]\n\nBecause \\(D_t\\) is increasing, we have\n\n\\[\n\\sigma(p_1)<\\sigma(p_2)<\\cdots<\\sigma(p_m).\n\\]\n\nThus \\((p_1,\\dots,p_{k+1})\\) is an increasing subsequence of length \\(k+1\\). By uniqueness of \\(X\\), it must be\n\n\\[\n(p_1,\\dots,p_{k+1})=(x_1,\\dots,x_{k+1}).\n\\]\n\nNow \\(m\\) cannot be larger than \\(k+1\\). Indeed, if \\(m\\ge k+2\\), then\n\n\\[\n(p_2,p_3,\\dots,p_{k+2})\n\\]\n\nwould also be an increasing subsequence of length \\(k+1\\), different from \\(X\\), contradicting uniqueness. Therefore \\(m=k+1\\), and so\n\n\\[\nD_t=\\{x_1,\\dots,x_{k+1}\\}.\n\\]\n\nIt remains to show that every other level has size \\(k\\). If \\(r\\ne t\\), then \\(D_r\\) cannot have size at least \\(k+1\\), because then, exactly as above, its first \\(k+1\\) elements would form an increasing subsequence of length \\(k+1\\), hence would have to equal \\(X\\). But the levels are disjoint, while \\(X\\subset D_t\\), so this is impossible. Hence\n\n\\[\n|D_r|\\le k \\qquad \\text{for every } r\\ne t.\n\\]\n\nFinally,\n\n\\[\n\\sum_{r\\ne t}|D_r|\n= (k^2+1)-(k+1)\n= k^2-k\n= k(k-1).\n\\]\n\nThere are \\(k-1\\) levels with \\(r\\ne t\\), each of size at most \\(k\\), and their total size is \\(k(k-1)\\). Therefore each one must have size exactly \\(k\\).\n\nThus there exists \\(t\\in\\{1,\\dots,k\\}\\) such that\n\n\\[\nD_t=\\{x_1,\\dots,x_{k+1}\\},\n\\]\n\nand every other level \\(D_r\\) has size \\(k\\).",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "level_containing_unique_LIS"
+      ],
+      "downstream_obligations": [
+        "necessary_direction"
+      ]
+    },
+    {
+      "step_index": 4,
+      "description": "Prove the interlacing lemma: for every r<t and every 1<=i<=k, the i-th point of D_r occurs before x_i; otherwise the rank definition or a replacement argument produces another increasing (k+1)-subsequence.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:4",
+      "result": null,
+      "claim": "Prove the interlacing lemma: for every r<t and every 1<=i<=k, the i-th point of D_r occurs before x_i; otherwise the rank definition or a replacement argument produces another increasing (k+1)-subsequence.",
+      "proof_text": "Let \\(D_r=\\{y_1<y_2<\\cdots<y_k\\}\\), ordered by position. We prove that \\(y_i<x_i\\) for every \\(1\\le i\\le k\\).\n\nAssume for contradiction that \\(y_i\\ge x_i\\) for some \\(i\\). Since \\(D_r\\cap D_t=\\varnothing\\) and \\(D_t=\\{x_1,\\dots,x_{k+1}\\}\\), we have \\(y_i\\ne x_i\\), hence\n\n\\[\nx_i<y_i.\n\\]\n\nNow \\(d(x_i)=t\\) and \\(d(y_i)=r<t\\). If \\(\\sigma(x_i)>\\sigma(y_i)\\), then take a decreasing subsequence of length \\(t\\) ending at \\(x_i\\). Since \\(x_i<y_i\\) and \\(\\sigma(x_i)>\\sigma(y_i)\\), appending \\(y_i\\) gives a decreasing subsequence of length \\(t+1\\) ending at \\(y_i\\). Thus \\(d(y_i)\\ge t+1\\), contradicting \\(d(y_i)=r<t\\). Therefore\n\n\\[\n\\sigma(x_i)<\\sigma(y_i).\n\\]\n\nBecause \\(D_r\\) is increasing, we also have\n\n\\[\n\\sigma(y_i)<\\sigma(y_{i+1})<\\cdots<\\sigma(y_k).\n\\]\n\nAnd because \\(X\\) is increasing,\n\n\\[\n\\sigma(x_1)<\\cdots<\\sigma(x_i).\n\\]\n\nTogether with the position inequalities\n\n\\[\nx_1<\\cdots<x_i<y_i<y_{i+1}<\\cdots<y_k,\n\\]\n\nwe get that\n\n\\[\nx_1,\\dots,x_i,y_i,y_{i+1},\\dots,y_k\n\\]\n\nis an increasing subsequence of length\n\n\\[\ni+(k-i+1)=k+1.\n\\]\n\nIt is not equal to \\(X\\), because it contains \\(y_i\\in D_r\\), while \\(X=D_t\\) and \\(r\\ne t\\). This contradicts the uniqueness of \\(X\\) as the increasing subsequence of length \\(k+1\\).\n\nHence no such \\(i\\) exists, and therefore for every \\(r<t\\) and every \\(1\\le i\\le k\\), the \\(i\\)-th point of \\(D_r\\) occurs before \\(x_i\\).",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "earlier_layer_precedes_unique_long_layer"
+      ],
+      "downstream_obligations": [
+        "necessary_direction",
+        "existence_or_construction"
+      ]
+    },
+    {
+      "step_index": 5,
+      "description": "Prove the dual interlacing lemma: for every r>t and every 2<=i<=k+1, the (i-1)-st relevant point of D_r occurs after x_i; otherwise one again obtains an alternative increasing (k+1)-subsequence.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:5",
+      "result": null,
+      "claim": "Prove the dual interlacing lemma: for every r>t and every 2<=i<=k+1, the (i-1)-st relevant point of D_r occurs after x_i; otherwise one again obtains an alternative increasing (k+1)-subsequence.",
+      "proof_text": "Let \\(r>t\\), and write the points of \\(D_r\\) in increasing order of position as\n\n\\[\nD_r=\\{y_1<y_2<\\cdots<y_k\\}.\n\\]\n\nWe prove that for every \\(2\\le i\\le k+1\\),\n\n\\[\ny_{i-1}>x_i.\n\\]\n\nAssume, for contradiction, that \\(y_{i-1}\\le x_i\\) for some \\(i\\in\\{2,\\dots,k+1\\}\\). Since \\(D_r\\cap D_t=\\varnothing\\) and \\(D_t=\\{x_1,\\dots,x_{k+1}\\}\\), we cannot have \\(y_{i-1}=x_i\\). Hence\n\n\\[\ny_{i-1}<x_i.\n\\]\n\nLet \\(a_p=\\sigma(p)\\). We compare \\(a_{y_{i-1}}\\) and \\(a_{x_i}\\).\n\nIf\n\n\\[\na_{y_{i-1}}>a_{x_i},\n\\]\n\nthen any decreasing subsequence of maximum length \\(r\\) ending at \\(y_{i-1}\\) can be extended by the point \\(x_i\\), because \\(y_{i-1}<x_i\\) and the values decrease:\n\n\\[\na_{y_{i-1}}>a_{x_i}.\n\\]\n\nThus there would be a decreasing subsequence of length \\(r+1\\) ending at \\(x_i\\), so\n\n\\[\nd(x_i)\\ge r+1.\n\\]\n\nBut \\(x_i\\in D_t\\), hence \\(d(x_i)=t\\), while \\(r>t\\). This is impossible. Therefore we must have\n\n\\[\na_{y_{i-1}}<a_{x_i}.\n\\]\n\nNow \\(D_r\\) is increasing, so\n\n\\[\na_{y_1}<a_{y_2}<\\cdots<a_{y_{i-1}}.\n\\]\n\nAlso \\(X\\) is increasing, so\n\n\\[\na_{x_i}<a_{x_{i+1}}<\\cdots<a_{x_{k+1}}.\n\\]\n\nCombining these inequalities gives\n\n\\[\na_{y_1}<\\cdots<a_{y_{i-1}}<a_{x_i}<a_{x_{i+1}}<\\cdots<a_{x_{k+1}}.\n\\]\n\nThe positions are also increasing:\n\n\\[\ny_1<\\cdots<y_{i-1}<x_i<x_{i+1}<\\cdots<x_{k+1}.\n\\]\n\nHence\n\n\\[\n(y_1,\\dots,y_{i-1},x_i,\\dots,x_{k+1})\n\\]\n\nis an increasing subsequence of length\n\n\\[\n(i-1)+(k+2-i)=k+1.\n\\]\n\nIt is not equal to \\(X\\), since it contains points from \\(D_r\\), while \\(X=D_t\\) and \\(r\\ne t\\). This contradicts the uniqueness of the increasing subsequence of length \\(k+1\\).\n\nTherefore no such \\(i\\) exists, and for every \\(r>t\\) and every \\(2\\le i\\le k+1\\),\n\n\\[\ny_{i-1}>x_i.\n\\]\n\nThis proves the dual interlacing lemma.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "dual_interlacing_lemma"
+      ],
+      "downstream_obligations": [
+        "necessary_direction"
+      ]
+    },
+    {
+      "step_index": 6,
+      "description": "Count the t levels D_1,...,D_t before x_i to get x_i>=ti for 1<=i<=k, and count the k+1-t levels D_t,...,D_k from x_i to the right to get k^2+2-x_i >= (k+1-t)(k+2-i) for 2<=i<=k+1.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:6",
+      "result": null,
+      "claim": "Count the t levels D_1,...,D_t before x_i to get x_i>=ti for 1<=i<=k, and count the k+1-t levels D_t,...,D_k from x_i to the right to get k^2+2-x_i >= (k+1-t)(k+2-i) for 2<=i<=k+1.",
+      "proof_text": "Let \\(n=k^2+1\\). We are in the normalized setting where\n\n\\[\nD_t=\\{x_1<x_2<\\cdots<x_{k+1}\\},\n\\]\n\nand for every \\(r\\ne t\\), \\(|D_r|=k\\). Also, the interlacing lemmas from Steps 4 and 5 hold.\n\nFix \\(1\\le i\\le k\\). For the level \\(D_t=X\\), the \\(i\\) points\n\n\\[\nx_1,x_2,\\dots,x_i\n\\]\n\nall lie in the interval \\(\\{1,2,\\dots,x_i\\}\\). Now let \\(r<t\\), and write\n\n\\[\nD_r=\\{y^{(r)}_1<y^{(r)}_2<\\cdots<y^{(r)}_k\\}.\n\\]\n\nBy Step 4, \\(y^{(r)}_j<x_j\\) for every \\(1\\le j\\le k\\). Hence for every \\(1\\le j\\le i\\),\n\n\\[\ny^{(r)}_j<x_j\\le x_i.\n\\]\n\nThus each level \\(D_r\\) with \\(r<t\\) contributes at least its first \\(i\\) points to \\(\\{1,\\dots,x_i\\}\\). Together with the \\(i\\) points of \\(D_t\\), the \\(t\\) levels\n\n\\[\nD_1,D_2,\\dots,D_t\n\\]\n\ncontribute at least \\(ti\\) distinct positions lying in \\(\\{1,\\dots,x_i\\}\\). Since this interval has exactly \\(x_i\\) positions, we get\n\n\\[\nx_i\\ge ti.\n\\]\n\nThis proves\n\n\\[\nx_i\\ge ti\\qquad\\text{for all }1\\le i\\le k.\n\\]\n\nNow fix \\(2\\le i\\le k+1\\). The interval\n\n\\[\n\\{x_i,x_i+1,\\dots,n\\}\n\\]\n\nhas size\n\n\\[\nn-x_i+1=k^2+2-x_i.\n\\]\n\nThe level \\(D_t=X\\) contributes the points\n\n\\[\nx_i,x_{i+1},\\dots,x_{k+1},\n\\]\n\nwhich are exactly \\(k+2-i\\) points in this interval.\n\nNow let \\(r>t\\), and write\n\n\\[\nD_r=\\{y^{(r)}_1<y^{(r)}_2<\\cdots<y^{(r)}_k\\}.\n\\]\n\nBy Step 5, for every \\(2\\le j\\le k+1\\),\n\n\\[\ny^{(r)}_{j-1}>x_j.\n\\]\n\nTherefore, for every \\(i\\le j\\le k+1\\),\n\n\\[\ny^{(r)}_{j-1}>x_j\\ge x_i.\n\\]\n\nSo \\(D_r\\) contributes the points\n\n\\[\ny^{(r)}_{i-1},y^{(r)}_i,\\dots,y^{(r)}_k\n\\]\n\nto the interval \\(\\{x_i,\\dots,n\\}\\). There are\n\n\\[\nk-(i-1)+1=k+2-i\n\\]\n\nsuch points.\n\nHence every level among\n\n\\[\nD_t,D_{t+1},\\dots,D_k\n\\]\n\ncontributes at least \\(k+2-i\\) distinct positions to \\(\\{x_i,\\dots,n\\}\\). There are \\(k+1-t\\) such levels, so\n\n\\[\nk^2+2-x_i\n=\n|\\{x_i,\\dots,n\\}|\n\\ge\n(k+1-t)(k+2-i).\n\\]\n\nThus\n\n\\[\nk^2+2-x_i \\ge (k+1-t)(k+2-i)\n\\qquad\\text{for all }2\\le i\\le k+1.\n\\]\n\nThis proves both claimed counting inequalities.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "counting_inequalities_for_X"
+      ],
+      "downstream_obligations": [
+        "necessary_direction",
+        "final_target_link"
+      ]
+    },
+    {
+      "step_index": 7,
+      "description": "Conclude that floor(x_i/i)>=t for all 1<=i<=k and floor((k^2+2-x_i)/(k+2-i))>=k+1-t for all 2<=i<=k+1, hence the required sum is at least k+1.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:7",
+      "result": null,
+      "claim": "Conclude that floor(x_i/i)>=t for all 1<=i<=k and floor((k^2+2-x_i)/(k+2-i))>=k+1-t for all 2<=i<=k+1, hence the required sum is at least k+1.",
+      "proof_text": "Let \\(n=k^2+1\\). From Step 6, we have an index \\(t\\in\\{1,\\dots,k\\}\\) such that\n\n\\[\nx_i\\ge ti \\qquad (1\\le i\\le k),\n\\]\n\nand\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i) \\qquad (2\\le i\\le k+1).\n\\]\n\nWe prove the desired inequality.\n\nFirst fix \\(i\\) with \\(1\\le i\\le k\\). Since \\(i>0\\), dividing \\(x_i\\ge ti\\) by \\(i\\) gives\n\n\\[\n\\frac{x_i}{i}\\ge t.\n\\]\n\nBecause \\(t\\) is an integer, this implies\n\n\\[\n\\left\\lfloor \\frac{x_i}{i}\\right\\rfloor \\ge t.\n\\]\n\nThis holds for every \\(1\\le i\\le k\\), hence\n\n\\[\n\\min_{1\\le i\\le k}\\left\\lfloor \\frac{x_i}{i}\\right\\rfloor \\ge t.\n\\]\n\nNow fix \\(i\\) with \\(2\\le i\\le k+1\\). Then\n\n\\[\nk+2-i\\ge 1,\n\\]\n\nso the denominator is positive. Dividing\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i)\n\\]\n\nby \\(k+2-i\\), we get\n\n\\[\n\\frac{k^2+2-x_i}{k+2-i}\\ge k+1-t.\n\\]\n\nAgain \\(k+1-t\\) is an integer, so\n\n\\[\n\\left\\lfloor \\frac{k^2+2-x_i}{k+2-i}\\right\\rfloor \\ge k+1-t.\n\\]\n\nThis holds for every \\(2\\le i\\le k+1\\), hence\n\n\\[\n\\min_{2\\le i\\le k+1}\n\\left\\lfloor \\frac{k^2+2-x_i}{k+2-i}\\right\\rfloor\n\\ge k+1-t.\n\\]\n\nAdding the two lower bounds gives\n\n\\[\n\\min_{1\\le i\\le k}\\left\\lfloor \\frac{x_i}{i}\\right\\rfloor\n+\n\\min_{2\\le i\\le k+1}\n\\left\\lfloor \\frac{k^2+2-x_i}{k+2-i}\\right\\rfloor\n\\ge\nt+(k+1-t)=k+1.\n\\]\n\nThus the required inequality follows.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "bounds_imply_floor_min_sum"
+      ],
+      "downstream_obligations": [
+        "necessary_direction",
+        "final_target_link"
+      ]
+    },
+    {
+      "step_index": 8,
+      "description": "Check the endpoint cases t=1 and t=k, and verify k=2 directly so that empty lower or upper families cause no exceptional case.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:8",
+      "result": null,
+      "claim": "Check the endpoint cases t=1 and t=k, and verify k=2 directly so that empty lower or upper families cause no exceptional case.",
+      "proof_text": "**Step 8 Proof**\n\nLet \\(n=k^2+1\\). In the sufficiency direction, define\n\n\\[\nA=\\min_{1\\le i\\le k}\\left\\lfloor {x_i\\over i}\\right\\rfloor,\\qquad\nB=\\min_{2\\le i\\le k+1}\\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor .\n\\]\n\nSince \\(x_i\\ge i\\), we have \\(A\\ge 1\\). Also \\(x_k\\le k^2\\), hence \\(A\\le \\lfloor x_k/k\\rfloor\\le k\\). Similarly, because \\(x_i\\le n-(k+1-i)\\), we have\n\n\\[\nk^2+2-x_i\\ge k+2-i,\n\\]\n\nso \\(B\\ge 1\\); and from \\(x_2\\ge 2\\),\n\n\\[\nB\\le \\left\\lfloor {k^2+2-x_2\\over k}\\right\\rfloor\\le k.\n\\]\n\nThus \\(A,B\\in\\{1,\\dots,k\\}\\). If \\(A+B\\ge k+1\\), then the interval\n\n\\[\nk+1-B\\le t\\le A\n\\]\n\ncontains an integer \\(t\\in\\{1,\\dots,k\\}\\). For this \\(t\\),\n\n\\[\nx_i\\ge ti\\qquad (1\\le i\\le k),\n\\]\n\nand\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i)\\qquad (2\\le i\\le k+1).\n\\]\n\nNow check the endpoint cases for the later construction.\n\nThe intended construction uses \\(t-1\\) upper chains \\(U_{r,j}<x_j\\) and \\(k-t\\) lower chains \\(L_{r,j}>x_{j+1}\\), each of length \\(k\\), covering all positions outside \\(X\\). The number of outside slots is\n\n\\[\n(t-1)k+(k-t)k=k(k-1)=k^2+1-(k+1)=|[n]\\setminus X|.\n\\]\n\nFor the upper chains, before \\(x_i\\) there are \\(x_i-i\\) positions outside \\(X\\). Since \\(x_i\\ge ti\\),\n\n\\[\nx_i-i\\ge (t-1)i.\n\\]\n\nThis is exactly the required capacity for the first \\(i\\) entries of the \\(t-1\\) upper chains. If \\(t=1\\), this says \\(x_i-i\\ge 0\\), and there are no upper chains to choose; the condition is vacuous.\n\nFor the lower chains, after \\(x_i\\) there are\n\n\\[\nn-x_i-(k+1-i)=k^2+2-x_i-(k+2-i)\n\\]\n\npositions outside \\(X\\). From the second bound,\n\n\\[\nk^2+2-x_i-(k+2-i)\\ge (k-t)(k+2-i).\n\\]\n\nThis is exactly the required capacity for the lower-chain entries \\(L_{r,i-1},L_{r,i},\\dots,L_{r,k}\\), all of which must lie after \\(x_i\\). If \\(t=k\\), the right-hand side is \\(0\\), and there are no lower chains to choose; again the condition is vacuous.\n\nThus the endpoint cases \\(t=1\\) and \\(t=k\\) introduce no exceptional condition: one of the two families is simply empty, and all counting inequalities remain valid.\n\nIt remains to check \\(k=2\\) directly. Here \\(n=5\\), \\(X=(x_1,x_2,x_3)\\), and\n\n\\[\nA=\\min\\left(x_1,\\left\\lfloor {x_2\\over 2}\\right\\rfloor\\right),\\qquad\nB=\\min\\left(\\left\\lfloor {6-x_2\\over 2}\\right\\rfloor,6-x_3\\right).\n\\]\n\nSince \\(A,B\\le 2\\), the condition \\(A+B\\ge 3\\) implies \\(A=2\\) or \\(B=2\\).\n\nIf \\(B=2\\), then \\(x_2\\le 2\\) and \\(x_3\\le 4\\), so\n\n\\[\nX=(1,2,3)\\quad\\text{or}\\quad X=(1,2,4).\n\\]\n\nIf \\(A=2\\), then \\(x_1\\ge 2\\) and \\(x_2\\ge 4\\), so\n\n\\[\nX=(2,4,5)\\quad\\text{or}\\quad X=(3,4,5).\n\\]\n\nFor these four possibilities, take respectively\n\n\\[\n\\begin{array}{c|ccccc}\nX & \\sigma(1)&\\sigma(2)&\\sigma(3)&\\sigma(4)&\\sigma(5)\\\\ \\hline\n(1,2,3)&3&4&5&1&2\\\\\n(1,2,4)&3&4&1&5&2\\\\\n(2,4,5)&4&1&5&2&3\\\\\n(3,4,5)&4&5&1&2&3\n\\end{array}\n\\]\n\nIn each row, the positions of \\(X\\) form an increasing subsequence of length \\(3\\), and the two remaining positions also form an increasing subsequence. Hence any decreasing subsequence can use at most one point from each of these two increasing chains, so there is no decreasing subsequence of length \\(3\\).\n\nFinally, in the first two rows the two non-\\(X\\) values are \\(1,2\\), placed too late and too low to belong to an increasing triple. In the last two rows the two non-\\(X\\) values are \\(4,5\\), placed too early and too high to belong to an increasing triple. Thus the only increasing triple is exactly \\(X\\).\n\nTherefore for \\(k=2\\), \\(X\\) is indeed the unique monotone good tuple. This proves that the small and endpoint cases cause no exceptional obstruction.",
+      "verification_result": "PROVED",
+      "downstream_obligations": [
+        "boundary_or_small_cases"
+      ]
+    },
+    {
+      "step_index": 9,
+      "description": "For sufficiency, choose t with x_i>=ti and k^2+2-x_i >= (k+1-t)(k+2-i). Use a Hall matching argument to choose t-1 increasing upper position chains U_{r,i}<x_i and k-t increasing lower position chains L_{r,i}>x_{i+1}, covering all positions outside X.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:9",
+      "result": null,
+      "claim": "For sufficiency, choose t with x_i>=ti and k^2+2-x_i >= (k+1-t)(k+2-i). Use a Hall matching argument to choose t-1 increasing upper position chains U_{r,i}<x_i and k-t increasing lower position chains L_{r,i}>x_{i+1}, covering all positions outside X.",
+      "proof_text": "**Step 9 Proof**\n\nLet \\(n=k^2+1\\), and suppose \\(X=(x_1,\\dots,x_{k+1})\\) satisfies the sufficiency inequality. Define\n\n\\[\nA=\\min_{1\\le i\\le k}\\left\\lfloor {x_i\\over i}\\right\\rfloor,\\qquad\nB=\\min_{2\\le i\\le k+1}\\left\\lfloor {n+1-x_i\\over k+2-i}\\right\\rfloor .\n\\]\n\nSince \\(A+B\\ge k+1\\), choose\n\n\\[\nt=A.\n\\]\n\nThen \\(1\\le t\\le k\\), and for every \\(1\\le i\\le k\\),\n\n\\[\nx_i\\ge ti.\n\\]\n\nAlso \\(B\\ge k+1-t\\), so for every \\(2\\le i\\le k+1\\),\n\n\\[\nn+1-x_i\\ge (k+1-t)(k+2-i).\n\\]\n\nNow let\n\n\\[\nP=\\{1,\\dots,n\\}\\setminus \\{x_1,\\dots,x_{k+1}\\}\n=\\{p_1<p_2<\\cdots<p_{k(k-1)}\\}.\n\\]\n\nWe will partition \\(P\\) into \\(t-1\\) upper chains and \\(k-t\\) lower chains.\n\nPut\n\n\\[\na=t-1,\\qquad b=k-t.\n\\]\n\nThus \\(a+b=k-1\\), so\n\n\\[\nak+bk=k(k-1)=|P|.\n\\]\n\nFirst consider the upper side. For \\(1\\le i\\le k\\), the number of points of \\(P\\) strictly before \\(x_i\\) is\n\n\\[\n(x_i-1)-(i-1)=x_i-i.\n\\]\n\nSince \\(x_i\\ge ti=(a+1)i\\), we get\n\n\\[\nx_i-i\\ge ai.\n\\]\n\nHence the \\(ai\\)-th point of \\(P\\), namely \\(p_{ai}\\), lies before \\(x_i\\), whenever \\(a>0\\). Define, for \\(1\\le r\\le a=t-1\\) and \\(1\\le i\\le k\\),\n\n\\[\nU_{r,i}=p_{a(i-1)+r}.\n\\]\n\nFor fixed \\(r\\), the indices \\(a(i-1)+r\\) increase with \\(i\\), so\n\n\\[\nU_{r,1}<U_{r,2}<\\cdots<U_{r,k}.\n\\]\n\nAlso \\(a(i-1)+r\\le ai\\), hence\n\n\\[\nU_{r,i}\\le p_{ai}<x_i.\n\\]\n\nThus the \\(U_r\\)'s are increasing upper position chains satisfying \\(U_{r,i}<x_i\\). If \\(a=0\\), there are simply no upper chains.\n\nNow consider the lower side. For \\(1\\le i\\le k\\), the number of points of \\(P\\) strictly after \\(x_{i+1}\\) is\n\n\\[\n(n-x_{i+1})-(k-i),\n\\]\n\nbecause among the positions after \\(x_{i+1}\\), exactly \\(x_{i+2},\\dots,x_{k+1}\\) belong to \\(X\\), and there are \\(k-i\\) of them. From the second inequality, applied to \\(x_{i+1}\\), we have\n\n\\[\nn+1-x_{i+1}\\ge (k+1-t)(k+1-i)=(b+1)(k+1-i).\n\\]\n\nTherefore\n\n\\[\n(n-x_{i+1})-(k-i)\n\\ge (b+1)(k+1-i)-1-(k-i)\n= b(k+1-i).\n\\]\n\nSo at least \\(b(k+1-i)\\) points of \\(P\\) lie after \\(x_{i+1}\\).\n\nThe lower part of \\(P\\) will be the last \\(bk\\) points:\n\n\\[\np_{ak+1},p_{ak+2},\\dots,p_{ak+bk}.\n\\]\n\nFor \\(t+1\\le r\\le k\\), write \\(s=r-t\\), so \\(1\\le s\\le b\\), and define\n\n\\[\nL_{r,i}=p_{ak+b(i-1)+s}\n\\qquad (1\\le i\\le k).\n\\]\n\nFor fixed \\(r\\), these indices increase with \\(i\\), hence\n\n\\[\nL_{r,1}<L_{r,2}<\\cdots<L_{r,k}.\n\\]\n\nMoreover, since at least \\(b(k+1-i)\\) points of \\(P\\) lie after \\(x_{i+1}\\), the last \\(b(k+1-i)\\) points of \\(P\\) all lie after \\(x_{i+1}\\). In the lower block, those are precisely the points beginning at index\n\n\\[\nak+b(i-1)+1.\n\\]\n\nThus\n\n\\[\np_{ak+b(i-1)+1}>x_{i+1},\n\\]\n\nand since \\(s\\ge 1\\),\n\n\\[\nL_{r,i}=p_{ak+b(i-1)+s}\\ge p_{ak+b(i-1)+1}>x_{i+1}.\n\\]\n\nSo the \\(L_r\\)'s are increasing lower position chains satisfying \\(L_{r,i}>x_{i+1}\\). If \\(b=0\\), there are no lower chains.\n\nFinally, the upper chains use exactly\n\n\\[\np_1,\\dots,p_{ak},\n\\]\n\nand the lower chains use exactly\n\n\\[\np_{ak+1},\\dots,p_{ak+bk}.\n\\]\n\nSince \\(ak+bk=k(k-1)=|P|\\), these chains are disjoint and together cover every position outside \\(X\\). This proves Step 9.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "sufficiency_chain_partition"
+      ],
+      "downstream_obligations": [
+        "sufficiency_direction",
+        "existence_or_construction"
+      ]
+    },
+    {
+      "step_index": 10,
+      "description": "Assign values so that X is increasing, every U_{r,i} lies above x_{i+1} in value, every L_{r,i} lies below x_i in value, and each constructed chain is increasing.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:10",
+      "result": null,
+      "claim": "Assign values so that X is increasing, every U_{r,i} lies above x_{i+1} in value, every L_{r,i} lies below x_i in value, and each constructed chain is increasing.",
+      "proof_text": "**Step 10 Proof**\n\nLet \\(n=k^2+1\\). From Step 9, the complement of \\(X\\) is partitioned into chains\n\n\\[\nU_r=\\{u_{r,1}<\\cdots<u_{r,k}\\}\\qquad (1\\le r\\le t-1)\n\\]\n\nand\n\n\\[\nL_s=\\{\\ell_{s,1}<\\cdots<\\ell_{s,k}\\}\\qquad (1\\le s\\le k-t),\n\\]\n\nwith\n\n\\[\nu_{r,i}<x_i,\\qquad \\ell_{s,i}>x_{i+1}.\n\\]\n\nWe now assign the values of the desired permutation.\n\nPut\n\n\\[\nm=k-t,\\qquad q=t-1,\n\\]\n\nso \\(m+q=k-1\\). Split the value set \\(\\{1,\\dots,n\\}\\) into consecutive blocks and singletons in the following order:\n\n\\[\nC_0,\\ a_1,\\ C_1,\\ a_2,\\ C_2,\\ a_3,\\ \\dots,\\ C_{k-1},\\ a_k,\\ C_k,\\ a_{k+1},\\ C_{k+1},\n\\]\n\nwhere\n\n\\[\n|C_0|=|C_1|=m,\n\\]\n\n\\[\n|C_j|=k-1\\quad (2\\le j\\le k-1),\n\\]\n\nand\n\n\\[\n|C_k|=|C_{k+1}|=q.\n\\]\n\nEmpty blocks are allowed. The total number of values is\n\n\\[\n2m+(k-2)(k-1)+2q+(k+1)\n=2(k-1)+(k-2)(k-1)+k+1\n=k^2+1=n,\n\\]\n\nso such a decomposition exists.\n\nDefine\n\n\\[\n\\sigma(x_i)=a_i\\qquad (1\\le i\\le k+1).\n\\]\n\nNow assign the remaining values blockwise as follows.\n\nFor each \\(0\\le j\\le k+1\\), put into \\(C_j\\):\n\n\\[\n\\ell_{s,j+1}\\quad (1\\le s\\le m)\n\\]\n\nwhenever \\(0\\le j\\le k-1\\), and put into \\(C_j\\):\n\n\\[\nu_{r,j-1}\\quad (1\\le r\\le q)\n\\]\n\nwhenever \\(2\\le j\\le k+1\\).\n\nThe block sizes match exactly: \\(C_0,C_1\\) receive \\(m\\) lower-chain points; each \\(C_j\\) with \\(2\\le j\\le k-1\\) receives \\(m+q=k-1\\) points; and \\(C_k,C_{k+1}\\) receive \\(q\\) upper-chain points. Hence all non-\\(X\\) positions receive distinct values, and together with \\(\\sigma(x_i)=a_i\\), this defines a permutation of \\(\\{1,\\dots,n\\}\\).\n\nNow verify the required inequalities.\n\nSince\n\n\\[\na_1<a_2<\\cdots<a_{k+1},\n\\]\n\nwe have\n\n\\[\n\\sigma(x_1)<\\sigma(x_2)<\\cdots<\\sigma(x_{k+1}),\n\\]\n\nso \\(X\\) is increasing.\n\nFor an upper-chain point \\(u_{r,i}\\), its value lies in \\(C_{i+1}\\). Since \\(C_{i+1}\\) lies strictly after \\(a_{i+1}\\),\n\n\\[\n\\sigma(u_{r,i})>\\sigma(x_{i+1}).\n\\]\n\nAlso, for fixed \\(r\\), the values of\n\n\\[\nu_{r,1},u_{r,2},\\dots,u_{r,k}\n\\]\n\nlie respectively in\n\n\\[\nC_2,C_3,\\dots,C_{k+1},\n\\]\n\nwhich are strictly increasing blocks. Therefore\n\n\\[\n\\sigma(u_{r,1})<\\sigma(u_{r,2})<\\cdots<\\sigma(u_{r,k}).\n\\]\n\nSince \\(u_{r,1}<\\cdots<u_{r,k}\\) in position as well, every \\(U_r\\) is an increasing chain.\n\nSimilarly, for a lower-chain point \\(\\ell_{s,i}\\), its value lies in \\(C_{i-1}\\). Since \\(C_{i-1}\\) lies strictly before \\(a_i\\),\n\n\\[\n\\sigma(\\ell_{s,i})<\\sigma(x_i).\n\\]\n\nFor fixed \\(s\\), the values of\n\n\\[\n\\ell_{s,1},\\ell_{s,2},\\dots,\\ell_{s,k}\n\\]\n\nlie respectively in\n\n\\[\nC_0,C_1,\\dots,C_{k-1},\n\\]\n\nagain strictly increasing blocks. Hence\n\n\\[\n\\sigma(\\ell_{s,1})<\\sigma(\\ell_{s,2})<\\cdots<\\sigma(\\ell_{s,k}).\n\\]\n\nTogether with \\(\\ell_{s,1}<\\cdots<\\ell_{s,k}\\), every \\(L_s\\) is an increasing chain.\n\nThus the values can be assigned so that \\(X\\) is increasing, every \\(U_{r,i}\\) lies above \\(x_{i+1}\\) in value, every \\(L_{s,i}\\) lies below \\(x_i\\) in value, and every constructed chain is increasing. This proves Step 10.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "block_value_assignment"
+      ],
+      "downstream_obligations": [
+        "sufficiency_direction",
+        "existence_or_construction"
+      ]
+    },
+    {
+      "step_index": 11,
+      "description": "Verify that the constructed permutation has no decreasing (k+1)-subsequence because it is covered by k increasing chains, and that any increasing subsequence using a point outside X loses at least one necessary X-point on each side, so has length at most k.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:11",
+      "result": null,
+      "claim": "Verify that the constructed permutation has no decreasing (k+1)-subsequence because it is covered by k increasing chains, and that any increasing subsequence using a point outside X loses at least one necessary X-point on each side, so has length at most k.",
+      "proof_text": "**Step 11 Proof**\n\nLet \\(n=k^2+1\\). From Step 9, the positions outside \\(X\\) are partitioned into chains\n\n\\[\nU_r=\\{u_{r,1}<\\cdots<u_{r,k}\\}\\quad(1\\le r\\le t-1),\n\\]\n\\[\nL_s=\\{\\ell_{s,1}<\\cdots<\\ell_{s,k}\\}\\quad(1\\le s\\le k-t),\n\\]\n\nwith\n\n\\[\nu_{r,i}<x_i,\\qquad \\ell_{s,i}>x_{i+1}.\n\\]\n\nWe use a refined version of the Step 10 value assignment. For each \\(i\\), define the fixed-index blocks\n\n\\[\n\\mathcal U_i=\\{u_{r,i}:1\\le r\\le t-1\\},\\qquad\n\\mathcal L_i=\\{\\ell_{s,i}:1\\le s\\le k-t\\}.\n\\]\n\nChoose the value order as follows:\n\n- \\(x_1,\\dots,x_{k+1}\\) occur increasingly in value;\n- \\(\\mathcal L_i\\) is placed immediately below \\(x_i\\) in value;\n- \\(\\mathcal U_i\\) is placed immediately above \\(x_{i+1}\\) in value;\n- inside each fixed-index block \\(\\mathcal U_i\\) and \\(\\mathcal L_i\\), the value order is opposite to the position order.\n\nThis is compatible with Step 10: each \\(U_r\\) is increasing because its \\(i\\)-th element lies in a value block increasing with \\(i\\), and similarly each \\(L_s\\) is increasing. Also\n\n\\[\n\\sigma(u_{r,i})>\\sigma(x_{i+1}),\\qquad\n\\sigma(\\ell_{s,i})<\\sigma(x_i).\n\\]\n\nNow the positions are covered by exactly \\(k\\) increasing chains:\n\n\\[\nX,\\quad U_1,\\dots,U_{t-1},\\quad L_1,\\dots,L_{k-t}.\n\\]\n\nA decreasing subsequence can contain at most one point from each increasing chain, since two points from the same chain appear in increasing position and increasing value order. Hence there is no decreasing subsequence of length \\(k+1\\).\n\nIt remains to prove that \\(X\\) is the only increasing subsequence of length \\(k+1\\). Let \\(Y\\) be an increasing subsequence using at least one point outside \\(X\\). Give each outside point its index \\(i\\): namely \\(u_{r,i}\\) or \\(\\ell_{s,i}\\) has index \\(i\\). Let \\(I\\subseteq\\{1,\\dots,k\\}\\) be the set of indices appearing among outside points of \\(Y\\).\n\nFor each fixed \\(i\\), \\(Y\\) contains at most one outside point of index \\(i\\). Indeed, two points in \\(\\mathcal U_i\\), or two points in \\(\\mathcal L_i\\), are ordered oppositely in position and value by construction. Also a point of \\(\\mathcal U_i\\) cannot be used together with a point of \\(\\mathcal L_i\\), because\n\n\\[\nu_{r,i}<x_i<x_{i+1}<\\ell_{s,i}\n\\]\n\nbut\n\n\\[\n\\sigma(u_{r,i})>\\sigma(x_{i+1})>\\sigma(x_i)>\\sigma(\\ell_{s,i}).\n\\]\n\nThus\n\n\\[\n|Y\\setminus X|\\le |I|.\n\\]\n\nNext, if \\(i\\in I\\), then \\(Y\\) contains neither \\(x_i\\) nor \\(x_{i+1}\\). For \\(u_{r,i}\\), this follows from\n\n\\[\nu_{r,i}<x_i<x_{i+1},\\qquad\n\\sigma(u_{r,i})>\\sigma(x_{i+1})>\\sigma(x_i).\n\\]\n\nFor \\(\\ell_{s,i}\\), it follows from\n\n\\[\nx_i<x_{i+1}<\\ell_{s,i},\\qquad\n\\sigma(\\ell_{s,i})<\\sigma(x_i)<\\sigma(x_{i+1}).\n\\]\n\nSo \\(Y\\cap X\\) avoids all \\(x_j\\) with\n\n\\[\nj\\in J:=\\{i,i+1:i\\in I\\}.\n\\]\n\nSince \\(I\\neq\\varnothing\\), if \\(I=\\{i_1<\\cdots<i_m\\}\\), then\n\n\\[\ni_1,\\dots,i_m,i_m+1\n\\]\n\nare \\(m+1\\) distinct elements of \\(J\\). Hence\n\n\\[\n|J|\\ge |I|+1.\n\\]\n\nTherefore\n\n\\[\n|Y\\cap X|\\le k+1-|J|\\le k-|I|.\n\\]\n\nCombining,\n\n\\[\n|Y|=|Y\\setminus X|+|Y\\cap X|\n\\le |I|+(k-|I|)=k.\n\\]\n\nThus every increasing subsequence using a point outside \\(X\\) has length at most \\(k\\). Since \\(X\\) itself is increasing of length \\(k+1\\), it is the unique increasing subsequence of length \\(k+1\\), and there is no decreasing one. This proves Step 11.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "refined_assignment_unique_LIS"
+      ],
+      "downstream_obligations": [
+        "sufficiency_direction",
+        "existence_or_construction",
+        "necessary_direction"
+      ]
+    },
+    {
+      "step_index": 12,
+      "description": "Therefore X is the unique monotone good tuple, completing the equivalence.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:12",
+      "result": null,
+      "claim": "Therefore X is the unique monotone good tuple, completing the equivalence.",
+      "proof_text": "Let \\(n=k^2+1\\).\n\nIt remains only to translate the two verified directions back into the exact statement of the problem.\n\nFirst suppose there exists a permutation \\(\\sigma\\) such that \\(X\\) is the unique \\(\\sigma\\)-good tuple. By Step 1, after replacing \\(\\sigma\\) by the value-reversal \\(p\\mapsto n+1-\\sigma(p)\\) if necessary, the set of monotone \\((k+1)\\)-subsequences is unchanged, and we may assume \\(X\\) is the unique increasing subsequence of length \\(k+1\\), with no decreasing subsequence of length \\(k+1\\). Steps 2 through 8 then prove\n\n\\[\n\\min_{1\\le i\\le k}\\left\\lfloor {x_i\\over i}\\right\\rfloor\n+\n\\min_{2\\le i\\le k+1}\\left\\lfloor {n+1-x_i\\over k+2-i}\\right\\rfloor\n\\ge k+1.\n\\]\n\nSince \\(n+1=k^2+2\\), this is exactly the desired inequality.\n\nConversely, suppose the inequality holds. By Steps 9 and 10, we construct a permutation \\(\\sigma\\) whose values make\n\n\\[\n\\sigma(x_1)<\\sigma(x_2)<\\cdots<\\sigma(x_{k+1}),\n\\]\n\nso \\(X\\) is \\(\\sigma\\)-good. By Step 11, this permutation has no decreasing subsequence of length \\(k+1\\), and every increasing subsequence of length \\(k+1\\) using any position outside \\(X\\) is impossible. Therefore every monotone \\((k+1)\\)-subsequence must be increasing and must use only the positions\n\n\\[\nx_1,\\dots,x_{k+1}.\n\\]\n\nBut these are exactly \\(k+1\\) positions, so the only \\((k+1)\\)-tuple in \\(S\\) using all of them is \\(X\\) itself. Hence \\(X\\) is the unique \\(\\sigma\\)-good tuple.\n\nThus the inequality holds if and only if there exists a permutation \\(\\sigma\\) for which \\(X\\) is the unique \\(\\sigma\\)-good tuple. This completes the proof.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "final_equivalence"
+      ],
+      "downstream_obligations": [
+        "final_target_link"
+      ]
+    },
+    {
+      "step_index": 13,
+      "description": "Derive the existence of an integer t from the single inequality A+B>=k+1, where A=min_{1<=i<=k} floor(x_i/i) and B=min_{2<=i<=k+1} floor((k^2+2-x_i)/(k+2-i)). Specifically choose t with k+1-B <= t <= A, and verify 1<=t<=k, then obtain the individual inequalities needed in Step 9.",
+      "status": "PROVED",
+      "roadmap_id": "20260424_174227-roadmap-1",
+      "step_id": "20260424_174227-roadmap-1:step:13",
+      "result": null,
+      "claim": "Derive the existence of an integer t from the single inequality A+B>=k+1, where A=min_{1<=i<=k} floor(x_i/i) and B=min_{2<=i<=k+1} floor((k^2+2-x_i)/(k+2-i)). Specifically choose t with k+1-B <= t <= A, and verify 1<=t<=k, then obtain the individual inequalities needed in Step 9.",
+      "proof_text": "Let\n\n\\[\nA=\\min_{1\\le i\\le k}\\left\\lfloor {x_i\\over i}\\right\\rfloor,\\qquad\nB=\\min_{2\\le i\\le k+1}\\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor .\n\\]\n\nAssume\n\n\\[\nA+B\\ge k+1.\n\\]\n\nWe first record two elementary bounds. Since \\(x_i\\ge i\\) for \\(1\\le i\\le k\\), we have\n\n\\[\n\\left\\lfloor {x_i\\over i}\\right\\rfloor\\ge 1\n\\]\n\nfor every \\(1\\le i\\le k\\), hence \\(A\\ge 1\\).\n\nAlso, for \\(2\\le i\\le k+1\\), there are \\(k+1-i\\) entries of \\(X\\) after \\(x_i\\), so\n\n\\[\nx_i\\le (k^2+1)-(k+1-i)=k^2-k+i.\n\\]\n\nTherefore\n\n\\[\nk^2+2-x_i\\ge k+2-i.\n\\]\n\nSince \\(k+2-i>0\\), this gives\n\n\\[\n\\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor\\ge 1,\n\\]\n\nso \\(B\\ge 1\\).\n\nNow \\(A+B\\ge k+1\\) implies\n\n\\[\nk+1-B\\le A.\n\\]\n\nChoose\n\n\\[\nt=\\max(1,k+1-B).\n\\]\n\nThen \\(t\\) is an integer. Because \\(A\\ge 1\\) and \\(k+1-B\\le A\\), we get \\(t\\le A\\). Because \\(B\\ge 1\\), we have \\(k+1-B\\le k\\), and since \\(1\\le k\\), also \\(t\\le k\\). Hence\n\n\\[\n1\\le t\\le k.\n\\]\n\nMoreover, by construction,\n\n\\[\nk+1-B\\le t\\le A.\n\\]\n\nWe now derive the individual inequalities needed for Step 9.\n\nFor every \\(1\\le i\\le k\\), since \\(A\\le \\left\\lfloor x_i/i\\right\\rfloor\\) and \\(t\\le A\\), we have\n\n\\[\n\\left\\lfloor {x_i\\over i}\\right\\rfloor\\ge t.\n\\]\n\nThus\n\n\\[\n{x_i\\over i}\\ge t,\n\\]\n\nand hence\n\n\\[\nx_i\\ge ti.\n\\]\n\nFor every \\(2\\le i\\le k+1\\), since \\(t\\ge k+1-B\\), we have\n\n\\[\nB\\ge k+1-t.\n\\]\n\nAlso,\n\n\\[\nB\\le \\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor.\n\\]\n\nTherefore\n\n\\[\n\\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor\\ge k+1-t.\n\\]\n\nSince \\(k+2-i>0\\), this implies\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i).\n\\]\n\nThus there exists an integer \\(t\\in\\{1,\\dots,k\\}\\) such that\n\n\\[\nx_i\\ge ti\\qquad(1\\le i\\le k),\n\\]\n\nand\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i)\\qquad(2\\le i\\le k+1).\n\\]\n\nThis is exactly the set of individual inequalities required for the sufficiency construction in Step 9.",
+      "verification_result": "PROVED",
+      "lemma_dependencies": [
+        "AB_threshold_witness"
+      ],
+      "downstream_obligations": [
+        "sufficiency_direction",
+        "existence_or_construction"
+      ]
+    }
+  ],
+  "proved_propositions": [
+    {
+      "prop_id": "value_reversal_unique_good_normal_form",
+      "statement": "If \\(n=k^2+1\\) and \\(X\\in S\\) is the unique \\(\\sigma\\)-good \\((k+1)\\)-tuple for a permutation \\(\\sigma\\) of \\([n]\\), then for either \\(\\sigma\\) or its value-reversal \\(\\tau(p)=n+1-\\sigma(p)\\), \\(X\\) is the unique increasing \\((k+1)\\)-tuple in \\(S\\) and there is no decreasing \\((k+1)\\)-tuple in \\(S\\).",
+      "source": "Roadmap 1, step 1",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:1",
+      "note_id": "proof:value_reversal_unique_good_normal_form",
+      "suspect": false
+    },
+    {
+      "prop_id": "decreasing_level_partition",
+      "statement": "In the normalized setting with no decreasing subsequence of length k+1, the sets D_r={p:d(p)=r} for 1<=r<=k partition {1,...,k^2+1}, and each D_r is increasing when ordered by position.",
+      "source": "Roadmap 1, step 2",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:2",
+      "note_id": "proof:decreasing_level_partition",
+      "suspect": false
+    },
+    {
+      "prop_id": "level_containing_unique_LIS",
+      "statement": "In the normalized setting with \\(n=k^2+1\\), unique increasing subsequence \\(X=(x_1,\\dots,x_{k+1})\\), no decreasing subsequence of length \\(k+1\\), and increasing level partition \\(D_r=\\{p:d(p)=r\\}\\) for \\(1\\le r\\le k\\), there exists \\(t\\) such that \\(D_t=\\{x_1,\\dots,x_{k+1}\\}\\) and \\(|D_r|=k\\) for every \\(r\\ne t\\).",
+      "source": "Roadmap 1, step 3",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:3",
+      "note_id": "proof:level_containing_unique_LIS",
+      "suspect": false
+    },
+    {
+      "prop_id": "earlier_layer_precedes_unique_long_layer",
+      "statement": "If \\(D_t=\\{x_1<\\cdots<x_{k+1}\\}\\) is the unique increasing subsequence of length \\(k+1\\), then for every \\(r<t\\), writing \\(D_r=\\{y_1<\\cdots<y_k\\}\\), one has \\(y_i<x_i\\) for all \\(1\\le i\\le k\\).",
+      "source": "Roadmap 1, step 4",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:4",
+      "note_id": "proof:earlier_layer_precedes_unique_long_layer",
+      "suspect": false
+    },
+    {
+      "prop_id": "dual_interlacing_lemma",
+      "statement": "If \\(D_t=\\{x_1<\\cdots<x_{k+1}\\}\\) is the unique increasing subsequence of length \\(k+1\\), then for every \\(r>t\\), writing \\(D_r=\\{y_1<\\cdots<y_k\\}\\), one has \\(y_{i-1}>x_i\\) for all \\(2\\le i\\le k+1\\).",
+      "source": "Roadmap 1, step 5",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:5",
+      "note_id": "proof:dual_interlacing_lemma",
+      "suspect": false
+    },
+    {
+      "prop_id": "counting_inequalities_for_X",
+      "statement": "In the normalized setting with \\(n=k^2+1\\), \\(D_t=X=\\{x_1<\\cdots<x_{k+1}\\}\\), \\(|D_r|=k\\) for \\(r\\ne t\\), and the Step 4/5 interlacing lemmas, one has \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\).",
+      "source": "Roadmap 1, step 6",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:6",
+      "note_id": "proof:counting_inequalities_for_X",
+      "suspect": false
+    },
+    {
+      "prop_id": "bounds_imply_floor_min_sum",
+      "statement": "For any positive integer \\(k\\), real numbers \\(x_1,\\dots,x_{k+1}\\), and \\(t\\in\\{1,\\dots,k\\}\\), if \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\), then \\(\\min_{1\\le i\\le k}\\left\\lfloor x_i/i\\right\\rfloor+\\min_{2\\le i\\le k+1}\\left\\lfloor (k^2+2-x_i)/(k+2-i)\\right\\rfloor\\ge k+1\\).",
+      "source": "Roadmap 1, step 7",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:7",
+      "note_id": "proof:bounds_imply_floor_min_sum",
+      "suspect": false
+    },
+    {
+      "prop_id": "sufficiency_chain_partition",
+      "statement": "If \\(n=k^2+1\\), \\(1\\le x_1<\\cdots<x_{k+1}\\le n\\), and \\(A+B\\ge k+1\\) for \\(A=\\min_{1\\le i\\le k}\\lfloor x_i/i\\rfloor\\), \\(B=\\min_{2\\le i\\le k+1}\\lfloor(n+1-x_i)/(k+2-i)\\rfloor\\), then with \\(t=A\\), \\(\\{1,\\dots,n\\}\\setminus X\\) partitions into \\(t-1\\) increasing \\(k\\)-chains \\(U_r\\) with \\(U_{r,i}<x_i\\) and \\(k-t\\) increasing \\(k\\)-chains \\(L_r\\) with \\(L_{r,i}>x_{i+1}\\).",
+      "source": "Roadmap 1, step 9",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:9",
+      "note_id": "proof:sufficiency_chain_partition",
+      "suspect": false
+    },
+    {
+      "prop_id": "block_value_assignment",
+      "statement": "If \\(n=k^2+1\\), \\(X=\\{x_1<\\cdots<x_{k+1}\\}\\), and \\([n]\\setminus X\\) is partitioned into chains \\(U_r=\\{u_{r,1}<\\cdots<u_{r,k}\\}\\) for \\(1\\le r\\le t-1\\) with \\(u_{r,i}<x_i\\) and \\(L_s=\\{\\ell_{s,1}<\\cdots<\\ell_{s,k}\\}\\) for \\(1\\le s\\le k-t\\) with \\(\\ell_{s,i}>x_{i+1}\\), then there is a permutation \\(\\sigma\\) of \\([n]\\) such that \\(X\\), every \\(U_r\\), and every \\(L_s\\) are increasing, with \\(\\sigma(u_{r,i})>\\sigma(x_{i+1})\\) and \\(\\sigma(\\ell_{s,i})<\\sigma(x_i)\\).",
+      "source": "Roadmap 1, step 10",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:10",
+      "note_id": "proof:block_value_assignment",
+      "suspect": false
+    },
+    {
+      "prop_id": "refined_assignment_unique_LIS",
+      "statement": "Under the Step 9 chain partition hypotheses for \\(n=k^2+1\\), the refined Step 10 value assignment yields a permutation in which \\(X\\) is the unique increasing subsequence of length \\(k+1\\) and no decreasing subsequence has length \\(k+1\\).",
+      "source": "Roadmap 1, step 11",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:11",
+      "note_id": "proof:refined_assignment_unique_LIS",
+      "suspect": false
+    },
+    {
+      "prop_id": "final_equivalence",
+      "statement": "For \\(n=k^2+1\\) and \\(X=(x_1<\\cdots<x_{k+1})\\), there exists a permutation \\(\\sigma\\) for which \\(X\\) is the unique \\(\\sigma\\)-good tuple iff \\(\\min_{1\\le i\\le k}\\lfloor x_i/i\\rfloor+\\min_{2\\le i\\le k+1}\\lfloor (k^2+2-x_i)/(k+2-i)\\rfloor\\ge k+1\\).",
+      "source": "Roadmap 1, step 12",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:12",
+      "note_id": "proof:final_equivalence",
+      "suspect": false
+    },
+    {
+      "prop_id": "AB_threshold_witness",
+      "statement": "For \\(k\\ge1\\) and integers \\(1\\le x_1<\\cdots<x_{k+1}\\le k^2+1\\), with \\(A,B\\) as defined above, if \\(A+B\\ge k+1\\), then there exists \\(t\\in\\{1,\\dots,k\\}\\) such that \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\).",
+      "source": "Roadmap 1, step 13",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:13",
+      "note_id": "proof:AB_threshold_witness",
+      "suspect": false
+    }
+  ],
+  "refuted_propositions": [],
+  "previous_roadmaps": [],
+  "runner_up_roadmaps": [
+    {
+      "approach": "Use a forbidden-band diagram around X: every outside point must lie at distance at least two from the diagonal determined by X, and the remaining points form upper and lower barrier chains.",
+      "steps": [
+        "Normalize by reversing values if needed, so X is the unique increasing good tuple and no decreasing good tuple exists.",
+        "For an outside point p, let a be the number of X-positions before p and b the number of X-values below sigma(p). Prove the forbidden-band lemma: |a-b|>=2; if |a-b|<=1, then p together with all compatible points of X gives another increasing (k+1)-subsequence or a longer one.",
+        "Use Dilworth/Mirsky in the permutation poset to cover all points by k increasing chains, since there is no decreasing (k+1)-subsequence.",
+        "Show that equality in the cover is rigid: one chain must be X of length k+1, and the other k-1 chains each have length k.",
+        "Prove an uncrossing lemma for the k-1 length-k chains: after replacing chains by noncrossing chains if necessary, each chain is entirely upper-left of X or entirely lower-right of X in the forbidden-band diagram.",
+        "Let t-1 be the number of upper-left chains. Count the X-chain and these upper chains before each x_i to prove x_i>=ti for 1<=i<=k.",
+        "Count the X-chain and the k-t lower-right chains from each x_i to the right to prove k^2+2-x_i >= (k+1-t)(k+2-i) for 2<=i<=k+1.",
+        "Translate these two families of inequalities into the displayed floor inequality, and check explicitly that t=1, t=k, and k=2 fit the same counting formulas.",
+        "Assuming the displayed inequality, choose an integer t with t<=min floor(x_i/i) and k+1-t<=min floor((k^2+2-x_i)/(k+2-i)).",
+        "Construct upper-left and lower-right chains of positions by a greedy Hall procedure: place t-1 chains with their i-th points before x_i, and k-t chains with their i-th points after x_{i+1}.",
+        "Choose values so upper-left points fall above the next X-value and lower-right points fall below the previous X-value, while each chain is increasing and X itself is increasing.",
+        "Verify directly in the forbidden-band diagram that no outside point can replace any x_i in an increasing (k+1)-subsequence, and that a subsequence using several outside points still has length at most k.",
+        "Since the constructed points are covered by k increasing chains, prove there is no decreasing (k+1)-subsequence; hence X is the unique sigma-good tuple."
+      ],
+      "step_obligations": [
+        [
+          "necessary_direction"
+        ],
+        [
+          "necessary_direction"
+        ],
+        [
+          "necessary_direction"
+        ],
+        [
+          "necessary_direction"
+        ],
+        [
+          "necessary_direction"
+        ],
+        [
+          "necessary_direction"
+        ],
+        [
+          "necessary_direction"
+        ],
+        [
+          "necessary_direction",
+          "boundary_or_small_cases",
+          "final_target_link"
+        ],
+        [
+          "sufficiency_direction"
+        ],
+        [
+          "sufficiency_direction",
+          "existence_or_construction"
+        ],
+        [
+          "sufficiency_direction",
+          "existence_or_construction"
+        ],
+        [
+          "sufficiency_direction"
+        ],
+        [
+          "sufficiency_direction",
+          "final_target_link"
+        ]
+      ],
+      "macro_steps": [],
+      "reasoning": "This approach isolates the local obstruction: a point too close to the diagonal of X immediately creates a second good tuple. Once the forbidden band is removed, the remaining geometry is a clean upper/lower chain-cover problem whose feasibility is exactly the stated inequality."
+    },
+    {
+      "approach": "Reduce the theorem to a Hall-type scheduling criterion for placing mandatory blockers before and after the entries of X, then build a canonical blocker permutation.",
+      "steps": [
+        "Show that the displayed inequality is equivalent to the existence of an integer t, 1<=t<=k, such that x_i>=ti for 1<=i<=k and k^2+2-x_i >= (k+1-t)(k+2-i) for 2<=i<=k+1.",
+        "For fixed t, formulate a scheduling problem with (t-1)k upper jobs U_{r,i} requiring positions before x_i and (k-t)k lower jobs L_{r,i} requiring positions after x_{i+1}.",
+        "Prove the Hall criterion for this interval scheduling problem: the two displayed families of prefix and suffix inequalities are necessary and sufficient for assigning all non-X positions to these jobs in increasing order along each row.",
+        "Construct the value order canonically: put each L_{r,i} below the value assigned to x_i, put x_1<...<x_{k+1}, and put each U_{r,i} above the value assigned to x_{i+1}, ordering rows so every U-row and L-row is increasing.",
+        "Verify that the resulting assignment is a genuine permutation of {1,...,k^2+1} and that X is increasing.",
+        "Prove that every decreasing subsequence uses at most one point from each of the k increasing rows, so no decreasing (k+1)-subsequence exists.",
+        "Prove that any increasing subsequence containing an upper blocker U_{r,i} cannot use x_i or x_{i+1}, and any increasing subsequence containing a lower blocker L_{r,i} cannot use x_i or x_{i+1}; encode this as a loss of at least one column in the canonical row diagram.",
+        "Deduce that every increasing subsequence different from X has length at most k, so the constructed sigma has X as its unique good tuple.",
+        "Check boundary cases in the construction: if t=1 there are no upper jobs, if t=k there are no lower jobs, and for k=2 the four feasible triples are obtained by the same recipe.",
+        "For necessity, start from a permutation with X unique good, normalize X to be increasing, and prove that every outside point is a mandatory blocker: it must lie either before some x_i and above x_{i+1}, or after some x_{i+1} and below x_i.",
+        "Partition the mandatory blockers into maximal increasing blocker rows; prove that exactly t-1 rows are upper and k-t rows are lower for some t, since otherwise one obtains either a decreasing (k+1)-subsequence or a second increasing (k+1)-subsequence.",
+        "Apply the Hall necessity counts to these blocker rows to get x_i>=ti and k^2+2-x_i >= (k+1-t)(k+2-i), and hence the required floor inequality."
+      ],
+      "step_obligations": [
+        [
+          "final_target_link"
+        ],
+        [
+          "sufficiency_direction",
+          "existence_or_construction"
+        ],
+        [
+          "sufficiency_direction",
+          "existence_or_construction"
+        ],
+        [
+          "sufficiency_direction",
+          "existence_or_construction"
+        ],
+        [
+          "sufficiency_direction"
+        ],
+        [
+          "sufficiency_direction"
+        ],
+        [
+          "sufficiency_direction"
+        ],
+        [
+          "sufficiency_direction",
+          "final_target_link"
+        ],
+        [
+          "boundary_or_small_cases"
+        ],
+        [
+          "necessary_direction"
+        ],
+        [
+          "necessary_direction"
+        ],
+        [
+          "necessary_direction",
+          "final_target_link"
+        ]
+      ],
+      "macro_steps": [],
+      "reasoning": "The floor expressions are exactly Hall capacities for placing blockers around X. This proof makes the construction explicit first, then shows that any successful permutation must secretly contain the same blocker schedule."
+    }
+  ],
+  "handoff": null,
+  "formal_artifacts": [
+    {
+      "claim": "Replace sigma by its value-reversal if necessary, so that X is the unique increasing (k+1)-subsequence; then prove that there is no decreasing (k+1)-subsequence.",
+      "proof_text": "Let `n = k^2 + 1`, and assume there is a permutation `sigma` for which `X` is the unique `sigma`-good tuple in `S`.\n\nSince `X` is `sigma`-good, the sequence\n\n\\[\n\\sigma(x_1),\\sigma(x_2),\\dots,\\sigma(x_{k+1})\n\\]\n\nis monotone. Because `sigma` is a permutation, all these values are distinct, so the sequence is either strictly increasing or strictly decreasing.\n\nIf it is strictly increasing, leave `sigma` unchanged. If it is strictly decreasing, define a new permutation\n\n\\[\n\\tau(p)=n+1-\\sigma(p) \\qquad (1\\le p\\le n).\n\\]\n\nThis is again a permutation of `{1,2,\\dots,n}`. Moreover, for every tuple\n\n\\[\nY=(y_1,\\dots,y_{k+1})\\in S,\n\\]\n\nthe sequence\n\n\\[\n\\tau(y_1),\\dots,\\tau(y_{k+1})\n\\]\n\nis increasing exactly when\n\n\\[\n\\sigma(y_1),\\dots,\\sigma(y_{k+1})\n\\]\n\nis decreasing, and it is decreasing exactly when the corresponding `sigma`-sequence is increasing. Hence `Y` is monotone for `tau` if and only if `Y` is monotone for `sigma`.\n\nTherefore the set of good tuples is unchanged by this value-reversal. In particular, `X` is still the unique good tuple. After this replacement if necessary, we may assume\n\n\\[\n\\sigma(x_1)<\\sigma(x_2)<\\cdots<\\sigma(x_{k+1}).\n\\]\n\nThus `X` is an increasing subsequence of length `k+1`. It is the unique such increasing subsequence, because any other increasing `(k+1)`-tuple would also be `sigma`-good, contradicting uniqueness of `X`.\n\nIt remains to show there is no decreasing subsequence of length `k+1`. Suppose, for contradiction, that\n\n\\[\nY=(y_1,\\dots,y_{k+1})\\in S\n\\]\n\nsatisfies\n\n\\[\n\\sigma(y_1)>\\sigma(y_2)>\\cdots>\\sigma(y_{k+1}).\n\\]\n\nThen `Y` is `sigma`-good. Since `X` is the unique `sigma`-good tuple, we must have `Y=X`. But `X` is increasing under `sigma`, while `Y` is decreasing under `sigma`; this is impossible because the values are distinct and `k+1\\ge 2`.\n\nHence, after possibly replacing `sigma` by its value-reversal, `X` is the unique increasing subsequence of length `k+1`, and there is no decreasing subsequence of length `k+1`.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "For each position p, define d(p) as the length of the longest decreasing subsequence ending at p. Prove that each level D_r = {p : d(p)=r} is increasing, and that the levels D_1,...,D_k partition all positions.",
+      "proof_text": "Let \\(n=k^2+1\\), and work in the normalized situation from Step 1: \\(X\\) is the unique increasing subsequence of length \\(k+1\\), and there is no decreasing subsequence of length \\(k+1\\).\n\nFor each position \\(p\\in\\{1,\\dots,n\\}\\), define\n\n\\[\nd(p)=\\max\\{m:\\exists\\, p_1<\\cdots<p_m=p\n\\text{ with }\n\\sigma(p_1)>\\cdots>\\sigma(p_m)\\}.\n\\]\n\nSo \\(d(p)\\) is the length of the longest decreasing subsequence ending at \\(p\\). For \\(1\\le r\\le k\\), set\n\n\\[\nD_r=\\{p:d(p)=r\\}.\n\\]\n\nWe first prove that each \\(D_r\\) is increasing. Take two positions \\(p<q\\) in the same level \\(D_r\\). Suppose, for contradiction, that\n\n\\[\n\\sigma(p)>\\sigma(q).\n\\]\n\nSince \\(d(p)=r\\), there exists a decreasing subsequence of length \\(r\\) ending at \\(p\\):\n\n\\[\np_1<\\cdots<p_r=p,\n\\qquad\n\\sigma(p_1)>\\cdots>\\sigma(p_r)=\\sigma(p).\n\\]\n\nBecause \\(p<q\\) and \\(\\sigma(p)>\\sigma(q)\\), appending \\(q\\) gives\n\n\\[\np_1<\\cdots<p_r=p<q\n\\]\n\nand\n\n\\[\n\\sigma(p_1)>\\cdots>\\sigma(p_r)=\\sigma(p)>\\sigma(q).\n\\]\n\nThus there is a decreasing subsequence of length \\(r+1\\) ending at \\(q\\). Hence\n\n\\[\nd(q)\\ge r+1,\n\\]\n\ncontradicting \\(q\\in D_r\\), i.e. \\(d(q)=r\\). Therefore \\(\\sigma(p)>\\sigma(q)\\) is impossible. Since \\(\\sigma\\) is a permutation, \\(\\sigma(p)\\neq \\sigma(q)\\), so necessarily\n\n\\[\n\\sigma(p)<\\sigma(q).\n\\]\n\nThus whenever \\(p<q\\) are both in \\(D_r\\), the corresponding values increase. Hence \\(D_r\\), ordered by position, is an increasing subsequence.\n\nNow we prove that \\(D_1,\\dots,D_k\\) partition all positions. For every position \\(p\\), the one-term subsequence \\((p)\\) is decreasing, so\n\n\\[\nd(p)\\ge 1.\n\\]\n\nOn the other hand, Step 1 says there is no decreasing subsequence of length \\(k+1\\). Therefore no decreasing subsequence ending at any \\(p\\) can have length \\(k+1\\), so\n\n\\[\nd(p)\\le k.\n\\]\n\nThus every \\(p\\) satisfies \\(d(p)\\in\\{1,\\dots,k\\}\\), and hence belongs to exactly one of the sets \\(D_1,\\dots,D_k\\). The sets are disjoint by definition, because \\(d(p)\\) has a unique value.\n\nTherefore the levels \\(D_1,\\dots,D_k\\) partition \\(\\{1,\\dots,k^2+1\\}\\), and each level is increasing.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Use |D_1|+...+|D_k|=k^2+1 to show that some level has at least k+1 points; since every level is increasing and X is the unique increasing (k+1)-subsequence, prove that X is exactly one level D_t and all other levels have size k.",
+      "proof_text": "Let \\(n=k^2+1\\), and keep the normalized setting from Steps 1 and 2: \\(X=(x_1,\\dots,x_{k+1})\\) is the unique increasing subsequence of length \\(k+1\\), there is no decreasing subsequence of length \\(k+1\\), and the sets\n\n\\[\nD_r=\\{p:d(p)=r\\},\\qquad 1\\le r\\le k,\n\\]\n\npartition \\(\\{1,\\dots,n\\}\\), with each \\(D_r\\) increasing.\n\nSince the \\(D_r\\) partition all positions,\n\n\\[\n|D_1|+\\cdots+|D_k|=n=k^2+1.\n\\]\n\nIf all levels had size at most \\(k\\), then the left side would be at most \\(k\\cdot k=k^2\\), contradiction. Hence some level \\(D_t\\) satisfies\n\n\\[\n|D_t|\\ge k+1.\n\\]\n\nList the elements of \\(D_t\\) in increasing order of position:\n\n\\[\np_1< p_2<\\cdots <p_m,\n\\qquad m=|D_t|\\ge k+1.\n\\]\n\nBecause \\(D_t\\) is increasing, we have\n\n\\[\n\\sigma(p_1)<\\sigma(p_2)<\\cdots<\\sigma(p_m).\n\\]\n\nThus \\((p_1,\\dots,p_{k+1})\\) is an increasing subsequence of length \\(k+1\\). By uniqueness of \\(X\\), it must be\n\n\\[\n(p_1,\\dots,p_{k+1})=(x_1,\\dots,x_{k+1}).\n\\]\n\nNow \\(m\\) cannot be larger than \\(k+1\\). Indeed, if \\(m\\ge k+2\\), then\n\n\\[\n(p_2,p_3,\\dots,p_{k+2})\n\\]\n\nwould also be an increasing subsequence of length \\(k+1\\), different from \\(X\\), contradicting uniqueness. Therefore \\(m=k+1\\), and so\n\n\\[\nD_t=\\{x_1,\\dots,x_{k+1}\\}.\n\\]\n\nIt remains to show that every other level has size \\(k\\). If \\(r\\ne t\\), then \\(D_r\\) cannot have size at least \\(k+1\\), because then, exactly as above, its first \\(k+1\\) elements would form an increasing subsequence of length \\(k+1\\), hence would have to equal \\(X\\). But the levels are disjoint, while \\(X\\subset D_t\\), so this is impossible. Hence\n\n\\[\n|D_r|\\le k \\qquad \\text{for every } r\\ne t.\n\\]\n\nFinally,\n\n\\[\n\\sum_{r\\ne t}|D_r|\n= (k^2+1)-(k+1)\n= k^2-k\n= k(k-1).\n\\]\n\nThere are \\(k-1\\) levels with \\(r\\ne t\\), each of size at most \\(k\\), and their total size is \\(k(k-1)\\). Therefore each one must have size exactly \\(k\\).\n\nThus there exists \\(t\\in\\{1,\\dots,k\\}\\) such that\n\n\\[\nD_t=\\{x_1,\\dots,x_{k+1}\\},\n\\]\n\nand every other level \\(D_r\\) has size \\(k\\).",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Prove the interlacing lemma: for every r<t and every 1<=i<=k, the i-th point of D_r occurs before x_i; otherwise the rank definition or a replacement argument produces another increasing (k+1)-subsequence.",
+      "proof_text": "Let \\(D_r=\\{y_1<y_2<\\cdots<y_k\\}\\), ordered by position. We prove that \\(y_i<x_i\\) for every \\(1\\le i\\le k\\).\n\nAssume for contradiction that \\(y_i\\ge x_i\\) for some \\(i\\). Since \\(D_r\\cap D_t=\\varnothing\\) and \\(D_t=\\{x_1,\\dots,x_{k+1}\\}\\), we have \\(y_i\\ne x_i\\), hence\n\n\\[\nx_i<y_i.\n\\]\n\nNow \\(d(x_i)=t\\) and \\(d(y_i)=r<t\\). If \\(\\sigma(x_i)>\\sigma(y_i)\\), then take a decreasing subsequence of length \\(t\\) ending at \\(x_i\\). Since \\(x_i<y_i\\) and \\(\\sigma(x_i)>\\sigma(y_i)\\), appending \\(y_i\\) gives a decreasing subsequence of length \\(t+1\\) ending at \\(y_i\\). Thus \\(d(y_i)\\ge t+1\\), contradicting \\(d(y_i)=r<t\\). Therefore\n\n\\[\n\\sigma(x_i)<\\sigma(y_i).\n\\]\n\nBecause \\(D_r\\) is increasing, we also have\n\n\\[\n\\sigma(y_i)<\\sigma(y_{i+1})<\\cdots<\\sigma(y_k).\n\\]\n\nAnd because \\(X\\) is increasing,\n\n\\[\n\\sigma(x_1)<\\cdots<\\sigma(x_i).\n\\]\n\nTogether with the position inequalities\n\n\\[\nx_1<\\cdots<x_i<y_i<y_{i+1}<\\cdots<y_k,\n\\]\n\nwe get that\n\n\\[\nx_1,\\dots,x_i,y_i,y_{i+1},\\dots,y_k\n\\]\n\nis an increasing subsequence of length\n\n\\[\ni+(k-i+1)=k+1.\n\\]\n\nIt is not equal to \\(X\\), because it contains \\(y_i\\in D_r\\), while \\(X=D_t\\) and \\(r\\ne t\\). This contradicts the uniqueness of \\(X\\) as the increasing subsequence of length \\(k+1\\).\n\nHence no such \\(i\\) exists, and therefore for every \\(r<t\\) and every \\(1\\le i\\le k\\), the \\(i\\)-th point of \\(D_r\\) occurs before \\(x_i\\).",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Prove the dual interlacing lemma: for every r>t and every 2<=i<=k+1, the (i-1)-st relevant point of D_r occurs after x_i; otherwise one again obtains an alternative increasing (k+1)-subsequence.",
+      "proof_text": "Let \\(r>t\\), and write the points of \\(D_r\\) in increasing order of position as\n\n\\[\nD_r=\\{y_1<y_2<\\cdots<y_k\\}.\n\\]\n\nWe prove that for every \\(2\\le i\\le k+1\\),\n\n\\[\ny_{i-1}>x_i.\n\\]\n\nAssume, for contradiction, that \\(y_{i-1}\\le x_i\\) for some \\(i\\in\\{2,\\dots,k+1\\}\\). Since \\(D_r\\cap D_t=\\varnothing\\) and \\(D_t=\\{x_1,\\dots,x_{k+1}\\}\\), we cannot have \\(y_{i-1}=x_i\\). Hence\n\n\\[\ny_{i-1}<x_i.\n\\]\n\nLet \\(a_p=\\sigma(p)\\). We compare \\(a_{y_{i-1}}\\) and \\(a_{x_i}\\).\n\nIf\n\n\\[\na_{y_{i-1}}>a_{x_i},\n\\]\n\nthen any decreasing subsequence of maximum length \\(r\\) ending at \\(y_{i-1}\\) can be extended by the point \\(x_i\\), because \\(y_{i-1}<x_i\\) and the values decrease:\n\n\\[\na_{y_{i-1}}>a_{x_i}.\n\\]\n\nThus there would be a decreasing subsequence of length \\(r+1\\) ending at \\(x_i\\), so\n\n\\[\nd(x_i)\\ge r+1.\n\\]\n\nBut \\(x_i\\in D_t\\), hence \\(d(x_i)=t\\), while \\(r>t\\). This is impossible. Therefore we must have\n\n\\[\na_{y_{i-1}}<a_{x_i}.\n\\]\n\nNow \\(D_r\\) is increasing, so\n\n\\[\na_{y_1}<a_{y_2}<\\cdots<a_{y_{i-1}}.\n\\]\n\nAlso \\(X\\) is increasing, so\n\n\\[\na_{x_i}<a_{x_{i+1}}<\\cdots<a_{x_{k+1}}.\n\\]\n\nCombining these inequalities gives\n\n\\[\na_{y_1}<\\cdots<a_{y_{i-1}}<a_{x_i}<a_{x_{i+1}}<\\cdots<a_{x_{k+1}}.\n\\]\n\nThe positions are also increasing:\n\n\\[\ny_1<\\cdots<y_{i-1}<x_i<x_{i+1}<\\cdots<x_{k+1}.\n\\]\n\nHence\n\n\\[\n(y_1,\\dots,y_{i-1},x_i,\\dots,x_{k+1})\n\\]\n\nis an increasing subsequence of length\n\n\\[\n(i-1)+(k+2-i)=k+1.\n\\]\n\nIt is not equal to \\(X\\), since it contains points from \\(D_r\\), while \\(X=D_t\\) and \\(r\\ne t\\). This contradicts the uniqueness of the increasing subsequence of length \\(k+1\\).\n\nTherefore no such \\(i\\) exists, and for every \\(r>t\\) and every \\(2\\le i\\le k+1\\),\n\n\\[\ny_{i-1}>x_i.\n\\]\n\nThis proves the dual interlacing lemma.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Count the t levels D_1,...,D_t before x_i to get x_i>=ti for 1<=i<=k, and count the k+1-t levels D_t,...,D_k from x_i to the right to get k^2+2-x_i >= (k+1-t)(k+2-i) for 2<=i<=k+1.",
+      "proof_text": "Let \\(n=k^2+1\\). We are in the normalized setting where\n\n\\[\nD_t=\\{x_1<x_2<\\cdots<x_{k+1}\\},\n\\]\n\nand for every \\(r\\ne t\\), \\(|D_r|=k\\). Also, the interlacing lemmas from Steps 4 and 5 hold.\n\nFix \\(1\\le i\\le k\\). For the level \\(D_t=X\\), the \\(i\\) points\n\n\\[\nx_1,x_2,\\dots,x_i\n\\]\n\nall lie in the interval \\(\\{1,2,\\dots,x_i\\}\\). Now let \\(r<t\\), and write\n\n\\[\nD_r=\\{y^{(r)}_1<y^{(r)}_2<\\cdots<y^{(r)}_k\\}.\n\\]\n\nBy Step 4, \\(y^{(r)}_j<x_j\\) for every \\(1\\le j\\le k\\). Hence for every \\(1\\le j\\le i\\),\n\n\\[\ny^{(r)}_j<x_j\\le x_i.\n\\]\n\nThus each level \\(D_r\\) with \\(r<t\\) contributes at least its first \\(i\\) points to \\(\\{1,\\dots,x_i\\}\\). Together with the \\(i\\) points of \\(D_t\\), the \\(t\\) levels\n\n\\[\nD_1,D_2,\\dots,D_t\n\\]\n\ncontribute at least \\(ti\\) distinct positions lying in \\(\\{1,\\dots,x_i\\}\\). Since this interval has exactly \\(x_i\\) positions, we get\n\n\\[\nx_i\\ge ti.\n\\]\n\nThis proves\n\n\\[\nx_i\\ge ti\\qquad\\text{for all }1\\le i\\le k.\n\\]\n\nNow fix \\(2\\le i\\le k+1\\). The interval\n\n\\[\n\\{x_i,x_i+1,\\dots,n\\}\n\\]\n\nhas size\n\n\\[\nn-x_i+1=k^2+2-x_i.\n\\]\n\nThe level \\(D_t=X\\) contributes the points\n\n\\[\nx_i,x_{i+1},\\dots,x_{k+1},\n\\]\n\nwhich are exactly \\(k+2-i\\) points in this interval.\n\nNow let \\(r>t\\), and write\n\n\\[\nD_r=\\{y^{(r)}_1<y^{(r)}_2<\\cdots<y^{(r)}_k\\}.\n\\]\n\nBy Step 5, for every \\(2\\le j\\le k+1\\),\n\n\\[\ny^{(r)}_{j-1}>x_j.\n\\]\n\nTherefore, for every \\(i\\le j\\le k+1\\),\n\n\\[\ny^{(r)}_{j-1}>x_j\\ge x_i.\n\\]\n\nSo \\(D_r\\) contributes the points\n\n\\[\ny^{(r)}_{i-1},y^{(r)}_i,\\dots,y^{(r)}_k\n\\]\n\nto the interval \\(\\{x_i,\\dots,n\\}\\). There are\n\n\\[\nk-(i-1)+1=k+2-i\n\\]\n\nsuch points.\n\nHence every level among\n\n\\[\nD_t,D_{t+1},\\dots,D_k\n\\]\n\ncontributes at least \\(k+2-i\\) distinct positions to \\(\\{x_i,\\dots,n\\}\\). There are \\(k+1-t\\) such levels, so\n\n\\[\nk^2+2-x_i\n=\n|\\{x_i,\\dots,n\\}|\n\\ge\n(k+1-t)(k+2-i).\n\\]\n\nThus\n\n\\[\nk^2+2-x_i \\ge (k+1-t)(k+2-i)\n\\qquad\\text{for all }2\\le i\\le k+1.\n\\]\n\nThis proves both claimed counting inequalities.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Conclude that floor(x_i/i)>=t for all 1<=i<=k and floor((k^2+2-x_i)/(k+2-i))>=k+1-t for all 2<=i<=k+1, hence the required sum is at least k+1.",
+      "proof_text": "Let \\(n=k^2+1\\). From Step 6, we have an index \\(t\\in\\{1,\\dots,k\\}\\) such that\n\n\\[\nx_i\\ge ti \\qquad (1\\le i\\le k),\n\\]\n\nand\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i) \\qquad (2\\le i\\le k+1).\n\\]\n\nWe prove the desired inequality.\n\nFirst fix \\(i\\) with \\(1\\le i\\le k\\). Since \\(i>0\\), dividing \\(x_i\\ge ti\\) by \\(i\\) gives\n\n\\[\n\\frac{x_i}{i}\\ge t.\n\\]\n\nBecause \\(t\\) is an integer, this implies\n\n\\[\n\\left\\lfloor \\frac{x_i}{i}\\right\\rfloor \\ge t.\n\\]\n\nThis holds for every \\(1\\le i\\le k\\), hence\n\n\\[\n\\min_{1\\le i\\le k}\\left\\lfloor \\frac{x_i}{i}\\right\\rfloor \\ge t.\n\\]\n\nNow fix \\(i\\) with \\(2\\le i\\le k+1\\). Then\n\n\\[\nk+2-i\\ge 1,\n\\]\n\nso the denominator is positive. Dividing\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i)\n\\]\n\nby \\(k+2-i\\), we get\n\n\\[\n\\frac{k^2+2-x_i}{k+2-i}\\ge k+1-t.\n\\]\n\nAgain \\(k+1-t\\) is an integer, so\n\n\\[\n\\left\\lfloor \\frac{k^2+2-x_i}{k+2-i}\\right\\rfloor \\ge k+1-t.\n\\]\n\nThis holds for every \\(2\\le i\\le k+1\\), hence\n\n\\[\n\\min_{2\\le i\\le k+1}\n\\left\\lfloor \\frac{k^2+2-x_i}{k+2-i}\\right\\rfloor\n\\ge k+1-t.\n\\]\n\nAdding the two lower bounds gives\n\n\\[\n\\min_{1\\le i\\le k}\\left\\lfloor \\frac{x_i}{i}\\right\\rfloor\n+\n\\min_{2\\le i\\le k+1}\n\\left\\lfloor \\frac{k^2+2-x_i}{k+2-i}\\right\\rfloor\n\\ge\nt+(k+1-t)=k+1.\n\\]\n\nThus the required inequality follows.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Check the endpoint cases t=1 and t=k, and verify k=2 directly so that empty lower or upper families cause no exceptional case.",
+      "proof_text": "**Step 8 Proof**\n\nLet \\(n=k^2+1\\). In the sufficiency direction, define\n\n\\[\nA=\\min_{1\\le i\\le k}\\left\\lfloor {x_i\\over i}\\right\\rfloor,\\qquad\nB=\\min_{2\\le i\\le k+1}\\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor .\n\\]\n\nSince \\(x_i\\ge i\\), we have \\(A\\ge 1\\). Also \\(x_k\\le k^2\\), hence \\(A\\le \\lfloor x_k/k\\rfloor\\le k\\). Similarly, because \\(x_i\\le n-(k+1-i)\\), we have\n\n\\[\nk^2+2-x_i\\ge k+2-i,\n\\]\n\nso \\(B\\ge 1\\); and from \\(x_2\\ge 2\\),\n\n\\[\nB\\le \\left\\lfloor {k^2+2-x_2\\over k}\\right\\rfloor\\le k.\n\\]\n\nThus \\(A,B\\in\\{1,\\dots,k\\}\\). If \\(A+B\\ge k+1\\), then the interval\n\n\\[\nk+1-B\\le t\\le A\n\\]\n\ncontains an integer \\(t\\in\\{1,\\dots,k\\}\\). For this \\(t\\),\n\n\\[\nx_i\\ge ti\\qquad (1\\le i\\le k),\n\\]\n\nand\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i)\\qquad (2\\le i\\le k+1).\n\\]\n\nNow check the endpoint cases for the later construction.\n\nThe intended construction uses \\(t-1\\) upper chains \\(U_{r,j}<x_j\\) and \\(k-t\\) lower chains \\(L_{r,j}>x_{j+1}\\), each of length \\(k\\), covering all positions outside \\(X\\). The number of outside slots is\n\n\\[\n(t-1)k+(k-t)k=k(k-1)=k^2+1-(k+1)=|[n]\\setminus X|.\n\\]\n\nFor the upper chains, before \\(x_i\\) there are \\(x_i-i\\) positions outside \\(X\\). Since \\(x_i\\ge ti\\),\n\n\\[\nx_i-i\\ge (t-1)i.\n\\]\n\nThis is exactly the required capacity for the first \\(i\\) entries of the \\(t-1\\) upper chains. If \\(t=1\\), this says \\(x_i-i\\ge 0\\), and there are no upper chains to choose; the condition is vacuous.\n\nFor the lower chains, after \\(x_i\\) there are\n\n\\[\nn-x_i-(k+1-i)=k^2+2-x_i-(k+2-i)\n\\]\n\npositions outside \\(X\\). From the second bound,\n\n\\[\nk^2+2-x_i-(k+2-i)\\ge (k-t)(k+2-i).\n\\]\n\nThis is exactly the required capacity for the lower-chain entries \\(L_{r,i-1},L_{r,i},\\dots,L_{r,k}\\), all of which must lie after \\(x_i\\). If \\(t=k\\), the right-hand side is \\(0\\), and there are no lower chains to choose; again the condition is vacuous.\n\nThus the endpoint cases \\(t=1\\) and \\(t=k\\) introduce no exceptional condition: one of the two families is simply empty, and all counting inequalities remain valid.\n\nIt remains to check \\(k=2\\) directly. Here \\(n=5\\), \\(X=(x_1,x_2,x_3)\\), and\n\n\\[\nA=\\min\\left(x_1,\\left\\lfloor {x_2\\over 2}\\right\\rfloor\\right),\\qquad\nB=\\min\\left(\\left\\lfloor {6-x_2\\over 2}\\right\\rfloor,6-x_3\\right).\n\\]\n\nSince \\(A,B\\le 2\\), the condition \\(A+B\\ge 3\\) implies \\(A=2\\) or \\(B=2\\).\n\nIf \\(B=2\\), then \\(x_2\\le 2\\) and \\(x_3\\le 4\\), so\n\n\\[\nX=(1,2,3)\\quad\\text{or}\\quad X=(1,2,4).\n\\]\n\nIf \\(A=2\\), then \\(x_1\\ge 2\\) and \\(x_2\\ge 4\\), so\n\n\\[\nX=(2,4,5)\\quad\\text{or}\\quad X=(3,4,5).\n\\]\n\nFor these four possibilities, take respectively\n\n\\[\n\\begin{array}{c|ccccc}\nX & \\sigma(1)&\\sigma(2)&\\sigma(3)&\\sigma(4)&\\sigma(5)\\\\ \\hline\n(1,2,3)&3&4&5&1&2\\\\\n(1,2,4)&3&4&1&5&2\\\\\n(2,4,5)&4&1&5&2&3\\\\\n(3,4,5)&4&5&1&2&3\n\\end{array}\n\\]\n\nIn each row, the positions of \\(X\\) form an increasing subsequence of length \\(3\\), and the two remaining positions also form an increasing subsequence. Hence any decreasing subsequence can use at most one point from each of these two increasing chains, so there is no decreasing subsequence of length \\(3\\).\n\nFinally, in the first two rows the two non-\\(X\\) values are \\(1,2\\), placed too late and too low to belong to an increasing triple. In the last two rows the two non-\\(X\\) values are \\(4,5\\), placed too early and too high to belong to an increasing triple. Thus the only increasing triple is exactly \\(X\\).\n\nTherefore for \\(k=2\\), \\(X\\) is indeed the unique monotone good tuple. This proves that the small and endpoint cases cause no exceptional obstruction.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "For sufficiency, choose t with x_i>=ti and k^2+2-x_i >= (k+1-t)(k+2-i). Use a Hall matching argument to choose t-1 increasing upper position chains U_{r,i}<x_i and k-t increasing lower position chains L_{r,i}>x_{i+1}, covering all positions outside X.",
+      "proof_text": "**Step 9 Proof**\n\nLet \\(n=k^2+1\\), and suppose \\(X=(x_1,\\dots,x_{k+1})\\) satisfies the sufficiency inequality. Define\n\n\\[\nA=\\min_{1\\le i\\le k}\\left\\lfloor {x_i\\over i}\\right\\rfloor,\\qquad\nB=\\min_{2\\le i\\le k+1}\\left\\lfloor {n+1-x_i\\over k+2-i}\\right\\rfloor .\n\\]\n\nSince \\(A+B\\ge k+1\\), choose\n\n\\[\nt=A.\n\\]\n\nThen \\(1\\le t\\le k\\), and for every \\(1\\le i\\le k\\),\n\n\\[\nx_i\\ge ti.\n\\]\n\nAlso \\(B\\ge k+1-t\\), so for every \\(2\\le i\\le k+1\\),\n\n\\[\nn+1-x_i\\ge (k+1-t)(k+2-i).\n\\]\n\nNow let\n\n\\[\nP=\\{1,\\dots,n\\}\\setminus \\{x_1,\\dots,x_{k+1}\\}\n=\\{p_1<p_2<\\cdots<p_{k(k-1)}\\}.\n\\]\n\nWe will partition \\(P\\) into \\(t-1\\) upper chains and \\(k-t\\) lower chains.\n\nPut\n\n\\[\na=t-1,\\qquad b=k-t.\n\\]\n\nThus \\(a+b=k-1\\), so\n\n\\[\nak+bk=k(k-1)=|P|.\n\\]\n\nFirst consider the upper side. For \\(1\\le i\\le k\\), the number of points of \\(P\\) strictly before \\(x_i\\) is\n\n\\[\n(x_i-1)-(i-1)=x_i-i.\n\\]\n\nSince \\(x_i\\ge ti=(a+1)i\\), we get\n\n\\[\nx_i-i\\ge ai.\n\\]\n\nHence the \\(ai\\)-th point of \\(P\\), namely \\(p_{ai}\\), lies before \\(x_i\\), whenever \\(a>0\\). Define, for \\(1\\le r\\le a=t-1\\) and \\(1\\le i\\le k\\),\n\n\\[\nU_{r,i}=p_{a(i-1)+r}.\n\\]\n\nFor fixed \\(r\\), the indices \\(a(i-1)+r\\) increase with \\(i\\), so\n\n\\[\nU_{r,1}<U_{r,2}<\\cdots<U_{r,k}.\n\\]\n\nAlso \\(a(i-1)+r\\le ai\\), hence\n\n\\[\nU_{r,i}\\le p_{ai}<x_i.\n\\]\n\nThus the \\(U_r\\)'s are increasing upper position chains satisfying \\(U_{r,i}<x_i\\). If \\(a=0\\), there are simply no upper chains.\n\nNow consider the lower side. For \\(1\\le i\\le k\\), the number of points of \\(P\\) strictly after \\(x_{i+1}\\) is\n\n\\[\n(n-x_{i+1})-(k-i),\n\\]\n\nbecause among the positions after \\(x_{i+1}\\), exactly \\(x_{i+2},\\dots,x_{k+1}\\) belong to \\(X\\), and there are \\(k-i\\) of them. From the second inequality, applied to \\(x_{i+1}\\), we have\n\n\\[\nn+1-x_{i+1}\\ge (k+1-t)(k+1-i)=(b+1)(k+1-i).\n\\]\n\nTherefore\n\n\\[\n(n-x_{i+1})-(k-i)\n\\ge (b+1)(k+1-i)-1-(k-i)\n= b(k+1-i).\n\\]\n\nSo at least \\(b(k+1-i)\\) points of \\(P\\) lie after \\(x_{i+1}\\).\n\nThe lower part of \\(P\\) will be the last \\(bk\\) points:\n\n\\[\np_{ak+1},p_{ak+2},\\dots,p_{ak+bk}.\n\\]\n\nFor \\(t+1\\le r\\le k\\), write \\(s=r-t\\), so \\(1\\le s\\le b\\), and define\n\n\\[\nL_{r,i}=p_{ak+b(i-1)+s}\n\\qquad (1\\le i\\le k).\n\\]\n\nFor fixed \\(r\\), these indices increase with \\(i\\), hence\n\n\\[\nL_{r,1}<L_{r,2}<\\cdots<L_{r,k}.\n\\]\n\nMoreover, since at least \\(b(k+1-i)\\) points of \\(P\\) lie after \\(x_{i+1}\\), the last \\(b(k+1-i)\\) points of \\(P\\) all lie after \\(x_{i+1}\\). In the lower block, those are precisely the points beginning at index\n\n\\[\nak+b(i-1)+1.\n\\]\n\nThus\n\n\\[\np_{ak+b(i-1)+1}>x_{i+1},\n\\]\n\nand since \\(s\\ge 1\\),\n\n\\[\nL_{r,i}=p_{ak+b(i-1)+s}\\ge p_{ak+b(i-1)+1}>x_{i+1}.\n\\]\n\nSo the \\(L_r\\)'s are increasing lower position chains satisfying \\(L_{r,i}>x_{i+1}\\). If \\(b=0\\), there are no lower chains.\n\nFinally, the upper chains use exactly\n\n\\[\np_1,\\dots,p_{ak},\n\\]\n\nand the lower chains use exactly\n\n\\[\np_{ak+1},\\dots,p_{ak+bk}.\n\\]\n\nSince \\(ak+bk=k(k-1)=|P|\\), these chains are disjoint and together cover every position outside \\(X\\). This proves Step 9.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Assign values so that X is increasing, every U_{r,i} lies above x_{i+1} in value, every L_{r,i} lies below x_i in value, and each constructed chain is increasing.",
+      "proof_text": "**Step 10 Proof**\n\nLet \\(n=k^2+1\\). From Step 9, the complement of \\(X\\) is partitioned into chains\n\n\\[\nU_r=\\{u_{r,1}<\\cdots<u_{r,k}\\}\\qquad (1\\le r\\le t-1)\n\\]\n\nand\n\n\\[\nL_s=\\{\\ell_{s,1}<\\cdots<\\ell_{s,k}\\}\\qquad (1\\le s\\le k-t),\n\\]\n\nwith\n\n\\[\nu_{r,i}<x_i,\\qquad \\ell_{s,i}>x_{i+1}.\n\\]\n\nWe now assign the values of the desired permutation.\n\nPut\n\n\\[\nm=k-t,\\qquad q=t-1,\n\\]\n\nso \\(m+q=k-1\\). Split the value set \\(\\{1,\\dots,n\\}\\) into consecutive blocks and singletons in the following order:\n\n\\[\nC_0,\\ a_1,\\ C_1,\\ a_2,\\ C_2,\\ a_3,\\ \\dots,\\ C_{k-1},\\ a_k,\\ C_k,\\ a_{k+1},\\ C_{k+1},\n\\]\n\nwhere\n\n\\[\n|C_0|=|C_1|=m,\n\\]\n\n\\[\n|C_j|=k-1\\quad (2\\le j\\le k-1),\n\\]\n\nand\n\n\\[\n|C_k|=|C_{k+1}|=q.\n\\]\n\nEmpty blocks are allowed. The total number of values is\n\n\\[\n2m+(k-2)(k-1)+2q+(k+1)\n=2(k-1)+(k-2)(k-1)+k+1\n=k^2+1=n,\n\\]\n\nso such a decomposition exists.\n\nDefine\n\n\\[\n\\sigma(x_i)=a_i\\qquad (1\\le i\\le k+1).\n\\]\n\nNow assign the remaining values blockwise as follows.\n\nFor each \\(0\\le j\\le k+1\\), put into \\(C_j\\):\n\n\\[\n\\ell_{s,j+1}\\quad (1\\le s\\le m)\n\\]\n\nwhenever \\(0\\le j\\le k-1\\), and put into \\(C_j\\):\n\n\\[\nu_{r,j-1}\\quad (1\\le r\\le q)\n\\]\n\nwhenever \\(2\\le j\\le k+1\\).\n\nThe block sizes match exactly: \\(C_0,C_1\\) receive \\(m\\) lower-chain points; each \\(C_j\\) with \\(2\\le j\\le k-1\\) receives \\(m+q=k-1\\) points; and \\(C_k,C_{k+1}\\) receive \\(q\\) upper-chain points. Hence all non-\\(X\\) positions receive distinct values, and together with \\(\\sigma(x_i)=a_i\\), this defines a permutation of \\(\\{1,\\dots,n\\}\\).\n\nNow verify the required inequalities.\n\nSince\n\n\\[\na_1<a_2<\\cdots<a_{k+1},\n\\]\n\nwe have\n\n\\[\n\\sigma(x_1)<\\sigma(x_2)<\\cdots<\\sigma(x_{k+1}),\n\\]\n\nso \\(X\\) is increasing.\n\nFor an upper-chain point \\(u_{r,i}\\), its value lies in \\(C_{i+1}\\). Since \\(C_{i+1}\\) lies strictly after \\(a_{i+1}\\),\n\n\\[\n\\sigma(u_{r,i})>\\sigma(x_{i+1}).\n\\]\n\nAlso, for fixed \\(r\\), the values of\n\n\\[\nu_{r,1},u_{r,2},\\dots,u_{r,k}\n\\]\n\nlie respectively in\n\n\\[\nC_2,C_3,\\dots,C_{k+1},\n\\]\n\nwhich are strictly increasing blocks. Therefore\n\n\\[\n\\sigma(u_{r,1})<\\sigma(u_{r,2})<\\cdots<\\sigma(u_{r,k}).\n\\]\n\nSince \\(u_{r,1}<\\cdots<u_{r,k}\\) in position as well, every \\(U_r\\) is an increasing chain.\n\nSimilarly, for a lower-chain point \\(\\ell_{s,i}\\), its value lies in \\(C_{i-1}\\). Since \\(C_{i-1}\\) lies strictly before \\(a_i\\),\n\n\\[\n\\sigma(\\ell_{s,i})<\\sigma(x_i).\n\\]\n\nFor fixed \\(s\\), the values of\n\n\\[\n\\ell_{s,1},\\ell_{s,2},\\dots,\\ell_{s,k}\n\\]\n\nlie respectively in\n\n\\[\nC_0,C_1,\\dots,C_{k-1},\n\\]\n\nagain strictly increasing blocks. Hence\n\n\\[\n\\sigma(\\ell_{s,1})<\\sigma(\\ell_{s,2})<\\cdots<\\sigma(\\ell_{s,k}).\n\\]\n\nTogether with \\(\\ell_{s,1}<\\cdots<\\ell_{s,k}\\), every \\(L_s\\) is an increasing chain.\n\nThus the values can be assigned so that \\(X\\) is increasing, every \\(U_{r,i}\\) lies above \\(x_{i+1}\\) in value, every \\(L_{s,i}\\) lies below \\(x_i\\) in value, and every constructed chain is increasing. This proves Step 10.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Verify that the constructed permutation has no decreasing (k+1)-subsequence because it is covered by k increasing chains, and that any increasing subsequence using a point outside X loses at least one necessary X-point on each side, so has length at most k.",
+      "proof_text": "**Step 11 Proof**\n\nLet \\(n=k^2+1\\). From Step 9, the positions outside \\(X\\) are partitioned into chains\n\n\\[\nU_r=\\{u_{r,1}<\\cdots<u_{r,k}\\}\\quad(1\\le r\\le t-1),\n\\]\n\\[\nL_s=\\{\\ell_{s,1}<\\cdots<\\ell_{s,k}\\}\\quad(1\\le s\\le k-t),\n\\]\n\nwith\n\n\\[\nu_{r,i}<x_i,\\qquad \\ell_{s,i}>x_{i+1}.\n\\]\n\nWe use a refined version of the Step 10 value assignment. For each \\(i\\), define the fixed-index blocks\n\n\\[\n\\mathcal U_i=\\{u_{r,i}:1\\le r\\le t-1\\},\\qquad\n\\mathcal L_i=\\{\\ell_{s,i}:1\\le s\\le k-t\\}.\n\\]\n\nChoose the value order as follows:\n\n- \\(x_1,\\dots,x_{k+1}\\) occur increasingly in value;\n- \\(\\mathcal L_i\\) is placed immediately below \\(x_i\\) in value;\n- \\(\\mathcal U_i\\) is placed immediately above \\(x_{i+1}\\) in value;\n- inside each fixed-index block \\(\\mathcal U_i\\) and \\(\\mathcal L_i\\), the value order is opposite to the position order.\n\nThis is compatible with Step 10: each \\(U_r\\) is increasing because its \\(i\\)-th element lies in a value block increasing with \\(i\\), and similarly each \\(L_s\\) is increasing. Also\n\n\\[\n\\sigma(u_{r,i})>\\sigma(x_{i+1}),\\qquad\n\\sigma(\\ell_{s,i})<\\sigma(x_i).\n\\]\n\nNow the positions are covered by exactly \\(k\\) increasing chains:\n\n\\[\nX,\\quad U_1,\\dots,U_{t-1},\\quad L_1,\\dots,L_{k-t}.\n\\]\n\nA decreasing subsequence can contain at most one point from each increasing chain, since two points from the same chain appear in increasing position and increasing value order. Hence there is no decreasing subsequence of length \\(k+1\\).\n\nIt remains to prove that \\(X\\) is the only increasing subsequence of length \\(k+1\\). Let \\(Y\\) be an increasing subsequence using at least one point outside \\(X\\). Give each outside point its index \\(i\\): namely \\(u_{r,i}\\) or \\(\\ell_{s,i}\\) has index \\(i\\). Let \\(I\\subseteq\\{1,\\dots,k\\}\\) be the set of indices appearing among outside points of \\(Y\\).\n\nFor each fixed \\(i\\), \\(Y\\) contains at most one outside point of index \\(i\\). Indeed, two points in \\(\\mathcal U_i\\), or two points in \\(\\mathcal L_i\\), are ordered oppositely in position and value by construction. Also a point of \\(\\mathcal U_i\\) cannot be used together with a point of \\(\\mathcal L_i\\), because\n\n\\[\nu_{r,i}<x_i<x_{i+1}<\\ell_{s,i}\n\\]\n\nbut\n\n\\[\n\\sigma(u_{r,i})>\\sigma(x_{i+1})>\\sigma(x_i)>\\sigma(\\ell_{s,i}).\n\\]\n\nThus\n\n\\[\n|Y\\setminus X|\\le |I|.\n\\]\n\nNext, if \\(i\\in I\\), then \\(Y\\) contains neither \\(x_i\\) nor \\(x_{i+1}\\). For \\(u_{r,i}\\), this follows from\n\n\\[\nu_{r,i}<x_i<x_{i+1},\\qquad\n\\sigma(u_{r,i})>\\sigma(x_{i+1})>\\sigma(x_i).\n\\]\n\nFor \\(\\ell_{s,i}\\), it follows from\n\n\\[\nx_i<x_{i+1}<\\ell_{s,i},\\qquad\n\\sigma(\\ell_{s,i})<\\sigma(x_i)<\\sigma(x_{i+1}).\n\\]\n\nSo \\(Y\\cap X\\) avoids all \\(x_j\\) with\n\n\\[\nj\\in J:=\\{i,i+1:i\\in I\\}.\n\\]\n\nSince \\(I\\neq\\varnothing\\), if \\(I=\\{i_1<\\cdots<i_m\\}\\), then\n\n\\[\ni_1,\\dots,i_m,i_m+1\n\\]\n\nare \\(m+1\\) distinct elements of \\(J\\). Hence\n\n\\[\n|J|\\ge |I|+1.\n\\]\n\nTherefore\n\n\\[\n|Y\\cap X|\\le k+1-|J|\\le k-|I|.\n\\]\n\nCombining,\n\n\\[\n|Y|=|Y\\setminus X|+|Y\\cap X|\n\\le |I|+(k-|I|)=k.\n\\]\n\nThus every increasing subsequence using a point outside \\(X\\) has length at most \\(k\\). Since \\(X\\) itself is increasing of length \\(k+1\\), it is the unique increasing subsequence of length \\(k+1\\), and there is no decreasing one. This proves Step 11.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Therefore X is the unique monotone good tuple, completing the equivalence.",
+      "proof_text": "Let \\(n=k^2+1\\).\n\nIt remains only to translate the two verified directions back into the exact statement of the problem.\n\nFirst suppose there exists a permutation \\(\\sigma\\) such that \\(X\\) is the unique \\(\\sigma\\)-good tuple. By Step 1, after replacing \\(\\sigma\\) by the value-reversal \\(p\\mapsto n+1-\\sigma(p)\\) if necessary, the set of monotone \\((k+1)\\)-subsequences is unchanged, and we may assume \\(X\\) is the unique increasing subsequence of length \\(k+1\\), with no decreasing subsequence of length \\(k+1\\). Steps 2 through 8 then prove\n\n\\[\n\\min_{1\\le i\\le k}\\left\\lfloor {x_i\\over i}\\right\\rfloor\n+\n\\min_{2\\le i\\le k+1}\\left\\lfloor {n+1-x_i\\over k+2-i}\\right\\rfloor\n\\ge k+1.\n\\]\n\nSince \\(n+1=k^2+2\\), this is exactly the desired inequality.\n\nConversely, suppose the inequality holds. By Steps 9 and 10, we construct a permutation \\(\\sigma\\) whose values make\n\n\\[\n\\sigma(x_1)<\\sigma(x_2)<\\cdots<\\sigma(x_{k+1}),\n\\]\n\nso \\(X\\) is \\(\\sigma\\)-good. By Step 11, this permutation has no decreasing subsequence of length \\(k+1\\), and every increasing subsequence of length \\(k+1\\) using any position outside \\(X\\) is impossible. Therefore every monotone \\((k+1)\\)-subsequence must be increasing and must use only the positions\n\n\\[\nx_1,\\dots,x_{k+1}.\n\\]\n\nBut these are exactly \\(k+1\\) positions, so the only \\((k+1)\\)-tuple in \\(S\\) using all of them is \\(X\\) itself. Hence \\(X\\) is the unique \\(\\sigma\\)-good tuple.\n\nThus the inequality holds if and only if there exists a permutation \\(\\sigma\\) for which \\(X\\) is the unique \\(\\sigma\\)-good tuple. This completes the proof.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    },
+    {
+      "claim": "Derive the existence of an integer t from the single inequality A+B>=k+1, where A=min_{1<=i<=k} floor(x_i/i) and B=min_{2<=i<=k+1} floor((k^2+2-x_i)/(k+2-i)). Specifically choose t with k+1-B <= t <= A, and verify 1<=t<=k, then obtain the individual inequalities needed in Step 9.",
+      "proof_text": "Let\n\n\\[\nA=\\min_{1\\le i\\le k}\\left\\lfloor {x_i\\over i}\\right\\rfloor,\\qquad\nB=\\min_{2\\le i\\le k+1}\\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor .\n\\]\n\nAssume\n\n\\[\nA+B\\ge k+1.\n\\]\n\nWe first record two elementary bounds. Since \\(x_i\\ge i\\) for \\(1\\le i\\le k\\), we have\n\n\\[\n\\left\\lfloor {x_i\\over i}\\right\\rfloor\\ge 1\n\\]\n\nfor every \\(1\\le i\\le k\\), hence \\(A\\ge 1\\).\n\nAlso, for \\(2\\le i\\le k+1\\), there are \\(k+1-i\\) entries of \\(X\\) after \\(x_i\\), so\n\n\\[\nx_i\\le (k^2+1)-(k+1-i)=k^2-k+i.\n\\]\n\nTherefore\n\n\\[\nk^2+2-x_i\\ge k+2-i.\n\\]\n\nSince \\(k+2-i>0\\), this gives\n\n\\[\n\\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor\\ge 1,\n\\]\n\nso \\(B\\ge 1\\).\n\nNow \\(A+B\\ge k+1\\) implies\n\n\\[\nk+1-B\\le A.\n\\]\n\nChoose\n\n\\[\nt=\\max(1,k+1-B).\n\\]\n\nThen \\(t\\) is an integer. Because \\(A\\ge 1\\) and \\(k+1-B\\le A\\), we get \\(t\\le A\\). Because \\(B\\ge 1\\), we have \\(k+1-B\\le k\\), and since \\(1\\le k\\), also \\(t\\le k\\). Hence\n\n\\[\n1\\le t\\le k.\n\\]\n\nMoreover, by construction,\n\n\\[\nk+1-B\\le t\\le A.\n\\]\n\nWe now derive the individual inequalities needed for Step 9.\n\nFor every \\(1\\le i\\le k\\), since \\(A\\le \\left\\lfloor x_i/i\\right\\rfloor\\) and \\(t\\le A\\), we have\n\n\\[\n\\left\\lfloor {x_i\\over i}\\right\\rfloor\\ge t.\n\\]\n\nThus\n\n\\[\n{x_i\\over i}\\ge t,\n\\]\n\nand hence\n\n\\[\nx_i\\ge ti.\n\\]\n\nFor every \\(2\\le i\\le k+1\\), since \\(t\\ge k+1-B\\), we have\n\n\\[\nB\\ge k+1-t.\n\\]\n\nAlso,\n\n\\[\nB\\le \\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor.\n\\]\n\nTherefore\n\n\\[\n\\left\\lfloor {k^2+2-x_i\\over k+2-i}\\right\\rfloor\\ge k+1-t.\n\\]\n\nSince \\(k+2-i>0\\), this implies\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i).\n\\]\n\nThus there exists an integer \\(t\\in\\{1,\\dots,k\\}\\) such that\n\n\\[\nx_i\\ge ti\\qquad(1\\le i\\le k),\n\\]\n\nand\n\n\\[\nk^2+2-x_i\\ge (k+1-t)(k+2-i)\\qquad(2\\le i\\le k+1).\n\\]\n\nThis is exactly the set of individual inequalities required for the sufficiency construction in Step 9.",
+      "claim_status": "informally_justified",
+      "debt_label": "temporary_hole",
+      "dependencies": []
+    }
+  ],
+  "knowledge_graph": {
+    "nodes": [
+      {
+        "node_id": "strategy_20260424_174227-roadmap-1",
+        "node_type": "strategy",
+        "statement": "Normalize to a unique increasing subsequence and use patience-sorting rank layers; the inequality records how many rank layers must lie on each side of X.",
+        "status": "proposed",
+        "source_attempt": 1,
+        "source_step": null,
+        "evidence_summary": "Replace sigma by its value-reversal if necessary, so that X is the unique increasing (k+1)-subsequence; then prove that there is no decreasing (k+1)-subsequence.; For each position p, define d(p) as the length of the longest decreasing subsequence ending at p. Prove that each level D_r = {p : d(p)=r} is increasing, and",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_value_reversal_unique_good_normal_form",
+        "node_type": "claim",
+        "statement": "If \\(n=k^2+1\\) and \\(X\\in S\\) is the unique \\(\\sigma\\)-good \\((k+1)\\)-tuple for a permutation \\(\\sigma\\) of \\([n]\\), then for either \\(\\sigma\\) or its value-reversal \\(\\tau(p)=n+1-\\sigma(p)\\), \\(X\\) is the unique increasing \\((k+1)\\)-tuple in \\(S\\) and there is no decreasing \\((k+1)\\)-tuple in \\(S\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 1,
+        "evidence_summary": "value_reversal_unique_good_normal_form recorded from Roadmap 1, step 1",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_decreasing_level_partition",
+        "node_type": "claim",
+        "statement": "In the normalized setting with no decreasing subsequence of length k+1, the sets D_r={p:d(p)=r} for 1<=r<=k partition {1,...,k^2+1}, and each D_r is increasing when ordered by position.",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 2,
+        "evidence_summary": "decreasing_level_partition recorded from Roadmap 1, step 2",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_level_containing_unique_LIS",
+        "node_type": "claim",
+        "statement": "In the normalized setting with \\(n=k^2+1\\), unique increasing subsequence \\(X=(x_1,\\dots,x_{k+1})\\), no decreasing subsequence of length \\(k+1\\), and increasing level partition \\(D_r=\\{p:d(p)=r\\}\\) for \\(1\\le r\\le k\\), there exists \\(t\\) such that \\(D_t=\\{x_1,\\dots,x_{k+1}\\}\\) and \\(|D_r|=k\\) for every \\(r\\ne t\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 3,
+        "evidence_summary": "level_containing_unique_LIS recorded from Roadmap 1, step 3",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_earlier_layer_precedes_unique_long_layer",
+        "node_type": "claim",
+        "statement": "If \\(D_t=\\{x_1<\\cdots<x_{k+1}\\}\\) is the unique increasing subsequence of length \\(k+1\\), then for every \\(r<t\\), writing \\(D_r=\\{y_1<\\cdots<y_k\\}\\), one has \\(y_i<x_i\\) for all \\(1\\le i\\le k\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 4,
+        "evidence_summary": "earlier_layer_precedes_unique_long_layer recorded from Roadmap 1, step 4",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_dual_interlacing_lemma",
+        "node_type": "claim",
+        "statement": "If \\(D_t=\\{x_1<\\cdots<x_{k+1}\\}\\) is the unique increasing subsequence of length \\(k+1\\), then for every \\(r>t\\), writing \\(D_r=\\{y_1<\\cdots<y_k\\}\\), one has \\(y_{i-1}>x_i\\) for all \\(2\\le i\\le k+1\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 5,
+        "evidence_summary": "dual_interlacing_lemma recorded from Roadmap 1, step 5",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_counting_inequalities_for_X",
+        "node_type": "claim",
+        "statement": "In the normalized setting with \\(n=k^2+1\\), \\(D_t=X=\\{x_1<\\cdots<x_{k+1}\\}\\), \\(|D_r|=k\\) for \\(r\\ne t\\), and the Step 4/5 interlacing lemmas, one has \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 6,
+        "evidence_summary": "counting_inequalities_for_X recorded from Roadmap 1, step 6",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_bounds_imply_floor_min_sum",
+        "node_type": "claim",
+        "statement": "For any positive integer \\(k\\), real numbers \\(x_1,\\dots,x_{k+1}\\), and \\(t\\in\\{1,\\dots,k\\}\\), if \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\), then \\(\\min_{1\\le i\\le k}\\left\\lfloor x_i/i\\right\\rfloor+\\min_{2\\le i\\le k+1}\\left\\lfloor (k^2+2-x_i)/(k+2-i)\\right\\rfloor\\ge k+1\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 7,
+        "evidence_summary": "bounds_imply_floor_min_sum recorded from Roadmap 1, step 7",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_sufficiency_chain_partition",
+        "node_type": "claim",
+        "statement": "If \\(n=k^2+1\\), \\(1\\le x_1<\\cdots<x_{k+1}\\le n\\), and \\(A+B\\ge k+1\\) for \\(A=\\min_{1\\le i\\le k}\\lfloor x_i/i\\rfloor\\), \\(B=\\min_{2\\le i\\le k+1}\\lfloor(n+1-x_i)/(k+2-i)\\rfloor\\), then with \\(t=A\\), \\(\\{1,\\dots,n\\}\\setminus X\\) partitions into \\(t-1\\) increasing \\(k\\)-chains \\(U_r\\) with \\(U_{r,i}<x_i\\) and \\(k-t\\) increasing \\(k\\)-chains \\(L_r\\) with \\(L_{r,i}>x_{i+1}\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 9,
+        "evidence_summary": "sufficiency_chain_partition recorded from Roadmap 1, step 9",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_block_value_assignment",
+        "node_type": "claim",
+        "statement": "If \\(n=k^2+1\\), \\(X=\\{x_1<\\cdots<x_{k+1}\\}\\), and \\([n]\\setminus X\\) is partitioned into chains \\(U_r=\\{u_{r,1}<\\cdots<u_{r,k}\\}\\) for \\(1\\le r\\le t-1\\) with \\(u_{r,i}<x_i\\) and \\(L_s=\\{\\ell_{s,1}<\\cdots<\\ell_{s,k}\\}\\) for \\(1\\le s\\le k-t\\) with \\(\\ell_{s,i}>x_{i+1}\\), then there is a permutation \\(\\sigma\\) of \\([n]\\) such that \\(X\\), every \\(U_r\\), and every \\(L_s\\) are increasing, with \\(\\sigma(u_{r,i})>\\sigma(x_{i+1})\\) and \\(\\sigma(\\ell_{s,i})<\\sigma(x_i)\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 10,
+        "evidence_summary": "block_value_assignment recorded from Roadmap 1, step 10",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_refined_assignment_unique_LIS",
+        "node_type": "claim",
+        "statement": "Under the Step 9 chain partition hypotheses for \\(n=k^2+1\\), the refined Step 10 value assignment yields a permutation in which \\(X\\) is the unique increasing subsequence of length \\(k+1\\) and no decreasing subsequence has length \\(k+1\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 11,
+        "evidence_summary": "refined_assignment_unique_LIS recorded from Roadmap 1, step 11",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_final_equivalence",
+        "node_type": "claim",
+        "statement": "For \\(n=k^2+1\\) and \\(X=(x_1<\\cdots<x_{k+1})\\), there exists a permutation \\(\\sigma\\) for which \\(X\\) is the unique \\(\\sigma\\)-good tuple iff \\(\\min_{1\\le i\\le k}\\lfloor x_i/i\\rfloor+\\min_{2\\le i\\le k+1}\\lfloor (k^2+2-x_i)/(k+2-i)\\rfloor\\ge k+1\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 12,
+        "evidence_summary": "final_equivalence recorded from Roadmap 1, step 12",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      },
+      {
+        "node_id": "claim_AB_threshold_witness",
+        "node_type": "claim",
+        "statement": "For \\(k\\ge1\\) and integers \\(1\\le x_1<\\cdots<x_{k+1}\\le k^2+1\\), with \\(A,B\\) as defined above, if \\(A+B\\ge k+1\\), then there exists \\(t\\in\\{1,\\dots,k\\}\\) such that \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\).",
+        "status": "argued",
+        "source_attempt": 1,
+        "source_step": 13,
+        "evidence_summary": "AB_threshold_witness recorded from Roadmap 1, step 13",
+        "reusable": true,
+        "stale": false,
+        "alias_of": null
+      }
+    ],
+    "edges": []
+  },
+  "obligations": [
+    {
+      "obligation_id": "boundary_or_small_cases",
+      "label": "Handle the boundary, degenerate, or small cases explicitly.",
+      "status": "covered",
+      "supporting_steps": [
+        8
+      ],
+      "supporting_claim_ids": [],
+      "notes": ""
+    },
+    {
+      "obligation_id": "existence_or_construction",
+      "label": "Construct or exhibit the required object and verify it works.",
+      "status": "covered",
+      "supporting_steps": [
+        2,
+        4,
+        9,
+        10,
+        11,
+        13
+      ],
+      "supporting_claim_ids": [
+        "decreasing_level_partition",
+        "earlier_layer_precedes_unique_long_layer",
+        "sufficiency_chain_partition",
+        "block_value_assignment",
+        "refined_assignment_unique_LIS",
+        "AB_threshold_witness"
+      ],
+      "notes": ""
+    },
+    {
+      "obligation_id": "final_target_link",
+      "label": "Combine intermediate claims into the exact original theorem.",
+      "status": "covered",
+      "supporting_steps": [
+        6,
+        7,
+        12
+      ],
+      "supporting_claim_ids": [
+        "counting_inequalities_for_X",
+        "bounds_imply_floor_min_sum",
+        "final_equivalence"
+      ],
+      "notes": ""
+    },
+    {
+      "obligation_id": "necessary_direction",
+      "label": "Derive the necessary direction / constraints from the hypothesis.",
+      "status": "covered",
+      "supporting_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11
+      ],
+      "supporting_claim_ids": [
+        "value_reversal_unique_good_normal_form",
+        "decreasing_level_partition",
+        "level_containing_unique_LIS",
+        "earlier_layer_precedes_unique_long_layer",
+        "dual_interlacing_lemma",
+        "counting_inequalities_for_X",
+        "bounds_imply_floor_min_sum",
+        "refined_assignment_unique_LIS"
+      ],
+      "notes": ""
+    },
+    {
+      "obligation_id": "sufficiency_direction",
+      "label": "Prove the sufficiency or converse direction.",
+      "status": "covered",
+      "supporting_steps": [
+        9,
+        10,
+        11,
+        13
+      ],
+      "supporting_claim_ids": [
+        "sufficiency_chain_partition",
+        "block_value_assignment",
+        "refined_assignment_unique_LIS",
+        "AB_threshold_witness"
+      ],
+      "notes": ""
+    }
+  ],
+  "frontier": {
+    "roadmap_number": 1,
+    "roadmap_id": "20260424_174227-roadmap-1",
+    "active_step_index": 0,
+    "active_step_id": "",
+    "active_step_label": "",
+    "next_step_indices": [],
+    "current_blockers": [],
+    "needed_proof_keys": [],
+    "open_obligations": [],
+    "last_update_event": ""
+  },
+  "proof_index": [
+    {
+      "prop_id": "AB_threshold_witness",
+      "statement": "For \\(k\\ge1\\) and integers \\(1\\le x_1<\\cdots<x_{k+1}\\le k^2+1\\), with \\(A,B\\) as defined above, if \\(A+B\\ge k+1\\), then there exists \\(t\\in\\{1,\\dots,k\\}\\) such that \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\).",
+      "source": "Roadmap 1, step 13",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:13",
+      "suspect": false,
+      "summary": "For \\(k\\ge1\\) and integers \\(1\\le x_1<\\cdots<x_{k+1}\\le k^2+1\\), with \\(A,B\\) as defined above, if \\(A+B\\ge k+1\\), then there exists \\(t\\in\\{1,\\dots,k\\}\\) such that \\(x_i\\ge ti\\...",
+      "note_key": "AB_threshold_witness",
+      "note_id": "proof:AB_threshold_witness",
+      "dependencies": []
+    },
+    {
+      "prop_id": "block_value_assignment",
+      "statement": "If \\(n=k^2+1\\), \\(X=\\{x_1<\\cdots<x_{k+1}\\}\\), and \\([n]\\setminus X\\) is partitioned into chains \\(U_r=\\{u_{r,1}<\\cdots<u_{r,k}\\}\\) for \\(1\\le r\\le t-1\\) with \\(u_{r,i}<x_i\\) and \\(L_s=\\{\\ell_{s,1}<\\cdots<\\ell_{s,k}\\}\\) for \\(1\\le s\\le k-t\\) with \\(\\ell_{s,i}>x_{i+1}\\), then there is a permutation \\(\\sigma\\) of \\([n]\\) such that \\(X\\), every \\(U_r\\), and every \\(L_s\\) are increasing, with \\(\\sigma(u_{r,i})>\\sigma(x_{i+1})\\) and \\(\\sigma(\\ell_{s,i})<\\sigma(x_i)\\).",
+      "source": "Roadmap 1, step 10",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:10",
+      "suspect": false,
+      "summary": "If \\(n=k^2+1\\), \\(X=\\{x_1<\\cdots<x_{k+1}\\}\\), and \\([n]\\setminus X\\) is partitioned into chains \\(U_r=\\{u_{r,1}<\\cdots<u_{r,k}\\}\\) for \\(1\\le r\\le t-1\\) with \\(u_{r,i}<x_i\\) and...",
+      "note_key": "block_value_assignment",
+      "note_id": "proof:block_value_assignment",
+      "dependencies": []
+    },
+    {
+      "prop_id": "bounds_imply_floor_min_sum",
+      "statement": "For any positive integer \\(k\\), real numbers \\(x_1,\\dots,x_{k+1}\\), and \\(t\\in\\{1,\\dots,k\\}\\), if \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\), then \\(\\min_{1\\le i\\le k}\\left\\lfloor x_i/i\\right\\rfloor+\\min_{2\\le i\\le k+1}\\left\\lfloor (k^2+2-x_i)/(k+2-i)\\right\\rfloor\\ge k+1\\).",
+      "source": "Roadmap 1, step 7",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:7",
+      "suspect": false,
+      "summary": "For any positive integer \\(k\\), real numbers \\(x_1,\\dots,x_{k+1}\\), and \\(t\\in\\{1,\\dots,k\\}\\), if \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\l...",
+      "note_key": "bounds_imply_floor_min_sum",
+      "note_id": "proof:bounds_imply_floor_min_sum",
+      "dependencies": []
+    },
+    {
+      "prop_id": "counting_inequalities_for_X",
+      "statement": "In the normalized setting with \\(n=k^2+1\\), \\(D_t=X=\\{x_1<\\cdots<x_{k+1}\\}\\), \\(|D_r|=k\\) for \\(r\\ne t\\), and the Step 4/5 interlacing lemmas, one has \\(x_i\\ge ti\\) for \\(1\\le i\\le k\\) and \\(k^2+2-x_i\\ge (k+1-t)(k+2-i)\\) for \\(2\\le i\\le k+1\\).",
+      "source": "Roadmap 1, step 6",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:6",
+      "suspect": false,
+      "summary": "In the normalized setting with \\(n=k^2+1\\), \\(D_t=X=\\{x_1<\\cdots<x_{k+1}\\}\\), \\(|D_r|=k\\) for \\(r\\ne t\\), and the Step 4/5 interlacing lemmas, one has \\(x_i\\ge ti\\) for \\(1\\le i...",
+      "note_key": "counting_inequalities_for_X",
+      "note_id": "proof:counting_inequalities_for_X",
+      "dependencies": []
+    },
+    {
+      "prop_id": "decreasing_level_partition",
+      "statement": "In the normalized setting with no decreasing subsequence of length k+1, the sets D_r={p:d(p)=r} for 1<=r<=k partition {1,...,k^2+1}, and each D_r is increasing when ordered by position.",
+      "source": "Roadmap 1, step 2",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:2",
+      "suspect": false,
+      "summary": "In the normalized setting with no decreasing subsequence of length k+1, the sets D_r={p:d(p)=r} for 1<=r<=k partition {1,...,k^2+1}, and each D_r is increasing when ordered by p...",
+      "note_key": "decreasing_level_partition",
+      "note_id": "proof:decreasing_level_partition",
+      "dependencies": []
+    },
+    {
+      "prop_id": "dual_interlacing_lemma",
+      "statement": "If \\(D_t=\\{x_1<\\cdots<x_{k+1}\\}\\) is the unique increasing subsequence of length \\(k+1\\), then for every \\(r>t\\), writing \\(D_r=\\{y_1<\\cdots<y_k\\}\\), one has \\(y_{i-1}>x_i\\) for all \\(2\\le i\\le k+1\\).",
+      "source": "Roadmap 1, step 5",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:5",
+      "suspect": false,
+      "summary": "If \\(D_t=\\{x_1<\\cdots<x_{k+1}\\}\\) is the unique increasing subsequence of length \\(k+1\\), then for every \\(r>t\\), writing \\(D_r=\\{y_1<\\cdots<y_k\\}\\), one has \\(y_{i-1}>x_i\\) for...",
+      "note_key": "dual_interlacing_lemma",
+      "note_id": "proof:dual_interlacing_lemma",
+      "dependencies": []
+    },
+    {
+      "prop_id": "earlier_layer_precedes_unique_long_layer",
+      "statement": "If \\(D_t=\\{x_1<\\cdots<x_{k+1}\\}\\) is the unique increasing subsequence of length \\(k+1\\), then for every \\(r<t\\), writing \\(D_r=\\{y_1<\\cdots<y_k\\}\\), one has \\(y_i<x_i\\) for all \\(1\\le i\\le k\\).",
+      "source": "Roadmap 1, step 4",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:4",
+      "suspect": false,
+      "summary": "If \\(D_t=\\{x_1<\\cdots<x_{k+1}\\}\\) is the unique increasing subsequence of length \\(k+1\\), then for every \\(r<t\\), writing \\(D_r=\\{y_1<\\cdots<y_k\\}\\), one has \\(y_i<x_i\\) for all...",
+      "note_key": "earlier_layer_precedes_unique_long_layer",
+      "note_id": "proof:earlier_layer_precedes_unique_long_layer",
+      "dependencies": []
+    },
+    {
+      "prop_id": "final_equivalence",
+      "statement": "For \\(n=k^2+1\\) and \\(X=(x_1<\\cdots<x_{k+1})\\), there exists a permutation \\(\\sigma\\) for which \\(X\\) is the unique \\(\\sigma\\)-good tuple iff \\(\\min_{1\\le i\\le k}\\lfloor x_i/i\\rfloor+\\min_{2\\le i\\le k+1}\\lfloor (k^2+2-x_i)/(k+2-i)\\rfloor\\ge k+1\\).",
+      "source": "Roadmap 1, step 12",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:12",
+      "suspect": false,
+      "summary": "For \\(n=k^2+1\\) and \\(X=(x_1<\\cdots<x_{k+1})\\), there exists a permutation \\(\\sigma\\) for which \\(X\\) is the unique \\(\\sigma\\)-good tuple iff \\(\\min_{1\\le i\\le k}\\lfloor x_i/i\\r...",
+      "note_key": "final_equivalence",
+      "note_id": "proof:final_equivalence",
+      "dependencies": []
+    },
+    {
+      "prop_id": "level_containing_unique_LIS",
+      "statement": "In the normalized setting with \\(n=k^2+1\\), unique increasing subsequence \\(X=(x_1,\\dots,x_{k+1})\\), no decreasing subsequence of length \\(k+1\\), and increasing level partition \\(D_r=\\{p:d(p)=r\\}\\) for \\(1\\le r\\le k\\), there exists \\(t\\) such that \\(D_t=\\{x_1,\\dots,x_{k+1}\\}\\) and \\(|D_r|=k\\) for every \\(r\\ne t\\).",
+      "source": "Roadmap 1, step 3",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:3",
+      "suspect": false,
+      "summary": "In the normalized setting with \\(n=k^2+1\\), unique increasing subsequence \\(X=(x_1,\\dots,x_{k+1})\\), no decreasing subsequence of length \\(k+1\\), and increasing level partition...",
+      "note_key": "level_containing_unique_LIS",
+      "note_id": "proof:level_containing_unique_LIS",
+      "dependencies": []
+    },
+    {
+      "prop_id": "refined_assignment_unique_LIS",
+      "statement": "Under the Step 9 chain partition hypotheses for \\(n=k^2+1\\), the refined Step 10 value assignment yields a permutation in which \\(X\\) is the unique increasing subsequence of length \\(k+1\\) and no decreasing subsequence has length \\(k+1\\).",
+      "source": "Roadmap 1, step 11",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:11",
+      "suspect": false,
+      "summary": "Under the Step 9 chain partition hypotheses for \\(n=k^2+1\\), the refined Step 10 value assignment yields a permutation in which \\(X\\) is the unique increasing subsequence of len...",
+      "note_key": "refined_assignment_unique_LIS",
+      "note_id": "proof:refined_assignment_unique_LIS",
+      "dependencies": []
+    },
+    {
+      "prop_id": "sufficiency_chain_partition",
+      "statement": "If \\(n=k^2+1\\), \\(1\\le x_1<\\cdots<x_{k+1}\\le n\\), and \\(A+B\\ge k+1\\) for \\(A=\\min_{1\\le i\\le k}\\lfloor x_i/i\\rfloor\\), \\(B=\\min_{2\\le i\\le k+1}\\lfloor(n+1-x_i)/(k+2-i)\\rfloor\\), then with \\(t=A\\), \\(\\{1,\\dots,n\\}\\setminus X\\) partitions into \\(t-1\\) increasing \\(k\\)-chains \\(U_r\\) with \\(U_{r,i}<x_i\\) and \\(k-t\\) increasing \\(k\\)-chains \\(L_r\\) with \\(L_{r,i}>x_{i+1}\\).",
+      "source": "Roadmap 1, step 9",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:9",
+      "suspect": false,
+      "summary": "If \\(n=k^2+1\\), \\(1\\le x_1<\\cdots<x_{k+1}\\le n\\), and \\(A+B\\ge k+1\\) for \\(A=\\min_{1\\le i\\le k}\\lfloor x_i/i\\rfloor\\), \\(B=\\min_{2\\le i\\le k+1}\\lfloor(n+1-x_i)/(k+2-i)\\rfloor\\),...",
+      "note_key": "sufficiency_chain_partition",
+      "note_id": "proof:sufficiency_chain_partition",
+      "dependencies": []
+    },
+    {
+      "prop_id": "value_reversal_unique_good_normal_form",
+      "statement": "If \\(n=k^2+1\\) and \\(X\\in S\\) is the unique \\(\\sigma\\)-good \\((k+1)\\)-tuple for a permutation \\(\\sigma\\) of \\([n]\\), then for either \\(\\sigma\\) or its value-reversal \\(\\tau(p)=n+1-\\sigma(p)\\), \\(X\\) is the unique increasing \\((k+1)\\)-tuple in \\(S\\) and there is no decreasing \\((k+1)\\)-tuple in \\(S\\).",
+      "source": "Roadmap 1, step 1",
+      "source_roadmap_id": "20260424_174227-roadmap-1",
+      "source_step_id": "20260424_174227-roadmap-1:step:1",
+      "suspect": false,
+      "summary": "If \\(n=k^2+1\\) and \\(X\\in S\\) is the unique \\(\\sigma\\)-good \\((k+1)\\)-tuple for a permutation \\(\\sigma\\) of \\([n]\\), then for either \\(\\sigma\\) or its value-reversal \\(\\tau(p)=n...",
+      "note_key": "value_reversal_unique_good_normal_form",
+      "note_id": "proof:value_reversal_unique_good_normal_form",
+      "dependencies": []
+    }
+  ]
+}

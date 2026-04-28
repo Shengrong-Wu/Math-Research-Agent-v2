@@ -1,0 +1,51 @@
+{
+  "content": "ID: short_large_divisor_edges_exceptional\nSTATEMENT: For fixed \\(0<\\alpha<1\\) and \\(D=\\lfloor\\sqrt{\\log_*x}\\rfloor\\), the number of \\(n\\le x\\) having divisors \\(d,e\\mid n\\) with \\(d>D\\), \\(d<e\\), \\(e\\equiv1\\pmod d\\), and \\(e<\\exp(d^\\alpha)\\) is \\(o(x)\\).",
+  "model": "gpt-5.5",
+  "backend": "codex",
+  "session_id": "",
+  "used_native_resume": false,
+  "structured_output": null,
+  "metadata": {
+    "invocation_dir": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958/agent_runtime/assistant/invocations/0016",
+    "workspace": "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958",
+    "role": "assistant",
+    "callsite": "assistant.extract_proved_proposition",
+    "prompt_chars": 2370,
+    "reconstructed_prompt_chars": 2370,
+    "stdin_payload_chars": 2348,
+    "transcript_chars": 0,
+    "hidden_transcript_chars": 0,
+    "hidden_transcript_share": 0.0,
+    "prompt_token_estimate": 790,
+    "transcript_token_estimate": 0,
+    "document_char_counts": {
+      "proof_detail": 1791
+    },
+    "transcript_char_counts": {},
+    "used_fresh_replay": true,
+    "near_limit": false,
+    "stdin_near_limit": false,
+    "hidden_context_pressure": false,
+    "retry_count": 0,
+    "retry_reasons": [],
+    "explicit_context_only": true
+  },
+  "command": [
+    "/opt/homebrew/bin/codex",
+    "--ask-for-approval",
+    "on-request",
+    "exec",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--model",
+    "gpt-5.5",
+    "-c",
+    "reasoning_effort=\"xhigh\"",
+    "--cd",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958",
+    "--add-dir",
+    "/Users/wsr_sg/projects/math-agent-lib/problem-solver-natural/runs/20260424_200958"
+  ]
+}

@@ -1,0 +1,47 @@
+# Local OS/editor noise
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+
+# Local assistant/editor state
+.claude/
+**/.claude/
+*.local.md
+local-*.md
+
+# Local agent workspaces are private by default.
+**/AGENT/*
+
+# Python caches and environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Runtime caches and downloaded dependencies
+.cache/
+**/.cache/
+
+# Full experiment/test history is private and too large for git.
+# Curated public examples live in problem-solver-natural/AGENT/notable-tests.
+runs/
+**/runs/
+local-experiments/
+**/local-experiments/
+experiments-local/
+**/experiments-local/
+
+# Preserve old nested git histories outside the new parent repo.
+.git-backups/
+
+# Keep notable copied run artifacts even though other history is ignored.
+!problem-solver-natural/AGENT/notable-tests/
+!problem-solver-natural/AGENT/notable-tests/**

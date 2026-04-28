@@ -1,0 +1,26 @@
+AGENT.md
+refinement-plan.md
+
+# Local experiment records
+runs/
+local-experiments/
+experiments-local/
+*.local.md
+
+# Local agent workspace. Keep only curated notable test artifacts.
+AGENT/*
+!AGENT/notable-tests/
+!AGENT/notable-tests/**
+
+# Local caches / generated state
+.cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+
+# Local editable install metadata
+src/*.egg-info/
+.venv/
