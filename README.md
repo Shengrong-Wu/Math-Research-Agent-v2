@@ -42,3 +42,7 @@ ignored. It contains compact copied artifacts for:
 See
 [`problem-solver-natural/AGENT/notable-tests/README.md`](problem-solver-natural/AGENT/notable-tests/README.md)
 for the full problem statements and source-run mapping.
+
+## License
+
+Apache License 2.0. See [`LICENSE`](LICENSE).
